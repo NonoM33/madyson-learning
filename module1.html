@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 1 - Les Bases | Madyson Learning</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+  <button class="menu-toggle">☰</button>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-logo">💪</span>
+        <div>
+          <div class="sidebar-title">Madyson Learning</div>
+          <div class="sidebar-subtitle">Dev Mobile from Zero</div>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-label">
+          <span>Progression</span>
+          <span class="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav>
+        <div class="nav-section">
+          <div class="nav-section-title">Menu</div>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link">
+                <span class="nav-emoji">🏠</span>
+                Accueil
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Modules</div>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="module1.html" class="nav-link active" data-module="1">
+                <span class="nav-emoji">🚀</span>
+                1. Les Bases
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module2.html" class="nav-link" data-module="2">
+                <span class="nav-emoji">📦</span>
+                2. JavaScript
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module3.html" class="nav-link" data-module="3">
+                <span class="nav-emoji">⚛️</span>
+                3. React
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module4.html" class="nav-link" data-module="4">
+                <span class="nav-emoji">📱</span>
+                4. React Native
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module5.html" class="nav-link" data-module="5">
+                <span class="nav-emoji">🏋️</span>
+                5. App Muscu
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module6.html" class="nav-link" data-module="6">
+                <span class="nav-emoji">🥗</span>
+                6. App Nutrition
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module7.html" class="nav-link" data-module="7">
+                <span class="nav-emoji">🎨</span>
+                7. Design & UX
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module8.html" class="nav-link" data-module="8">
+                <span class="nav-emoji">☁️</span>
+                8. Backend & Pub
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content-wrapper">
+        <span class="hero-badge">Module 1 sur 8</span>
+        <h1>🚀 Les Bases - Comment ça marche ?</h1>
+        <p style="font-size: 1.1rem; color: var(--text-secondary);">
+          Avant de coder, on va comprendre comment fonctionne une app mobile et installer tous les outils nécessaires. C'est les fondations de ta maison ! 🏠
+        </p>
+
+        <!-- Objectifs -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">🎯</span>
+            <h3 class="card-title">Objectifs de ce module</h3>
+          </div>
+          <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>Comprendre comment fonctionne une application mobile</li>
+            <li>Installer Node.js sur ton ordinateur</li>
+            <li>Découvrir le terminal (pas de panique, c'est facile !)</li>
+            <li>Installer Expo et créer ton premier projet</li>
+            <li>Afficher ton premier "Hello Madyson!" sur ton téléphone</li>
+          </ul>
+        </div>
+
+        <!-- Section 1 -->
+        <h2>📱 Comment fonctionne une app mobile ?</h2>
+
+        <p>Imagine une app comme une recette de cuisine. Tu as :</p>
+
+        <div class="card">
+          <p><strong>1. Les ingrédients (les données)</strong> 🥕</p>
+          <p style="margin-left: 1rem;">Ce sont les informations : la liste d'exercices, tes séances, les calories des aliments...</p>
+
+          <p><strong>2. La recette (le code)</strong> 📝</p>
+          <p style="margin-left: 1rem;">C'est toi qui l'écrit ! Le code dit à l'app quoi faire : "quand l'utilisateur appuie sur ce bouton, lance le timer".</p>
+
+          <p><strong>3. La présentation (l'interface)</strong> 🍽️</p>
+          <p style="margin-left: 1rem;">C'est ce que l'utilisateur voit : les boutons, les couleurs, les animations...</p>
+        </div>
+
+        <p>Quand tu ouvres Instagram par exemple :</p>
+        <ol style="color: var(--text-secondary); padding-left: 1.5rem;">
+          <li>L'app <strong>charge les données</strong> (tes photos, celles de tes amis)</li>
+          <li>Le <strong>code décide</strong> comment les afficher</li>
+          <li>Tu vois le <strong>résultat</strong> à l'écran</li>
+        </ol>
+
+        <div class="info-box tip">
+          <span class="info-box-icon">💡</span>
+          <div>
+            <strong>React Native</strong> c'est quoi ?<br>
+            C'est un outil créé par Facebook qui permet d'écrire UNE SEULE fois ton code et de l'exécuter sur iPhone ET Android. Magique ! ✨
+          </div>
+        </div>
+
+        <!-- Quiz 1 -->
+        <div class="quiz" data-correct="b" data-success-msg="Exact ! Le code c'est les instructions, la 'recette' de ton app." data-error-msg="Pas tout à fait. Le code c'est les instructions qui disent à l'app quoi faire.">
+          <div class="quiz-header">
+            <span>🧠</span>
+            <strong>Quiz rapide</strong>
+          </div>
+          <p class="quiz-question">Dans une app, le "code" c'est quoi ?</p>
+          <div class="quiz-options">
+            <label class="quiz-option" data-value="a">
+              <span class="quiz-option-marker">A</span>
+              <span>Les couleurs et le design</span>
+            </label>
+            <label class="quiz-option" data-value="b">
+              <span class="quiz-option-marker">B</span>
+              <span>Les instructions qui disent à l'app quoi faire</span>
+            </label>
+            <label class="quiz-option" data-value="c">
+              <span class="quiz-option-marker">C</span>
+              <span>Les données stockées</span>
+            </label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Section 2 -->
+        <h2>🛠️ Installer Node.js</h2>
+
+        <p><strong>Node.js</strong> c'est le moteur qui fait tourner JavaScript sur ton ordinateur. Sans lui, pas de développement possible !</p>
+
+        <h3>Étape par étape :</h3>
+
+        <div class="card">
+          <p><strong>1. Va sur le site officiel</strong></p>
+          <p style="margin-left: 1rem;">👉 <a href="https://nodejs.org" target="_blank">https://nodejs.org</a></p>
+
+          <p><strong>2. Télécharge la version LTS</strong></p>
+          <p style="margin-left: 1rem;">LTS = Long Term Support = version stable recommandée. Clique sur le gros bouton vert !</p>
+
+          <p><strong>3. Lance l'installateur</strong></p>
+          <p style="margin-left: 1rem;">Double-clique sur le fichier téléchargé et fais "Suivant" à chaque étape. Laisse les options par défaut.</p>
+        </div>
+
+        <!-- Section 3 -->
+        <h2>💻 Découvrir le Terminal</h2>
+
+        <p>Le terminal (ou "invite de commandes") c'est comme envoyer des SMS à ton ordinateur. Tu tapes une commande, il répond.</p>
+
+        <div class="info-box info">
+          <span class="info-box-icon">🖥️</span>
+          <div>
+            <strong>Comment ouvrir le terminal ?</strong><br>
+            <strong>Mac :</strong> Cherche "Terminal" dans Spotlight (Cmd + Espace)<br>
+            <strong>Windows :</strong> Cherche "PowerShell" ou "cmd" dans le menu démarrer
+          </div>
+        </div>
+
+        <p>Vérifions que Node.js est bien installé. Ouvre ton terminal et tape :</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Terminal</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-bash">node --version</code></pre>
+        </div>
+
+        <p>Tu devrais voir quelque chose comme <code>v20.10.0</code> (ou une autre version). Si tu vois ça, bravo ! 🎉</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Terminal</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-bash">npm --version</code></pre>
+        </div>
+
+        <p><code>npm</code> c'est le "gestionnaire de paquets". Il permet d'installer des outils et bibliothèques créés par d'autres développeurs. Tu verras un numéro de version aussi.</p>
+
+        <h3>Les commandes de base du terminal</h3>
+
+        <div class="card">
+          <table style="width: 100%; color: var(--text-secondary);">
+            <tr>
+              <td><code>cd dossier</code></td>
+              <td>Se déplacer dans un dossier</td>
+            </tr>
+            <tr>
+              <td><code>cd ..</code></td>
+              <td>Remonter d'un niveau</td>
+            </tr>
+            <tr>
+              <td><code>ls</code> (Mac) / <code>dir</code> (Win)</td>
+              <td>Lister les fichiers du dossier</td>
+            </tr>
+            <tr>
+              <td><code>mkdir nom</code></td>
+              <td>Créer un nouveau dossier</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- Section 4 -->
+        <h2>📦 Installer Expo</h2>
+
+        <p><strong>Expo</strong> c'est l'outil magique qui va nous simplifier la vie. Il permet de :</p>
+        <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+          <li>Créer une app React Native facilement</li>
+          <li>Tester sur ton téléphone sans publier</li>
+          <li>Pas besoin d'installer Xcode ou Android Studio</li>
+        </ul>
+
+        <h3>Installation</h3>
+
+        <p>Dans ton terminal, tape cette commande :</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Terminal</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-bash">npm install -g expo-cli</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <span class="info-box-icon">⚠️</span>
+          <div>
+            <strong>Sur Mac, erreur de permission ?</strong><br>
+            Ajoute <code>sudo</code> devant : <code>sudo npm install -g expo-cli</code><br>
+            Il te demandera ton mot de passe (c'est normal, rien ne s'affiche quand tu tapes).
+          </div>
+        </div>
+
+        <h3>Installer l'app Expo Go sur ton téléphone</h3>
+
+        <p>Pour voir ton app sur ton téléphone, installe <strong>Expo Go</strong> :</p>
+        <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+          <li>📱 iPhone : cherche "Expo Go" sur l'App Store</li>
+          <li>🤖 Android : cherche "Expo Go" sur le Play Store</li>
+        </ul>
+
+        <!-- Section 5 -->
+        <h2>🎉 Créer ton premier projet !</h2>
+
+        <p>C'est le moment de vérité ! On va créer ton app FitTracker.</p>
+
+        <h3>Étape 1 : Créer le projet</h3>
+
+        <p>Place-toi dans le dossier où tu veux créer ton projet (par exemple Documents) :</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Terminal</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-bash">cd Documents</code></pre>
+        </div>
+
+        <p>Puis crée le projet avec Expo :</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Terminal</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-bash">npx create-expo-app FitTracker</code></pre>
+        </div>
+
+        <p>Attends que ça se termine (ça peut prendre quelques minutes). Tu verras plein de lignes défiler, c'est normal !</p>
+
+        <h3>Étape 2 : Entrer dans le projet</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Terminal</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-bash">cd FitTracker</code></pre>
+        </div>
+
+        <h3>Étape 3 : Lancer l'app !</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Terminal</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-bash">npx expo start</code></pre>
+        </div>
+
+        <p>Un QR code va apparaître dans ton terminal ! 📸</p>
+
+        <div class="card">
+          <p><strong>Pour voir l'app sur ton téléphone :</strong></p>
+          <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li><strong>iPhone :</strong> Ouvre l'app Appareil Photo et scanne le QR code</li>
+            <li><strong>Android :</strong> Ouvre Expo Go et scanne le QR code</li>
+          </ul>
+          <p style="margin-top: 1rem;">⚠️ Ton téléphone et ton ordi doivent être sur le même WiFi !</p>
+        </div>
+
+        <div class="info-box success">
+          <span class="info-box-icon">🎉</span>
+          <div>
+            <strong>Tu devrais voir "Welcome to your app!"</strong><br>
+            Si c'est le cas, félicitations ! Tu viens de créer ta première app React Native !
+          </div>
+        </div>
+
+        <!-- Section 6 -->
+        <h2>✏️ Modifier ton app - Hello Madyson!</h2>
+
+        <p>Maintenant, personnalisons un peu tout ça !</p>
+
+        <h3>Ouvrir le projet dans un éditeur</h3>
+
+        <p>Tu as besoin d'un éditeur de code. Je te recommande <strong>Visual Studio Code</strong> (gratuit) :</p>
+        <p>👉 <a href="https://code.visualstudio.com" target="_blank">https://code.visualstudio.com</a></p>
+
+        <p>Une fois installé, ouvre ton dossier FitTracker dans VS Code.</p>
+
+        <h3>Le fichier principal : App.js</h3>
+
+        <p>Ouvre le fichier <code>App.js</code> à la racine du projet. C'est LE fichier principal de ton app.</p>
+
+        <p>Remplace tout le contenu par :</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript - App.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { StatusBar } from 'expo-status-bar';
+import { StyleSheet, Text, View } from 'react-native';
+
+export default function App() {
+  return (
+    &lt;View style={styles.container}&gt;
+      &lt;Text style={styles.title}&gt;💪 FitTracker&lt;/Text&gt;
+      &lt;Text style={styles.subtitle}&gt;Hello Madyson!&lt;/Text&gt;
+      &lt;Text style={styles.emoji}&gt;🏋️‍♂️&lt;/Text&gt;
+      &lt;StatusBar style="light" /&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#0a0a0f',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  title: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    color: '#8b5cf6',
+    marginBottom: 10,
+  },
+  subtitle: {
+    fontSize: 24,
+    color: '#ffffff',
+    marginBottom: 20,
+  },
+  emoji: {
+    fontSize: 80,
+  },
+});</code></pre>
+        </div>
+
+        <p><strong>Sauvegarde le fichier (Ctrl+S ou Cmd+S)</strong> et regarde ton téléphone... L'app se met à jour automatiquement ! 🔥</p>
+
+        <div class="info-box tip">
+          <span class="info-box-icon">⚡</span>
+          <div>
+            <strong>Hot Reload</strong><br>
+            Expo actualise ton app automatiquement à chaque sauvegarde. Tu n'as pas besoin de relancer quoi que ce soit. C'est super pratique pour développer !
+          </div>
+        </div>
+
+        <!-- Exercice pratique -->
+        <div class="exercise-box">
+          <div class="exercise-header">
+            <span>🎯</span>
+            <h3>À toi de jouer !</h3>
+          </div>
+          <p>Modifie l'app pour afficher :</p>
+          <ol style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>Ton prénom à la place de "Madyson"</li>
+            <li>Change la couleur du titre (essaie <code>#22c55e</code> pour du vert)</li>
+            <li>Ajoute un autre emoji</li>
+          </ol>
+        </div>
+
+        <!-- Solution -->
+        <div class="collapsible">
+          <div class="collapsible-header">
+            <span class="collapsible-title">
+              <span>👀</span>
+              Voir la solution
+            </span>
+            <span class="collapsible-icon">▼</span>
+          </div>
+          <div class="collapsible-content">
+            <div class="collapsible-body">
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-lang">JavaScript - App.js</span>
+                  <button class="code-copy">📋 Copier</button>
+                </div>
+                <pre><code class="language-jsx">import { StatusBar } from 'expo-status-bar';
+import { StyleSheet, Text, View } from 'react-native';
+
+export default function App() {
+  return (
+    &lt;View style={styles.container}&gt;
+      &lt;Text style={styles.title}&gt;💪 FitTracker&lt;/Text&gt;
+      &lt;Text style={styles.subtitle}&gt;Hello [TonPrénom]!&lt;/Text&gt;
+      &lt;Text style={styles.emoji}&gt;🏋️‍♂️🔥&lt;/Text&gt;
+      &lt;StatusBar style="light" /&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#0a0a0f',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  title: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    color: '#22c55e',  // Vert maintenant !
+    marginBottom: 10,
+  },
+  subtitle: {
+    fontSize: 24,
+    color: '#ffffff',
+    marginBottom: 20,
+  },
+  emoji: {
+    fontSize: 80,
+  },
+});</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comprendre le code -->
+        <h2>🔍 Comprendre ce qu'on a écrit</h2>
+
+        <p>Pas de panique si le code te semble bizarre. On va tout détailler dans les prochains modules. Mais voici un aperçu :</p>
+
+        <div class="card">
+          <p><code>import { ... } from '...'</code></p>
+          <p style="margin-left: 1rem; color: var(--text-secondary);">On importe des outils (comme prendre des ingrédients dans le placard)</p>
+
+          <p><code>export default function App()</code></p>
+          <p style="margin-left: 1rem; color: var(--text-secondary);">On définit notre composant principal (la recette complète)</p>
+
+          <p><code>&lt;View&gt;</code></p>
+          <p style="margin-left: 1rem; color: var(--text-secondary);">C'est une "boîte" qui contient d'autres éléments (comme une div en HTML)</p>
+
+          <p><code>&lt;Text&gt;</code></p>
+          <p style="margin-left: 1rem; color: var(--text-secondary);">Pour afficher du texte</p>
+
+          <p><code>StyleSheet.create()</code></p>
+          <p style="margin-left: 1rem; color: var(--text-secondary);">Pour créer les styles (couleurs, tailles, etc.)</p>
+        </div>
+
+        <!-- Quiz 2 -->
+        <div class="quiz" data-correct="c" data-success-msg="Bien vu ! View c'est un conteneur, comme une boîte qui range d'autres éléments." data-error-msg="Pas exactement. View c'est un conteneur pour d'autres éléments.">
+          <div class="quiz-header">
+            <span>🧠</span>
+            <strong>Quiz</strong>
+          </div>
+          <p class="quiz-question">À quoi sert le composant &lt;View&gt; ?</p>
+          <div class="quiz-options">
+            <label class="quiz-option" data-value="a">
+              <span class="quiz-option-marker">A</span>
+              <span>Afficher du texte</span>
+            </label>
+            <label class="quiz-option" data-value="b">
+              <span class="quiz-option-marker">B</span>
+              <span>Afficher une image</span>
+            </label>
+            <label class="quiz-option" data-value="c">
+              <span class="quiz-option-marker">C</span>
+              <span>Contenir d'autres éléments</span>
+            </label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Mini Projet -->
+        <h2>🚀 Mini-projet de fin de module</h2>
+
+        <div class="exercise-box">
+          <div class="exercise-header">
+            <span>🏆</span>
+            <h3>Challenge : Personnalise ta page d'accueil</h3>
+          </div>
+          <p>Crée une page d'accueil pour FitTracker avec :</p>
+          <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>Le nom de l'app</li>
+            <li>Un slogan motivant</li>
+            <li>Deux boutons (visuellement, on les rendra cliquables plus tard) :
+              <ul>
+                <li>"🏋️ Musculation"</li>
+                <li>"🥗 Nutrition"</li>
+              </ul>
+            </li>
+          </ul>
+          <p style="margin-top: 1rem;"><strong>Indice :</strong> Tu peux créer des "boutons" avec des <code>&lt;View&gt;</code> stylés !</p>
+        </div>
+
+        <div class="collapsible">
+          <div class="collapsible-header">
+            <span class="collapsible-title">
+              <span>👀</span>
+              Voir une solution possible
+            </span>
+            <span class="collapsible-icon">▼</span>
+          </div>
+          <div class="collapsible-content">
+            <div class="collapsible-body">
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-lang">JavaScript - App.js</span>
+                  <button class="code-copy">📋 Copier</button>
+                </div>
+                <pre><code class="language-jsx">import { StatusBar } from 'expo-status-bar';
+import { StyleSheet, Text, View } from 'react-native';
+
+export default function App() {
+  return (
+    &lt;View style={styles.container}&gt;
+      &lt;Text style={styles.title}&gt;💪 FitTracker&lt;/Text&gt;
+      &lt;Text style={styles.slogan}&gt;Ton coach perso dans ta poche&lt;/Text&gt;
+
+      &lt;View style={styles.buttonContainer}&gt;
+        &lt;View style={styles.button}&gt;
+          &lt;Text style={styles.buttonText}&gt;🏋️ Musculation&lt;/Text&gt;
+        &lt;/View&gt;
+
+        &lt;View style={styles.button}&gt;
+          &lt;Text style={styles.buttonText}&gt;🥗 Nutrition&lt;/Text&gt;
+        &lt;/View&gt;
+      &lt;/View&gt;
+
+      &lt;StatusBar style="light" /&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#0a0a0f',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 20,
+  },
+  title: {
+    fontSize: 40,
+    fontWeight: 'bold',
+    color: '#8b5cf6',
+    marginBottom: 10,
+  },
+  slogan: {
+    fontSize: 18,
+    color: '#a0a0b0',
+    marginBottom: 50,
+  },
+  buttonContainer: {
+    width: '100%',
+    gap: 15,
+  },
+  button: {
+    backgroundColor: '#1a1a25',
+    padding: 20,
+    borderRadius: 15,
+    borderWidth: 1,
+    borderColor: '#2a2a3a',
+  },
+  buttonText: {
+    fontSize: 20,
+    color: '#ffffff',
+    textAlign: 'center',
+  },
+});</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checklist -->
+        <div class="checklist">
+          <div class="checklist-header">
+            <span>✅</span>
+            <span>Compétences acquises - Module 1</span>
+          </div>
+          <div class="checklist-items">
+            <div class="checklist-item" data-id="m1-1">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je comprends comment fonctionne une app mobile</span>
+            </div>
+            <div class="checklist-item" data-id="m1-2">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">J'ai installé Node.js sur mon ordinateur</span>
+            </div>
+            <div class="checklist-item" data-id="m1-3">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je sais utiliser le terminal basique</span>
+            </div>
+            <div class="checklist-item" data-id="m1-4">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">J'ai installé Expo CLI et Expo Go</span>
+            </div>
+            <div class="checklist-item" data-id="m1-5">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">J'ai créé mon projet FitTracker</span>
+            </div>
+            <div class="checklist-item" data-id="m1-6">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">J'ai affiché "Hello Madyson" sur mon téléphone</span>
+            </div>
+            <div class="checklist-item" data-id="m1-7">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">J'ai personnalisé l'app avec mes propres styles</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="module-nav">
+          <a href="index.html" class="module-nav-btn prev">
+            ← <span>Accueil</span>
+          </a>
+          <button class="btn btn-primary btn-complete-module">
+            ✓ Marquer comme terminé
+          </button>
+          <a href="module2.html" class="module-nav-btn next">
+            <span>Module 2: JavaScript</span> →
+          </a>
+        </div>
+
+        <footer class="footer">
+          <p>Module 1 terminé ? Bravo ! 🎉 Direction JavaScript ! 📦</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

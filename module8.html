@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 8 - Backend & Publication | Madyson Learning</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+  <button class="menu-toggle">☰</button>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-logo">💪</span>
+        <div>
+          <div class="sidebar-title">Madyson Learning</div>
+          <div class="sidebar-subtitle">Dev Mobile from Zero</div>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-label">
+          <span>Progression</span>
+          <span class="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav>
+        <div class="nav-section">
+          <div class="nav-section-title">Menu</div>
+          <ul class="nav-list">
+            <li class="nav-item"><a href="index.html" class="nav-link"><span class="nav-emoji">🏠</span>Accueil</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Modules</div>
+          <ul class="nav-list">
+            <li class="nav-item"><a href="module1.html" class="nav-link" data-module="1"><span class="nav-emoji">🚀</span>1. Les Bases</a></li>
+            <li class="nav-item"><a href="module2.html" class="nav-link" data-module="2"><span class="nav-emoji">📦</span>2. JavaScript</a></li>
+            <li class="nav-item"><a href="module3.html" class="nav-link" data-module="3"><span class="nav-emoji">⚛️</span>3. React</a></li>
+            <li class="nav-item"><a href="module4.html" class="nav-link" data-module="4"><span class="nav-emoji">📱</span>4. React Native</a></li>
+            <li class="nav-item"><a href="module5.html" class="nav-link" data-module="5"><span class="nav-emoji">🏋️</span>5. App Muscu</a></li>
+            <li class="nav-item"><a href="module6.html" class="nav-link" data-module="6"><span class="nav-emoji">🥗</span>6. App Nutrition</a></li>
+            <li class="nav-item"><a href="module7.html" class="nav-link" data-module="7"><span class="nav-emoji">🎨</span>7. Design & UX</a></li>
+            <li class="nav-item"><a href="module8.html" class="nav-link active" data-module="8"><span class="nav-emoji">☁️</span>8. Backend & Pub</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content-wrapper">
+        <span class="hero-badge">Module 8 sur 8 - Dernier module ! 🎉</span>
+        <h1>☁️ Backend & Publication</h1>
+        <p style="font-size: 1.1rem; color: var(--text-secondary);">
+          Le dernier sprint ! On ajoute la persistance des données, l'authentification, une base de données cloud et on publie ton app sur les stores. C'est parti ! 🚀
+        </p>
+
+        <!-- Objectifs -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">🎯</span>
+            <h3 class="card-title">Objectifs de ce module</h3>
+          </div>
+          <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>Sauvegarder les données localement avec AsyncStorage</li>
+            <li>Créer un backend avec Firebase ou Supabase</li>
+            <li>Implémenter l'authentification (email/password, Google)</li>
+            <li>Synchroniser les données dans le cloud</li>
+            <li>Builder l'app pour iOS et Android</li>
+            <li>Publier sur l'App Store et le Play Store</li>
+          </ul>
+        </div>
+
+        <!-- Section 1: AsyncStorage -->
+        <h2>💾 Stockage local avec AsyncStorage</h2>
+
+        <p>AsyncStorage permet de sauvegarder des données localement sur le téléphone. Parfait pour les préférences, le cache, ou les données hors-ligne.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Bash - Installation</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-bash">npx expo install @react-native-async-storage/async-storage</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript - utils/storage.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">import AsyncStorage from '@react-native-async-storage/async-storage';
+
+// Sauvegarder une valeur
+export const saveData = async (key, value) => {
+  try {
+    const jsonValue = JSON.stringify(value);
+    await AsyncStorage.setItem(key, jsonValue);
+    return true;
+  } catch (error) {
+    console.error('Error saving data:', error);
+    return false;
+  }
+};
+
+// Récupérer une valeur
+export const getData = async (key) => {
+  try {
+    const jsonValue = await AsyncStorage.getItem(key);
+    return jsonValue != null ? JSON.parse(jsonValue) : null;
+  } catch (error) {
+    console.error('Error getting data:', error);
+    return null;
+  }
+};
+
+// Supprimer une valeur
+export const removeData = async (key) => {
+  try {
+    await AsyncStorage.removeItem(key);
+    return true;
+  } catch (error) {
+    console.error('Error removing data:', error);
+    return false;
+  }
+};
+
+// Tout supprimer
+export const clearAll = async () => {
+  try {
+    await AsyncStorage.clear();
+    return true;
+  } catch (error) {
+    console.error('Error clearing storage:', error);
+    return false;
+  }
+};</code></pre>
+        </div>
+
+        <p>Exemple d'utilisation pour sauvegarder les séances :</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - Sauvegarde automatique</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { useState, useEffect } from 'react';
+import { saveData, getData } from '../utils/storage';
+
+export default function WorkoutScreen() {
+  const [workouts, setWorkouts] = useState([]);
+
+  // Charger les données au démarrage
+  useEffect(() => {
+    loadWorkouts();
+  }, []);
+
+  const loadWorkouts = async () => {
+    const saved = await getData('workouts');
+    if (saved) {
+      setWorkouts(saved);
+    }
+  };
+
+  // Sauvegarder à chaque modification
+  useEffect(() => {
+    if (workouts.length > 0) {
+      saveData('workouts', workouts);
+    }
+  }, [workouts]);
+
+  const addWorkout = (workout) => {
+    setWorkouts([...workouts, { ...workout, id: Date.now() }]);
+  };
+
+  // ... reste du composant
+}</code></pre>
+        </div>
+
+        <!-- Quiz -->
+        <div class="quiz" data-correct="b" data-success-msg="Exact ! AsyncStorage ne stocke que des strings. Il faut utiliser JSON.stringify() et JSON.parse()." data-error-msg="Non, AsyncStorage ne stocke que des strings. Tu dois convertir tes objets avec JSON.stringify() et JSON.parse().">
+          <div class="quiz-header">
+            <span>🧠</span>
+            <strong>Quiz</strong>
+          </div>
+          <p class="quiz-question">AsyncStorage stocke quel type de données ?</p>
+          <div class="quiz-options">
+            <label class="quiz-option" data-value="a">
+              <span class="quiz-option-marker">A</span>
+              <span>N'importe quel type (objets, arrays, etc.)</span>
+            </label>
+            <label class="quiz-option" data-value="b">
+              <span class="quiz-option-marker">B</span>
+              <span>Uniquement des strings (il faut JSON.stringify)</span>
+            </label>
+            <label class="quiz-option" data-value="c">
+              <span class="quiz-option-marker">C</span>
+              <span>Uniquement des nombres</span>
+            </label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Section 2: Firebase -->
+        <h2>🔥 Backend avec Firebase</h2>
+
+        <p>Firebase propose authentification, base de données temps réel, stockage de fichiers et analytics. Gratuit jusqu'à 50k utilisateurs !</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Bash - Installation Firebase</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-bash">npm install firebase</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript - config/firebase.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">import { initializeApp } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
+
+// Ta config Firebase (depuis console.firebase.google.com)
+const firebaseConfig = {
+  apiKey: "AIzaSy...",
+  authDomain: "fittracker-xxx.firebaseapp.com",
+  projectId: "fittracker-xxx",
+  storageBucket: "fittracker-xxx.appspot.com",
+  messagingSenderId: "123456789",
+  appId: "1:123456789:web:abcdef"
+};
+
+// Initialiser Firebase
+const app = initializeApp(firebaseConfig);
+
+// Services
+export const auth = getAuth(app);
+export const db = getFirestore(app);</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <span class="info-box-icon">🔐</span>
+          <div>
+            <strong>Sécurité</strong><br>
+            Ne commite JAMAIS ta config Firebase dans Git ! Utilise des variables d'environnement avec <code>expo-constants</code> pour les clés sensibles.
+          </div>
+        </div>
+
+        <!-- Section 3: Authentification -->
+        <h2>🔐 Authentification Firebase</h2>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript - services/auth.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+} from 'firebase/auth';
+import { auth } from '../config/firebase';
+
+// Créer un compte
+export const signUp = async (email, password) => {
+  try {
+    const userCredential = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+    return { success: true, user: userCredential.user };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+};
+
+// Se connecter
+export const signIn = async (email, password) => {
+  try {
+    const userCredential = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+    return { success: true, user: userCredential.user };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+};
+
+// Se déconnecter
+export const logout = async () => {
+  try {
+    await signOut(auth);
+    return { success: true };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+};
+
+// Écouter les changements d'état
+export const onAuthChange = (callback) => {
+  return onAuthStateChanged(auth, callback);
+};</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - Écran de connexion</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+import { signIn, signUp } from '../services/auth';
+
+export default function LoginScreen() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [isSignUp, setIsSignUp] = useState(false);
+
+  const handleAuth = async () => {
+    if (!email || !password) {
+      Alert.alert('Erreur', 'Remplis tous les champs');
+      return;
+    }
+
+    setLoading(true);
+    const result = isSignUp
+      ? await signUp(email, password)
+      : await signIn(email, password);
+    setLoading(false);
+
+    if (result.success) {
+      // Navigation automatique gérée par le AuthContext
+    } else {
+      Alert.alert('Erreur', result.error);
+    }
+  };
+
+  return (
+    &lt;View style={styles.container}&gt;
+      &lt;Text style={styles.title}&gt;
+        {isSignUp ? 'Créer un compte' : 'Connexion'}
+      &lt;/Text&gt;
+
+      &lt;TextInput
+        style={styles.input}
+        placeholder="Email"
+        placeholderTextColor="#6a6a7a"
+        value={email}
+        onChangeText={setEmail}
+        keyboardType="email-address"
+        autoCapitalize="none"
+      /&gt;
+
+      &lt;TextInput
+        style={styles.input}
+        placeholder="Mot de passe"
+        placeholderTextColor="#6a6a7a"
+        value={password}
+        onChangeText={setPassword}
+        secureTextEntry
+      /&gt;
+
+      &lt;TouchableOpacity
+        style={[styles.button, loading && styles.buttonDisabled]}
+        onPress={handleAuth}
+        disabled={loading}
+      &gt;
+        &lt;Text style={styles.buttonText}&gt;
+          {loading ? 'Chargement...' : isSignUp ? 'Créer' : 'Se connecter'}
+        &lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+
+      &lt;TouchableOpacity onPress={() => setIsSignUp(!isSignUp)}&gt;
+        &lt;Text style={styles.switchText}&gt;
+          {isSignUp
+            ? 'Déjà un compte ? Se connecter'
+            : 'Pas de compte ? Créer un compte'}
+        &lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#0a0a0f',
+    padding: 20,
+    justifyContent: 'center',
+  },
+  title: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    color: '#ffffff',
+    marginBottom: 40,
+    textAlign: 'center',
+  },
+  input: {
+    backgroundColor: '#1a1a25',
+    padding: 16,
+    borderRadius: 12,
+    color: '#ffffff',
+    fontSize: 16,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: '#2a2a3a',
+  },
+  button: {
+    backgroundColor: '#8b5cf6',
+    padding: 16,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginTop: 8,
+  },
+  buttonDisabled: {
+    opacity: 0.6,
+  },
+  buttonText: {
+    color: '#ffffff',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  switchText: {
+    color: '#8b5cf6',
+    textAlign: 'center',
+    marginTop: 20,
+    fontSize: 14,
+  },
+});</code></pre>
+        </div>
+
+        <!-- Section 4: Firestore Database -->
+        <h2>📊 Base de données Firestore</h2>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript - services/workouts.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">import {
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  where,
+  orderBy,
+  deleteDoc,
+  doc,
+  updateDoc,
+} from 'firebase/firestore';
+import { db } from '../config/firebase';
+
+// Ajouter une séance
+export const addWorkout = async (userId, workout) => {
+  try {
+    const docRef = await addDoc(collection(db, 'workouts'), {
+      ...workout,
+      userId,
+      createdAt: new Date().toISOString(),
+    });
+    return { success: true, id: docRef.id };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+};
+
+// Récupérer les séances d'un utilisateur
+export const getUserWorkouts = async (userId) => {
+  try {
+    const q = query(
+      collection(db, 'workouts'),
+      where('userId', '==', userId),
+      orderBy('createdAt', 'desc')
+    );
+    const querySnapshot = await getDocs(q);
+    const workouts = [];
+    querySnapshot.forEach((doc) => {
+      workouts.push({ id: doc.id, ...doc.data() });
+    });
+    return { success: true, workouts };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+};
+
+// Supprimer une séance
+export const deleteWorkout = async (workoutId) => {
+  try {
+    await deleteDoc(doc(db, 'workouts', workoutId));
+    return { success: true };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+};
+
+// Mettre à jour une séance
+export const updateWorkout = async (workoutId, updates) => {
+  try {
+    await updateDoc(doc(db, 'workouts', workoutId), {
+      ...updates,
+      updatedAt: new Date().toISOString(),
+    });
+    return { success: true };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+};</code></pre>
+        </div>
+
+        <p>Utilisation dans un composant :</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - Sync avec Firestore</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { useState, useEffect } from 'react';
+import { View, FlatList, Text } from 'react-native';
+import { auth } from '../config/firebase';
+import { getUserWorkouts, addWorkout } from '../services/workouts';
+
+export default function WorkoutsScreen() {
+  const [workouts, setWorkouts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    loadWorkouts();
+  }, []);
+
+  const loadWorkouts = async () => {
+    const userId = auth.currentUser?.uid;
+    if (!userId) return;
+
+    const result = await getUserWorkouts(userId);
+    if (result.success) {
+      setWorkouts(result.workouts);
+    }
+    setLoading(false);
+  };
+
+  const saveWorkout = async (workout) => {
+    const userId = auth.currentUser?.uid;
+    if (!userId) return;
+
+    const result = await addWorkout(userId, workout);
+    if (result.success) {
+      loadWorkouts(); // Recharger la liste
+    }
+  };
+
+  // ... render
+}</code></pre>
+        </div>
+
+        <!-- Section 5: Supabase (alternative) -->
+        <h2>⚡ Alternative : Supabase</h2>
+
+        <p>Supabase est une alternative open-source à Firebase, basée sur PostgreSQL. Plus de flexibilité pour les requêtes SQL complexes.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Bash - Installation Supabase</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-bash">npm install @supabase/supabase-js</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript - config/supabase.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">import { createClient } from '@supabase/supabase-js';
+
+const supabaseUrl = 'https://xxx.supabase.co';
+const supabaseKey = 'eyJhbGciOi...';
+
+export const supabase = createClient(supabaseUrl, supabaseKey);
+
+// Authentification
+export const signUp = async (email, password) => {
+  const { data, error } = await supabase.auth.signUp({ email, password });
+  return { data, error };
+};
+
+export const signIn = async (email, password) => {
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+  });
+  return { data, error };
+};
+
+// CRUD sur workouts
+export const getWorkouts = async (userId) => {
+  const { data, error } = await supabase
+    .from('workouts')
+    .select('*')
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false });
+  return { data, error };
+};
+
+export const addWorkout = async (workout) => {
+  const { data, error } = await supabase
+    .from('workouts')
+    .insert([workout])
+    .select();
+  return { data, error };
+};</code></pre>
+        </div>
+
+        <!-- Quiz -->
+        <div class="quiz" data-correct="b" data-success-msg="Exact ! Firebase utilise Firestore (NoSQL), Supabase utilise PostgreSQL (SQL relationnel)." data-error-msg="Non, Firebase = Firestore (NoSQL), Supabase = PostgreSQL (SQL).">
+          <div class="quiz-header">
+            <span>🧠</span>
+            <strong>Quiz</strong>
+          </div>
+          <p class="quiz-question">Quelle est la différence principale entre Firebase et Supabase ?</p>
+          <div class="quiz-options">
+            <label class="quiz-option" data-value="a">
+              <span class="quiz-option-marker">A</span>
+              <span>Firebase est payant, Supabase gratuit</span>
+            </label>
+            <label class="quiz-option" data-value="b">
+              <span class="quiz-option-marker">B</span>
+              <span>Firebase = NoSQL, Supabase = PostgreSQL</span>
+            </label>
+            <label class="quiz-option" data-value="c">
+              <span class="quiz-option-marker">C</span>
+              <span>Aucune différence, c'est pareil</span>
+            </label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Section 6: Build de l'app -->
+        <h2>📦 Builder l'app</h2>
+
+        <p>EAS Build (Expo Application Services) permet de créer les binaires iOS (.ipa) et Android (.apk/.aab) dans le cloud.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Bash - Installation EAS CLI</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-bash"># Installer EAS CLI
+npm install -g eas-cli
+
+# Se connecter
+eas login
+
+# Configurer le projet
+eas build:configure</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSON - app.json (config)</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-json">{
+  "expo": {
+    "name": "FitTracker Pro",
+    "slug": "fittracker-pro",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a0a0f"
+    },
+    "ios": {
+      "bundleIdentifier": "com.yourname.fittrackerpro",
+      "buildNumber": "1",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.yourname.fittrackerpro",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0a0a0f"
+      }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "your-project-id"
+      }
+    }
+  }
+}</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Bash - Lancer un build</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-bash"># Build Android (APK pour test)
+eas build --platform android --profile preview
+
+# Build Android (AAB pour Play Store)
+eas build --platform android --profile production
+
+# Build iOS (nécessite compte Apple Developer - 99$/an)
+eas build --platform ios --profile production
+
+# Build les deux plateformes
+eas build --platform all</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <span class="info-box-icon">💰</span>
+          <div>
+            <strong>Coûts de publication</strong><br>
+            <ul style="margin: 8px 0 0 0; padding-left: 1.2rem;">
+              <li><strong>Google Play Store</strong> : 25$ une seule fois</li>
+              <li><strong>Apple App Store</strong> : 99$/an (abonnement)</li>
+              <li><strong>EAS Build</strong> : Gratuit avec limites, puis à partir de 29$/mois</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Section 7: Publication -->
+        <h2>🚀 Publier sur les stores</h2>
+
+        <div class="card">
+          <h3>📱 Google Play Store</h3>
+          <ol style="color: var(--text-secondary); padding-left: 1.5rem; line-height: 1.8;">
+            <li>Créer un compte développeur sur <strong>play.google.com/console</strong> (25$)</li>
+            <li>Créer une nouvelle application</li>
+            <li>Remplir la fiche de l'app (nom, description, captures d'écran, icône)</li>
+            <li>Uploader le fichier <code>.aab</code> généré par EAS Build</li>
+            <li>Configurer la politique de confidentialité et les contenus</li>
+            <li>Soumettre pour review (délai : quelques heures à 1-2 jours)</li>
+          </ol>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+          <h3>🍎 Apple App Store</h3>
+          <ol style="color: var(--text-secondary); padding-left: 1.5rem; line-height: 1.8;">
+            <li>Créer un compte Apple Developer (99$/an)</li>
+            <li>Créer un App ID dans le portail développeur</li>
+            <li>Créer l'app sur <strong>App Store Connect</strong></li>
+            <li>Uploader le fichier <code>.ipa</code> via EAS Submit ou Transporter</li>
+            <li>Remplir toutes les métadonnées (description, screenshots, mots-clés)</li>
+            <li>Soumettre pour review (délai : 1-3 jours généralement)</li>
+          </ol>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Bash - Soumettre automatiquement</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-bash"># Soumettre sur Google Play
+eas submit --platform android
+
+# Soumettre sur App Store
+eas submit --platform ios</code></pre>
+        </div>
+
+        <!-- Section 8: Assets requis -->
+        <h2>🎨 Assets requis pour la publication</h2>
+
+        <div class="card">
+          <h3>Fichiers nécessaires</h3>
+          <ul style="color: var(--text-secondary); padding-left: 1.5rem; line-height: 1.8;">
+            <li><strong>Icône de l'app</strong> : 1024×1024px (PNG, sans transparence pour iOS)</li>
+            <li><strong>Icône adaptive Android</strong> : 1024×1024px (foreground + background)</li>
+            <li><strong>Splash screen</strong> : 1284×2778px recommandé</li>
+            <li><strong>Screenshots</strong> :
+              <ul style="margin-top: 8px;">
+                <li>iOS : 5 captures minimum (6.5" et 5.5")</li>
+                <li>Android : 2 captures minimum, 8 maximum</li>
+              </ul>
+            </li>
+            <li><strong>Feature graphic Android</strong> : 1024×500px</li>
+            <li><strong>Politique de confidentialité</strong> : URL publique obligatoire</li>
+          </ul>
+        </div>
+
+        <div class="info-box tip">
+          <span class="info-box-icon">🛠️</span>
+          <div>
+            <strong>Outils utiles</strong><br>
+            <ul style="margin: 8px 0 0 0; padding-left: 1.2rem;">
+              <li><strong>Figma</strong> : Design de l'icône et des screenshots</li>
+              <li><strong>AppIcon.co</strong> : Générer toutes les tailles d'icônes</li>
+              <li><strong>Hotpot.ai</strong> : Créer des screenshots avec mockups</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Exercice pratique -->
+        <div class="exercise-box">
+          <div class="exercise-header">
+            <span>🎯</span>
+            <h3>À toi de jouer !</h3>
+          </div>
+          <p>Finalise ton app :</p>
+          <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>Intègre AsyncStorage pour sauvegarder les données localement</li>
+            <li>Configure Firebase ou Supabase</li>
+            <li>Implémente l'authentification (écran login/signup)</li>
+            <li>Synchronise au moins les séances d'entraînement dans le cloud</li>
+            <li>Prépare les assets (icône, splash, screenshots)</li>
+            <li>Lance un build de test avec EAS Build</li>
+          </ul>
+        </div>
+
+        <div class="collapsible">
+          <div class="collapsible-header">
+            <span class="collapsible-title">
+              <span>👀</span>
+              Voir la solution (AuthContext)
+            </span>
+            <span class="collapsible-icon">▼</span>
+          </div>
+          <div class="collapsible-content">
+            <div class="collapsible-body">
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-lang">JSX - contexts/AuthContext.js</span>
+                  <button class="code-copy">📋 Copier</button>
+                </div>
+                <pre><code class="language-jsx">import { createContext, useState, useEffect, useContext } from 'react';
+import { onAuthChange } from '../services/auth';
+
+const AuthContext = createContext({});
+
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const unsubscribe = onAuthChange((user) => {
+      setUser(user);
+      setLoading(false);
+    });
+
+    return unsubscribe;
+  }, []);
+
+  return (
+    &lt;AuthContext.Provider value={{ user, loading }}&gt;
+      {children}
+    &lt;/AuthContext.Provider&gt;
+  );
+};
+
+export const useAuth = () => useContext(AuthContext);
+
+// Utilisation dans App.js:
+// &lt;AuthProvider&gt;
+//   &lt;Navigation /&gt;
+// &lt;/AuthProvider&gt;</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini projet final -->
+        <h2>🏆 Projet final</h2>
+
+        <div class="exercise-box">
+          <div class="exercise-header">
+            <span>🎉</span>
+            <h3>Challenge final : Publie ton app !</h3>
+          </div>
+          <p>Checklist complète pour publier FitTracker Pro :</p>
+          <ol style="color: var(--text-secondary); padding-left: 1.5rem; line-height: 1.8;">
+            <li>✅ <strong>Fonctionnalités</strong> : Toutes les features des modules 5-6 fonctionnent</li>
+            <li>✅ <strong>Design</strong> : Mode sombre, animations, cohérence visuelle</li>
+            <li>✅ <strong>Auth</strong> : Login/signup fonctionnel (email ou Google)</li>
+            <li>✅ <strong>Sync</strong> : Données sauvegardées dans Firebase/Supabase</li>
+            <li>✅ <strong>Tests</strong> : Teste sur un vrai téléphone (Expo Go ou build)</li>
+            <li>✅ <strong>Assets</strong> : Icône, splash, screenshots professionnels</li>
+            <li>✅ <strong>Légal</strong> : Politique de confidentialité rédigée et hébergée</li>
+            <li>✅ <strong>Build</strong> : <code>eas build --platform android</code></li>
+            <li>✅ <strong>Publication</strong> : Soumets sur Google Play (ou App Store si compte dev)</li>
+            <li>✅ <strong>Partage</strong> : Envoie le lien de ton app à tes proches ! 🚀</li>
+          </ol>
+        </div>
+
+        <!-- Ce qu'on a appris -->
+        <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; color: white; margin-top: 3rem;">
+          <h2 style="color: white;">🎓 Récap de la formation</h2>
+          <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; line-height: 1.8;">
+            Tu es parti de <strong>zéro</strong> en développement mobile et maintenant tu maîtrises :
+          </p>
+          <ul style="color: rgba(255,255,255,0.9); padding-left: 1.5rem; line-height: 1.8;">
+            <li>Les fondamentaux du JavaScript moderne (ES6+)</li>
+            <li>React : composants, hooks, state management</li>
+            <li>React Native & Expo : création d'apps mobiles natives</li>
+            <li>Navigation entre écrans, listes performantes, formulaires</li>
+            <li>Design UI/UX, mode sombre, animations fluides</li>
+            <li>Backend Firebase/Supabase, authentification, BDD cloud</li>
+            <li>Build et publication sur les stores iOS et Android</li>
+          </ul>
+          <p style="color: white; font-size: 1.2rem; margin-top: 1.5rem;">
+            <strong>Tu as créé une vraie app mobile complète de A à Z. Bravo ! 🎉</strong>
+          </p>
+        </div>
+
+        <!-- Checklist -->
+        <div class="checklist">
+          <div class="checklist-header">
+            <span>✅</span>
+            <span>Compétences acquises - Module 8</span>
+          </div>
+          <div class="checklist-items">
+            <div class="checklist-item" data-id="m8-1">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je sais utiliser AsyncStorage</span>
+            </div>
+            <div class="checklist-item" data-id="m8-2">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">J'ai configuré Firebase ou Supabase</span>
+            </div>
+            <div class="checklist-item" data-id="m8-3">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">J'ai implémenté l'authentification</span>
+            </div>
+            <div class="checklist-item" data-id="m8-4">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je sais synchroniser les données cloud</span>
+            </div>
+            <div class="checklist-item" data-id="m8-5">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">J'ai utilisé EAS Build</span>
+            </div>
+            <div class="checklist-item" data-id="m8-6">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je connais le process de publication</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="module-nav">
+          <a href="module7.html" class="module-nav-btn prev">
+            ← <span>Module 7</span>
+          </a>
+          <button class="btn btn-primary btn-complete-module">
+            ✓ Marquer comme terminé
+          </button>
+          <a href="index.html" class="module-nav-btn next">
+            <span>Retour à l'accueil</span> 🏠
+          </a>
+        </div>
+
+        <footer class="footer">
+          <p style="font-size: 1.3rem; font-weight: bold;">🎉 FÉLICITATIONS ! Tu es maintenant développeur mobile ! 🎉</p>
+          <p>Tu as créé une app complète. Continue à coder, à apprendre et à construire des trucs incroyables ! 💪🚀</p>
+          <p style="font-size: 0.9rem; margin-top: 2rem;">Fait avec 💜 pour Madyson - Keep pushing! 🏋️</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

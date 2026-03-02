@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 5 - App Musculation | Madyson Learning</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+  <button class="menu-toggle">☰</button>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-logo">💪</span>
+        <div>
+          <div class="sidebar-title">Madyson Learning</div>
+          <div class="sidebar-subtitle">Dev Mobile from Zero</div>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-label">
+          <span>Progression</span>
+          <span class="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav>
+        <div class="nav-section">
+          <div class="nav-section-title">Menu</div>
+          <ul class="nav-list">
+            <li class="nav-item"><a href="index.html" class="nav-link"><span class="nav-emoji">🏠</span>Accueil</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Modules</div>
+          <ul class="nav-list">
+            <li class="nav-item"><a href="module1.html" class="nav-link" data-module="1"><span class="nav-emoji">🚀</span>1. Les Bases</a></li>
+            <li class="nav-item"><a href="module2.html" class="nav-link" data-module="2"><span class="nav-emoji">📦</span>2. JavaScript</a></li>
+            <li class="nav-item"><a href="module3.html" class="nav-link" data-module="3"><span class="nav-emoji">⚛️</span>3. React</a></li>
+            <li class="nav-item"><a href="module4.html" class="nav-link" data-module="4"><span class="nav-emoji">📱</span>4. React Native</a></li>
+            <li class="nav-item"><a href="module5.html" class="nav-link active" data-module="5"><span class="nav-emoji">🏋️</span>5. App Muscu</a></li>
+            <li class="nav-item"><a href="module6.html" class="nav-link" data-module="6"><span class="nav-emoji">🥗</span>6. App Nutrition</a></li>
+            <li class="nav-item"><a href="module7.html" class="nav-link" data-module="7"><span class="nav-emoji">🎨</span>7. Design & UX</a></li>
+            <li class="nav-item"><a href="module8.html" class="nav-link" data-module="8"><span class="nav-emoji">☁️</span>8. Backend & Pub</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content-wrapper">
+        <span class="hero-badge">Module 5 sur 8</span>
+        <h1>🏋️ App Musculation</h1>
+        <p style="font-size: 1.1rem; color: var(--text-secondary);">
+          On entre dans le vif du sujet ! Tu vas créer la partie musculation de FitTracker : liste d'exercices par muscle, création de séances, timer de repos et historique. Let's go! 💪
+        </p>
+
+        <!-- Objectifs -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">🎯</span>
+            <h3 class="card-title">Objectifs de ce module</h3>
+          </div>
+          <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>Créer une base de données d'exercices par groupe musculaire</li>
+            <li>Afficher et filtrer les exercices</li>
+            <li>Créer et gérer des séances d'entraînement</li>
+            <li>Implémenter un timer de repos entre les séries</li>
+            <li>Enregistrer et afficher l'historique des séances</li>
+            <li>Calculer les statistiques (volume, PR, etc.)</li>
+          </ul>
+        </div>
+
+        <!-- Section 1: Base de données exercices -->
+        <h2>📚 Base de données des exercices</h2>
+
+        <p>On commence par créer notre "base de données" locale d'exercices. Plus tard on la connectera à Firebase, mais pour l'instant on utilise un simple fichier JavaScript.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript - data/exercises.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">// Les groupes musculaires
+export const muscleGroups = [
+  { id: 'chest', name: 'Pectoraux', emoji: '🫁' },
+  { id: 'back', name: 'Dos', emoji: '🔙' },
+  { id: 'shoulders', name: 'Épaules', emoji: '💪' },
+  { id: 'biceps', name: 'Biceps', emoji: '💪' },
+  { id: 'triceps', name: 'Triceps', emoji: '💪' },
+  { id: 'legs', name: 'Jambes', emoji: '🦵' },
+  { id: 'abs', name: 'Abdos', emoji: '🎯' },
+  { id: 'cardio', name: 'Cardio', emoji: '❤️' },
+];
+
+// La liste des exercices
+export const exercises = [
+  // Pectoraux
+  {
+    id: '1',
+    name: 'Développé couché',
+    muscle: 'chest',
+    equipment: 'barbell',
+    difficulty: 2,
+    description: 'Le roi des exercices pour les pectoraux.',
+    tips: 'Garde les omoplates serrées et les pieds au sol.',
+  },
+  {
+    id: '2',
+    name: 'Développé incliné haltères',
+    muscle: 'chest',
+    equipment: 'dumbbell',
+    difficulty: 2,
+    description: 'Cible le haut des pectoraux.',
+    tips: 'Angle de 30-45 degrés, pas plus.',
+  },
+  {
+    id: '3',
+    name: 'Pompes',
+    muscle: 'chest',
+    equipment: 'bodyweight',
+    difficulty: 1,
+    description: 'Exercice de base au poids du corps.',
+    tips: 'Corps gainé, descends jusqu\'à ce que ta poitrine frôle le sol.',
+  },
+  {
+    id: '4',
+    name: 'Écarté à la poulie',
+    muscle: 'chest',
+    equipment: 'cable',
+    difficulty: 1,
+    description: 'Isolation parfaite pour les pectoraux.',
+    tips: 'Léger fléchissement des coudes, contracte bien en fin de mouvement.',
+  },
+
+  // Dos
+  {
+    id: '5',
+    name: 'Tractions',
+    muscle: 'back',
+    equipment: 'bodyweight',
+    difficulty: 3,
+    description: 'Le meilleur exercice pour le dos.',
+    tips: 'Prise légèrement plus large que les épaules.',
+  },
+  {
+    id: '6',
+    name: 'Rowing barre',
+    muscle: 'back',
+    equipment: 'barbell',
+    difficulty: 2,
+    description: 'Excellent pour l\'épaisseur du dos.',
+    tips: 'Dos bien droit, tire vers le nombril.',
+  },
+  {
+    id: '7',
+    name: 'Tirage vertical',
+    muscle: 'back',
+    equipment: 'cable',
+    difficulty: 1,
+    description: 'Alternative aux tractions.',
+    tips: 'Tire vers la poitrine, pas derrière la nuque.',
+  },
+
+  // Épaules
+  {
+    id: '8',
+    name: 'Développé militaire',
+    muscle: 'shoulders',
+    equipment: 'barbell',
+    difficulty: 2,
+    description: 'Exercice de base pour les épaules.',
+    tips: 'Ne cambre pas le dos, gaine les abdos.',
+  },
+  {
+    id: '9',
+    name: 'Élévations latérales',
+    muscle: 'shoulders',
+    equipment: 'dumbbell',
+    difficulty: 1,
+    description: 'Isolation du deltoïde moyen.',
+    tips: 'Léger fléchissement des coudes, monte jusqu\'à parallèle.',
+  },
+
+  // Biceps
+  {
+    id: '10',
+    name: 'Curl barre',
+    muscle: 'biceps',
+    equipment: 'barbell',
+    difficulty: 1,
+    description: 'L\'exercice classique pour les biceps.',
+    tips: 'Coudes fixes le long du corps.',
+  },
+  {
+    id: '11',
+    name: 'Curl haltères',
+    muscle: 'biceps',
+    equipment: 'dumbbell',
+    difficulty: 1,
+    description: 'Permet une rotation du poignet.',
+    tips: 'Commence paume vers toi, finis paume vers le haut.',
+  },
+
+  // Triceps
+  {
+    id: '12',
+    name: 'Dips',
+    muscle: 'triceps',
+    equipment: 'bodyweight',
+    difficulty: 2,
+    description: 'Excellent pour les triceps et pectoraux.',
+    tips: 'Penché en avant = pecs, droit = triceps.',
+  },
+  {
+    id: '13',
+    name: 'Extension poulie haute',
+    muscle: 'triceps',
+    equipment: 'cable',
+    difficulty: 1,
+    description: 'Isolation des triceps.',
+    tips: 'Coudes fixes, contracte bien en bas.',
+  },
+
+  // Jambes
+  {
+    id: '14',
+    name: 'Squat',
+    muscle: 'legs',
+    equipment: 'barbell',
+    difficulty: 3,
+    description: 'Le roi des exercices !',
+    tips: 'Genoux dans l\'axe des pieds, descends jusqu\'à parallèle.',
+  },
+  {
+    id: '15',
+    name: 'Soulevé de terre',
+    muscle: 'legs',
+    equipment: 'barbell',
+    difficulty: 3,
+    description: 'Travaille tout le corps.',
+    tips: 'Dos plat, pousse avec les jambes.',
+  },
+  {
+    id: '16',
+    name: 'Presse à cuisses',
+    muscle: 'legs',
+    equipment: 'machine',
+    difficulty: 1,
+    description: 'Alternative au squat.',
+    tips: 'Ne verrouille pas les genoux en haut.',
+  },
+  {
+    id: '17',
+    name: 'Leg curl',
+    muscle: 'legs',
+    equipment: 'machine',
+    difficulty: 1,
+    description: 'Isolation des ischio-jambiers.',
+    tips: 'Mouvement contrôlé, contracte bien en haut.',
+  },
+
+  // Abdos
+  {
+    id: '18',
+    name: 'Crunch',
+    muscle: 'abs',
+    equipment: 'bodyweight',
+    difficulty: 1,
+    description: 'Exercice de base pour les abdos.',
+    tips: 'Ne tire pas sur la nuque, contracte les abdos.',
+  },
+  {
+    id: '19',
+    name: 'Planche',
+    muscle: 'abs',
+    equipment: 'bodyweight',
+    difficulty: 1,
+    description: 'Gainage statique.',
+    tips: 'Corps aligné, ne creuse pas le dos.',
+  },
+  {
+    id: '20',
+    name: 'Relevé de jambes',
+    muscle: 'abs',
+    equipment: 'bodyweight',
+    difficulty: 2,
+    description: 'Travaille le bas des abdos.',
+    tips: 'Contrôle la descente, ne balance pas.',
+  },
+];
+
+// Fonction pour filtrer par muscle
+export const getExercisesByMuscle = (muscleId) => {
+  return exercises.filter(ex => ex.muscle === muscleId);
+};
+
+// Fonction pour trouver un exercice
+export const getExerciseById = (id) => {
+  return exercises.find(ex => ex.id === id);
+};</code></pre>
+        </div>
+
+        <!-- Section 2: Liste des exercices -->
+        <h2>📋 Afficher les exercices</h2>
+
+        <h3>Écran liste des exercices</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - app/(tabs)/workout.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
+import { useRouter } from 'expo-router';
+import { muscleGroups, getExercisesByMuscle } from '../../data/exercises';
+
+export default function WorkoutScreen() {
+  const router = useRouter();
+  const [selectedMuscle, setSelectedMuscle] = useState(null);
+
+  const exercisesForMuscle = selectedMuscle
+    ? getExercisesByMuscle(selectedMuscle)
+    : [];
+
+  return (
+    &lt;View style={styles.container}&gt;
+      {/* Header */}
+      &lt;View style={styles.header}&gt;
+        &lt;Text style={styles.title}&gt;🏋️ Musculation&lt;/Text&gt;
+        &lt;TouchableOpacity
+          style={styles.newWorkoutBtn}
+          onPress={() => router.push('/workout/new')}
+        &gt;
+          &lt;Text style={styles.newWorkoutText}&gt;+ Nouvelle séance&lt;/Text&gt;
+        &lt;/TouchableOpacity&gt;
+      &lt;/View&gt;
+
+      {/* Filtres par muscle */}
+      &lt;Text style={styles.sectionTitle}&gt;Groupes musculaires&lt;/Text&gt;
+      &lt;FlatList
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        data={muscleGroups}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={styles.muscleList}
+        renderItem={({ item }) => (
+          &lt;TouchableOpacity
+            style={[
+              styles.muscleChip,
+              selectedMuscle === item.id && styles.muscleChipActive
+            ]}
+            onPress={() => setSelectedMuscle(
+              selectedMuscle === item.id ? null : item.id
+            )}
+          &gt;
+            &lt;Text style={styles.muscleEmoji}&gt;{item.emoji}&lt;/Text&gt;
+            &lt;Text style={[
+              styles.muscleName,
+              selectedMuscle === item.id && styles.muscleNameActive
+            ]}&gt;
+              {item.name}
+            &lt;/Text&gt;
+          &lt;/TouchableOpacity&gt;
+        )}
+      /&gt;
+
+      {/* Liste des exercices */}
+      {selectedMuscle ? (
+        &lt;FlatList
+          data={exercisesForMuscle}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={styles.exerciseList}
+          renderItem={({ item }) => (
+            &lt;TouchableOpacity
+              style={styles.exerciseCard}
+              onPress={() => router.push(`/exercise/${item.id}`)}
+            &gt;
+              &lt;View style={styles.exerciseInfo}&gt;
+                &lt;Text style={styles.exerciseName}&gt;{item.name}&lt;/Text&gt;
+                &lt;Text style={styles.exerciseDesc}&gt;{item.description}&lt;/Text&gt;
+                &lt;View style={styles.tags}&gt;
+                  &lt;View style={styles.tag}&gt;
+                    &lt;Text style={styles.tagText}&gt;{item.equipment}&lt;/Text&gt;
+                  &lt;/View&gt;
+                  &lt;View style={styles.tag}&gt;
+                    &lt;Text style={styles.tagText}&gt;
+                      {'⭐'.repeat(item.difficulty)}
+                    &lt;/Text&gt;
+                  &lt;/View&gt;
+                &lt;/View&gt;
+              &lt;/View&gt;
+              &lt;Text style={styles.arrow}&gt;›&lt;/Text&gt;
+            &lt;/TouchableOpacity&gt;
+          )}
+        /&gt;
+      ) : (
+        &lt;View style={styles.placeholder}&gt;
+          &lt;Text style={styles.placeholderEmoji}&gt;👆&lt;/Text&gt;
+          &lt;Text style={styles.placeholderText}&gt;
+            Sélectionne un groupe musculaire
+          &lt;/Text&gt;
+        &lt;/View&gt;
+      )}
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#0a0a0f',
+  },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: 20,
+    paddingTop: 60,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  newWorkoutBtn: {
+    backgroundColor: '#8b5cf6',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 20,
+  },
+  newWorkoutText: {
+    color: '#ffffff',
+    fontWeight: '600',
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#a0a0b0',
+    paddingHorizontal: 20,
+    marginBottom: 12,
+  },
+  muscleList: {
+    paddingHorizontal: 16,
+    paddingBottom: 20,
+  },
+  muscleChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#1a1a25',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 20,
+    marginHorizontal: 4,
+    borderWidth: 1,
+    borderColor: '#2a2a3a',
+  },
+  muscleChipActive: {
+    backgroundColor: '#8b5cf6',
+    borderColor: '#8b5cf6',
+  },
+  muscleEmoji: {
+    fontSize: 18,
+    marginRight: 6,
+  },
+  muscleName: {
+    color: '#a0a0b0',
+    fontWeight: '500',
+  },
+  muscleNameActive: {
+    color: '#ffffff',
+  },
+  exerciseList: {
+    padding: 20,
+  },
+  exerciseCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#1a1a25',
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 12,
+  },
+  exerciseInfo: {
+    flex: 1,
+  },
+  exerciseName: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#ffffff',
+    marginBottom: 4,
+  },
+  exerciseDesc: {
+    fontSize: 14,
+    color: '#a0a0b0',
+    marginBottom: 8,
+  },
+  tags: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  tag: {
+    backgroundColor: '#12121a',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 12,
+  },
+  tagText: {
+    fontSize: 12,
+    color: '#6a6a7a',
+  },
+  arrow: {
+    fontSize: 24,
+    color: '#6a6a7a',
+  },
+  placeholder: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  placeholderEmoji: {
+    fontSize: 60,
+    marginBottom: 16,
+  },
+  placeholderText: {
+    fontSize: 16,
+    color: '#6a6a7a',
+  },
+});</code></pre>
+        </div>
+
+        <!-- Section 3: Créer une séance -->
+        <h2>📝 Créer une séance</h2>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - app/workout/new.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+import { View, Text, TextInput, FlatList, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+import { useRouter } from 'expo-router';
+import { exercises, muscleGroups } from '../../data/exercises';
+
+export default function NewWorkoutScreen() {
+  const router = useRouter();
+
+  const [workoutName, setWorkoutName] = useState('');
+  const [selectedExercises, setSelectedExercises] = useState([]);
+  const [filterMuscle, setFilterMuscle] = useState(null);
+
+  // Filtrer les exercices
+  const filteredExercises = filterMuscle
+    ? exercises.filter(ex => ex.muscle === filterMuscle)
+    : exercises;
+
+  // Ajouter/retirer un exercice
+  const toggleExercise = (exercise) => {
+    const isSelected = selectedExercises.find(ex => ex.id === exercise.id);
+
+    if (isSelected) {
+      setSelectedExercises(selectedExercises.filter(ex => ex.id !== exercise.id));
+    } else {
+      setSelectedExercises([
+        ...selectedExercises,
+        {
+          ...exercise,
+          sets: 3,        // 3 séries par défaut
+          reps: 10,       // 10 reps par défaut
+          weight: 0,      // Poids à définir
+        }
+      ]);
+    }
+  };
+
+  // Modifier les paramètres d'un exercice
+  const updateExerciseParams = (exerciseId, field, value) => {
+    setSelectedExercises(selectedExercises.map(ex =>
+      ex.id === exerciseId
+        ? { ...ex, [field]: parseInt(value) || 0 }
+        : ex
+    ));
+  };
+
+  // Sauvegarder la séance
+  const saveWorkout = () => {
+    if (!workoutName.trim()) {
+      Alert.alert('Erreur', 'Donne un nom à ta séance !');
+      return;
+    }
+    if (selectedExercises.length === 0) {
+      Alert.alert('Erreur', 'Ajoute au moins un exercice !');
+      return;
+    }
+
+    const workout = {
+      id: Date.now().toString(),
+      name: workoutName,
+      exercises: selectedExercises,
+      createdAt: new Date().toISOString(),
+    };
+
+    // TODO: Sauvegarder dans AsyncStorage ou Firebase
+    console.log('Séance créée:', workout);
+
+    Alert.alert('Succès', 'Séance créée !', [
+      { text: 'OK', onPress: () => router.back() }
+    ]);
+  };
+
+  return (
+    &lt;View style={styles.container}&gt;
+      {/* Nom de la séance */}
+      &lt;TextInput
+        style={styles.nameInput}
+        placeholder="Nom de la séance (ex: Push Day)"
+        placeholderTextColor="#6a6a7a"
+        value={workoutName}
+        onChangeText={setWorkoutName}
+      /&gt;
+
+      {/* Exercices sélectionnés */}
+      {selectedExercises.length > 0 && (
+        &lt;View style={styles.selectedSection}&gt;
+          &lt;Text style={styles.sectionTitle}&gt;
+            Exercices sélectionnés ({selectedExercises.length})
+          &lt;/Text&gt;
+
+          {selectedExercises.map((exercise) => (
+            &lt;View key={exercise.id} style={styles.selectedCard}&gt;
+              &lt;View style={styles.selectedHeader}&gt;
+                &lt;Text style={styles.selectedName}&gt;{exercise.name}&lt;/Text&gt;
+                &lt;TouchableOpacity onPress={() => toggleExercise(exercise)}&gt;
+                  &lt;Text style={styles.removeBtn}&gt;✕&lt;/Text&gt;
+                &lt;/TouchableOpacity&gt;
+              &lt;/View&gt;
+
+              &lt;View style={styles.paramsRow}&gt;
+                &lt;View style={styles.paramBox}&gt;
+                  &lt;Text style={styles.paramLabel}&gt;Séries&lt;/Text&gt;
+                  &lt;TextInput
+                    style={styles.paramInput}
+                    keyboardType="numeric"
+                    value={exercise.sets.toString()}
+                    onChangeText={(v) => updateExerciseParams(exercise.id, 'sets', v)}
+                  /&gt;
+                &lt;/View&gt;
+
+                &lt;Text style={styles.paramX}&gt;x&lt;/Text&gt;
+
+                &lt;View style={styles.paramBox}&gt;
+                  &lt;Text style={styles.paramLabel}&gt;Reps&lt;/Text&gt;
+                  &lt;TextInput
+                    style={styles.paramInput}
+                    keyboardType="numeric"
+                    value={exercise.reps.toString()}
+                    onChangeText={(v) => updateExerciseParams(exercise.id, 'reps', v)}
+                  /&gt;
+                &lt;/View&gt;
+
+                &lt;View style={styles.paramBox}&gt;
+                  &lt;Text style={styles.paramLabel}&gt;Poids (kg)&lt;/Text&gt;
+                  &lt;TextInput
+                    style={styles.paramInput}
+                    keyboardType="numeric"
+                    value={exercise.weight.toString()}
+                    onChangeText={(v) => updateExerciseParams(exercise.id, 'weight', v)}
+                  /&gt;
+                &lt;/View&gt;
+              &lt;/View&gt;
+            &lt;/View&gt;
+          ))}
+        &lt;/View&gt;
+      )}
+
+      {/* Filtres */}
+      &lt;FlatList
+        horizontal
+        data={[{ id: null, name: 'Tous', emoji: '📋' }, ...muscleGroups]}
+        keyExtractor={(item) => item.id || 'all'}
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.filterList}
+        renderItem={({ item }) => (
+          &lt;TouchableOpacity
+            style={[
+              styles.filterChip,
+              filterMuscle === item.id && styles.filterChipActive
+            ]}
+            onPress={() => setFilterMuscle(item.id)}
+          &gt;
+            &lt;Text&gt;{item.emoji}&lt;/Text&gt;
+          &lt;/TouchableOpacity&gt;
+        )}
+      /&gt;
+
+      {/* Liste des exercices */}
+      &lt;FlatList
+        data={filteredExercises}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={styles.exerciseList}
+        renderItem={({ item }) => {
+          const isSelected = selectedExercises.find(ex => ex.id === item.id);
+          return (
+            &lt;TouchableOpacity
+              style={[styles.exerciseItem, isSelected && styles.exerciseItemSelected]}
+              onPress={() => toggleExercise(item)}
+            &gt;
+              &lt;Text style={styles.exerciseItemName}&gt;{item.name}&lt;/Text&gt;
+              &lt;Text style={styles.checkmark}&gt;
+                {isSelected ? '✓' : '+'}
+              &lt;/Text&gt;
+            &lt;/TouchableOpacity&gt;
+          );
+        }}
+      /&gt;
+
+      {/* Bouton sauvegarder */}
+      &lt;TouchableOpacity style={styles.saveBtn} onPress={saveWorkout}&gt;
+        &lt;Text style={styles.saveBtnText}&gt;💾 Créer la séance&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#0a0a0f',
+  },
+  nameInput: {
+    backgroundColor: '#1a1a25',
+    margin: 20,
+    marginTop: 60,
+    padding: 16,
+    borderRadius: 12,
+    color: '#ffffff',
+    fontSize: 18,
+    borderWidth: 1,
+    borderColor: '#2a2a3a',
+  },
+  selectedSection: {
+    paddingHorizontal: 20,
+    marginBottom: 10,
+  },
+  sectionTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#8b5cf6',
+    marginBottom: 10,
+  },
+  selectedCard: {
+    backgroundColor: '#1a1a25',
+    padding: 12,
+    borderRadius: 12,
+    marginBottom: 8,
+    borderWidth: 1,
+    borderColor: '#8b5cf6',
+  },
+  selectedHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  selectedName: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#ffffff',
+  },
+  removeBtn: {
+    color: '#ef4444',
+    fontSize: 18,
+    padding: 4,
+  },
+  paramsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  paramBox: {
+    flex: 1,
+  },
+  paramLabel: {
+    fontSize: 11,
+    color: '#6a6a7a',
+    marginBottom: 4,
+  },
+  paramInput: {
+    backgroundColor: '#12121a',
+    padding: 10,
+    borderRadius: 8,
+    color: '#ffffff',
+    textAlign: 'center',
+    fontSize: 16,
+  },
+  paramX: {
+    color: '#6a6a7a',
+    fontSize: 16,
+    marginTop: 14,
+  },
+  filterList: {
+    paddingHorizontal: 16,
+    paddingBottom: 10,
+  },
+  filterChip: {
+    padding: 10,
+    backgroundColor: '#1a1a25',
+    borderRadius: 20,
+    marginHorizontal: 4,
+  },
+  filterChipActive: {
+    backgroundColor: '#8b5cf6',
+  },
+  exerciseList: {
+    padding: 20,
+    paddingBottom: 100,
+  },
+  exerciseItem: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: '#1a1a25',
+    padding: 14,
+    borderRadius: 10,
+    marginBottom: 8,
+  },
+  exerciseItemSelected: {
+    borderColor: '#8b5cf6',
+    borderWidth: 1,
+  },
+  exerciseItemName: {
+    color: '#ffffff',
+    fontSize: 15,
+  },
+  checkmark: {
+    color: '#8b5cf6',
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  saveBtn: {
+    position: 'absolute',
+    bottom: 30,
+    left: 20,
+    right: 20,
+    backgroundColor: '#8b5cf6',
+    padding: 18,
+    borderRadius: 14,
+    alignItems: 'center',
+  },
+  saveBtnText: {
+    color: '#ffffff',
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+});</code></pre>
+        </div>
+
+        <!-- Section 4: Timer de repos -->
+        <h2>⏱️ Timer de repos</h2>
+
+        <p>Un composant essentiel pour tout tracker de musculation : le timer entre les séries !</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - components/RestTimer.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { useState, useEffect, useRef } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, Vibration } from 'react-native';
+
+export default function RestTimer({ defaultDuration = 90 }) {
+  const [duration, setDuration] = useState(defaultDuration);
+  const [timeLeft, setTimeLeft] = useState(duration);
+  const [isRunning, setIsRunning] = useState(false);
+  const intervalRef = useRef(null);
+
+  // Effet pour le compte à rebours
+  useEffect(() => {
+    if (isRunning && timeLeft > 0) {
+      intervalRef.current = setInterval(() => {
+        setTimeLeft((prev) => prev - 1);
+      }, 1000);
+    } else if (timeLeft === 0) {
+      // Timer terminé !
+      Vibration.vibrate([0, 500, 200, 500]); // Vibre
+      setIsRunning(false);
+    }
+
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [isRunning, timeLeft]);
+
+  // Formater le temps (mm:ss)
+  const formatTime = (seconds) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  // Calculer le pourcentage pour l'animation
+  const progress = (timeLeft / duration) * 100;
+
+  // Actions
+  const start = () => setIsRunning(true);
+  const pause = () => setIsRunning(false);
+  const reset = () => {
+    setIsRunning(false);
+    setTimeLeft(duration);
+  };
+  const addTime = (seconds) => {
+    setTimeLeft((prev) => prev + seconds);
+    setDuration((prev) => prev + seconds);
+  };
+
+  // Presets de durée
+  const presets = [60, 90, 120, 180];
+
+  return (
+    &lt;View style={styles.container}&gt;
+      {/* Cercle de progression */}
+      &lt;View style={styles.timerCircle}&gt;
+        &lt;View
+          style={[
+            styles.progressRing,
+            { borderColor: timeLeft === 0 ? '#22c55e' : '#8b5cf6' }
+          ]}
+        /&gt;
+        &lt;Text style={styles.timeText}&gt;{formatTime(timeLeft)}&lt;/Text&gt;
+        &lt;Text style={styles.label}&gt;
+          {timeLeft === 0 ? 'Go ! 💪' : 'Repos'}
+        &lt;/Text&gt;
+      &lt;/View&gt;
+
+      {/* Presets */}
+      &lt;View style={styles.presetsRow}&gt;
+        {presets.map((preset) => (
+          &lt;TouchableOpacity
+            key={preset}
+            style={[
+              styles.presetBtn,
+              duration === preset && styles.presetBtnActive
+            ]}
+            onPress={() => {
+              setDuration(preset);
+              setTimeLeft(preset);
+              setIsRunning(false);
+            }}
+          &gt;
+            &lt;Text style={styles.presetText}&gt;{preset}s&lt;/Text&gt;
+          &lt;/TouchableOpacity&gt;
+        ))}
+      &lt;/View&gt;
+
+      {/* Contrôles */}
+      &lt;View style={styles.controls}&gt;
+        &lt;TouchableOpacity style={styles.controlBtn} onPress={reset}&gt;
+          &lt;Text style={styles.controlIcon}&gt;🔄&lt;/Text&gt;
+        &lt;/TouchableOpacity&gt;
+
+        &lt;TouchableOpacity
+          style={[styles.mainBtn, isRunning && styles.pauseBtn]}
+          onPress={isRunning ? pause : start}
+        &gt;
+          &lt;Text style={styles.mainBtnText}&gt;
+            {isRunning ? '⏸️' : '▶️'}
+          &lt;/Text&gt;
+        &lt;/TouchableOpacity&gt;
+
+        &lt;TouchableOpacity
+          style={styles.controlBtn}
+          onPress={() => addTime(30)}
+        &gt;
+          &lt;Text style={styles.controlIcon}&gt;+30s&lt;/Text&gt;
+        &lt;/TouchableOpacity&gt;
+      &lt;/View&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    alignItems: 'center',
+    padding: 20,
+  },
+  timerCircle: {
+    width: 200,
+    height: 200,
+    borderRadius: 100,
+    backgroundColor: '#1a1a25',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 30,
+  },
+  progressRing: {
+    position: 'absolute',
+    width: '100%',
+    height: '100%',
+    borderRadius: 100,
+    borderWidth: 6,
+    borderColor: '#8b5cf6',
+  },
+  timeText: {
+    fontSize: 48,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  label: {
+    fontSize: 16,
+    color: '#a0a0b0',
+    marginTop: 4,
+  },
+  presetsRow: {
+    flexDirection: 'row',
+    gap: 10,
+    marginBottom: 30,
+  },
+  presetBtn: {
+    backgroundColor: '#1a1a25',
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: '#2a2a3a',
+  },
+  presetBtnActive: {
+    backgroundColor: '#8b5cf6',
+    borderColor: '#8b5cf6',
+  },
+  presetText: {
+    color: '#ffffff',
+    fontWeight: '600',
+  },
+  controls: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 20,
+  },
+  controlBtn: {
+    backgroundColor: '#1a1a25',
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  controlIcon: {
+    fontSize: 18,
+    color: '#ffffff',
+  },
+  mainBtn: {
+    backgroundColor: '#8b5cf6',
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  pauseBtn: {
+    backgroundColor: '#f59e0b',
+  },
+  mainBtnText: {
+    fontSize: 30,
+  },
+});</code></pre>
+        </div>
+
+        <!-- Quiz -->
+        <div class="quiz" data-correct="b" data-success-msg="Exact ! useRef permet de stocker l'ID du setInterval sans déclencher de re-render." data-error-msg="Non, useRef est idéal pour stocker des références mutables comme les IDs d'interval.">
+          <div class="quiz-header">
+            <span>🧠</span>
+            <strong>Quiz</strong>
+          </div>
+          <p class="quiz-question">Pour stocker l'ID de setInterval sans causer de re-render, on utilise :</p>
+          <div class="quiz-options">
+            <label class="quiz-option" data-value="a">
+              <span class="quiz-option-marker">A</span>
+              <span>useState</span>
+            </label>
+            <label class="quiz-option" data-value="b">
+              <span class="quiz-option-marker">B</span>
+              <span>useRef</span>
+            </label>
+            <label class="quiz-option" data-value="c">
+              <span class="quiz-option-marker">C</span>
+              <span>useEffect</span>
+            </label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Section 5: Historique -->
+        <h2>📊 Historique des séances</h2>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - components/WorkoutHistory.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
+
+// Exemple de données d'historique
+const workoutHistory = [
+  {
+    id: '1',
+    name: 'Push Day',
+    date: '2024-01-15',
+    duration: 65,
+    totalVolume: 12500,
+    exercises: [
+      { name: 'Développé couché', sets: 4, bestSet: '80kg x 10' },
+      { name: 'Développé incliné', sets: 4, bestSet: '30kg x 12' },
+      { name: 'Dips', sets: 3, bestSet: 'BW x 15' },
+    ],
+  },
+  {
+    id: '2',
+    name: 'Pull Day',
+    date: '2024-01-14',
+    duration: 55,
+    totalVolume: 10200,
+    exercises: [
+      { name: 'Tractions', sets: 4, bestSet: 'BW x 12' },
+      { name: 'Rowing barre', sets: 4, bestSet: '70kg x 10' },
+      { name: 'Curl barre', sets: 3, bestSet: '35kg x 12' },
+    ],
+  },
+  {
+    id: '3',
+    name: 'Leg Day',
+    date: '2024-01-12',
+    duration: 70,
+    totalVolume: 18000,
+    exercises: [
+      { name: 'Squat', sets: 5, bestSet: '100kg x 8' },
+      { name: 'Presse', sets: 4, bestSet: '180kg x 12' },
+      { name: 'Leg curl', sets: 3, bestSet: '45kg x 15' },
+    ],
+  },
+];
+
+export default function WorkoutHistory({ onSelectWorkout }) {
+  // Formater la date
+  const formatDate = (dateStr) => {
+    const date = new Date(dateStr);
+    const today = new Date();
+    const diffDays = Math.floor((today - date) / (1000 * 60 * 60 * 24));
+
+    if (diffDays === 0) return "Aujourd'hui";
+    if (diffDays === 1) return 'Hier';
+    if (diffDays < 7) return `Il y a ${diffDays} jours`;
+
+    return date.toLocaleDateString('fr-FR', {
+      day: 'numeric',
+      month: 'short',
+    });
+  };
+
+  // Formater le volume
+  const formatVolume = (volume) => {
+    if (volume >= 1000) {
+      return `${(volume / 1000).toFixed(1)}k kg`;
+    }
+    return `${volume} kg`;
+  };
+
+  return (
+    &lt;View style={styles.container}&gt;
+      &lt;Text style={styles.title}&gt;📊 Historique&lt;/Text&gt;
+
+      &lt;FlatList
+        data={workoutHistory}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          &lt;TouchableOpacity
+            style={styles.card}
+            onPress={() => onSelectWorkout?.(item)}
+          &gt;
+            &lt;View style={styles.cardHeader}&gt;
+              &lt;View&gt;
+                &lt;Text style={styles.workoutName}&gt;{item.name}&lt;/Text&gt;
+                &lt;Text style={styles.workoutDate}&gt;{formatDate(item.date)}&lt;/Text&gt;
+              &lt;/View&gt;
+              &lt;View style={styles.statsBox}&gt;
+                &lt;Text style={styles.statValue}&gt;{item.duration}&lt;/Text&gt;
+                &lt;Text style={styles.statLabel}&gt;min&lt;/Text&gt;
+              &lt;/View&gt;
+            &lt;/View&gt;
+
+            &lt;View style={styles.exercisesList}&gt;
+              {item.exercises.map((ex, index) => (
+                &lt;View key={index} style={styles.exerciseRow}&gt;
+                  &lt;Text style={styles.exerciseName}&gt;{ex.name}&lt;/Text&gt;
+                  &lt;Text style={styles.exerciseBest}&gt;{ex.bestSet}&lt;/Text&gt;
+                &lt;/View&gt;
+              ))}
+            &lt;/View&gt;
+
+            &lt;View style={styles.cardFooter}&gt;
+              &lt;View style={styles.footerStat}&gt;
+                &lt;Text style={styles.footerIcon}&gt;📦&lt;/Text&gt;
+                &lt;Text style={styles.footerValue}&gt;
+                  {formatVolume(item.totalVolume)}
+                &lt;/Text&gt;
+              &lt;/View&gt;
+              &lt;View style={styles.footerStat}&gt;
+                &lt;Text style={styles.footerIcon}&gt;🏋️&lt;/Text&gt;
+                &lt;Text style={styles.footerValue}&gt;
+                  {item.exercises.length} exos
+                &lt;/Text&gt;
+              &lt;/View&gt;
+            &lt;/View&gt;
+          &lt;/TouchableOpacity&gt;
+        )}
+      /&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#ffffff',
+    padding: 20,
+  },
+  card: {
+    backgroundColor: '#1a1a25',
+    marginHorizontal: 20,
+    marginBottom: 16,
+    borderRadius: 16,
+    overflow: 'hidden',
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    padding: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: '#2a2a3a',
+  },
+  workoutName: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  workoutDate: {
+    fontSize: 14,
+    color: '#a0a0b0',
+    marginTop: 2,
+  },
+  statsBox: {
+    alignItems: 'center',
+    backgroundColor: '#12121a',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 8,
+  },
+  statValue: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#8b5cf6',
+  },
+  statLabel: {
+    fontSize: 11,
+    color: '#6a6a7a',
+  },
+  exercisesList: {
+    padding: 16,
+    gap: 8,
+  },
+  exerciseRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  exerciseName: {
+    fontSize: 14,
+    color: '#a0a0b0',
+  },
+  exerciseBest: {
+    fontSize: 14,
+    color: '#22c55e',
+    fontWeight: '500',
+  },
+  cardFooter: {
+    flexDirection: 'row',
+    backgroundColor: '#12121a',
+    padding: 12,
+    gap: 20,
+  },
+  footerStat: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  footerIcon: {
+    fontSize: 14,
+  },
+  footerValue: {
+    fontSize: 14,
+    color: '#a0a0b0',
+  },
+});</code></pre>
+        </div>
+
+        <!-- Exercice pratique -->
+        <div class="exercise-box">
+          <div class="exercise-header">
+            <span>🎯</span>
+            <h3>À toi de jouer !</h3>
+          </div>
+          <p>Ajoute une fonction pour calculer les statistiques :</p>
+          <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li><code>calculateTotalVolume(exercises)</code> - somme de (sets * reps * weight)</li>
+            <li><code>findPersonalRecord(exerciseName, history)</code> - le poids max soulevé</li>
+            <li><code>getWeeklyStats(history)</code> - nombre de séances et volume de la semaine</li>
+          </ul>
+        </div>
+
+        <div class="collapsible">
+          <div class="collapsible-header">
+            <span class="collapsible-title">
+              <span>👀</span>
+              Voir la solution
+            </span>
+            <span class="collapsible-icon">▼</span>
+          </div>
+          <div class="collapsible-content">
+            <div class="collapsible-body">
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-lang">JavaScript - utils/workoutStats.js</span>
+                  <button class="code-copy">📋 Copier</button>
+                </div>
+                <pre><code class="language-javascript">// Calculer le volume total d'une séance
+export const calculateTotalVolume = (exercises) => {
+  return exercises.reduce((total, ex) => {
+    return total + (ex.sets * ex.reps * ex.weight);
+  }, 0);
+};
+
+// Trouver le record personnel pour un exercice
+export const findPersonalRecord = (exerciseName, history) => {
+  let maxWeight = 0;
+  let prDate = null;
+
+  history.forEach((workout) => {
+    workout.exercises.forEach((ex) => {
+      if (ex.name === exerciseName && ex.weight > maxWeight) {
+        maxWeight = ex.weight;
+        prDate = workout.date;
+      }
+    });
+  });
+
+  return { weight: maxWeight, date: prDate };
+};
+
+// Statistiques de la semaine
+export const getWeeklyStats = (history) => {
+  const oneWeekAgo = new Date();
+  oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+
+  const weekWorkouts = history.filter((w) => {
+    return new Date(w.date) >= oneWeekAgo;
+  });
+
+  const totalVolume = weekWorkouts.reduce((sum, w) => {
+    return sum + w.totalVolume;
+  }, 0);
+
+  const totalDuration = weekWorkouts.reduce((sum, w) => {
+    return sum + w.duration;
+  }, 0);
+
+  return {
+    workoutCount: weekWorkouts.length,
+    totalVolume,
+    totalDuration,
+    avgDuration: weekWorkouts.length > 0
+      ? Math.round(totalDuration / weekWorkouts.length)
+      : 0,
+  };
+};
+
+// Exemple d'utilisation
+const history = [/* ... données historique ... */];
+
+const prSquat = findPersonalRecord('Squat', history);
+console.log(`PR Squat: ${prSquat.weight}kg le ${prSquat.date}`);
+
+const weekStats = getWeeklyStats(history);
+console.log(`Cette semaine: ${weekStats.workoutCount} séances`);</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini projet -->
+        <h2>🚀 Mini-projet de fin de module</h2>
+
+        <div class="exercise-box">
+          <div class="exercise-header">
+            <span>🏆</span>
+            <h3>Challenge : Écran de séance active</h3>
+          </div>
+          <p>Crée l'écran <code>/workout/active/[id].js</code> pour suivre une séance en cours :</p>
+          <ol style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>Afficher l'exercice en cours avec le nombre de séries restantes</li>
+            <li>Bouton pour valider une série (avec poids et reps)</li>
+            <li>Timer de repos automatique entre les séries</li>
+            <li>Bouton "Exercice suivant" quand toutes les séries sont faites</li>
+            <li>Récapitulatif en fin de séance avec volume total</li>
+          </ol>
+        </div>
+
+        <!-- Checklist -->
+        <div class="checklist">
+          <div class="checklist-header">
+            <span>✅</span>
+            <span>Compétences acquises - Module 5</span>
+          </div>
+          <div class="checklist-items">
+            <div class="checklist-item" data-id="m5-1">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">J'ai créé la base de données d'exercices</span>
+            </div>
+            <div class="checklist-item" data-id="m5-2">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je sais filtrer et afficher les exercices</span>
+            </div>
+            <div class="checklist-item" data-id="m5-3">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">J'ai créé l'écran de création de séance</span>
+            </div>
+            <div class="checklist-item" data-id="m5-4">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">J'ai implémenté le timer de repos</span>
+            </div>
+            <div class="checklist-item" data-id="m5-5">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je sais afficher l'historique des séances</span>
+            </div>
+            <div class="checklist-item" data-id="m5-6">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je sais calculer les statistiques</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="module-nav">
+          <a href="module4.html" class="module-nav-btn prev">
+            ← <span>Module 4</span>
+          </a>
+          <button class="btn btn-primary btn-complete-module">
+            ✓ Marquer comme terminé
+          </button>
+          <a href="module6.html" class="module-nav-btn next">
+            <span>Module 6: Nutrition</span> →
+          </a>
+        </div>
+
+        <footer class="footer">
+          <p>La partie muscu est prête ! Direction la nutrition 🥗</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

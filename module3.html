@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 3 - React & Composants | Madyson Learning</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+  <button class="menu-toggle">☰</button>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-logo">💪</span>
+        <div>
+          <div class="sidebar-title">Madyson Learning</div>
+          <div class="sidebar-subtitle">Dev Mobile from Zero</div>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-label">
+          <span>Progression</span>
+          <span class="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav>
+        <div class="nav-section">
+          <div class="nav-section-title">Menu</div>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link">
+                <span class="nav-emoji">🏠</span>
+                Accueil
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Modules</div>
+          <ul class="nav-list">
+            <li class="nav-item"><a href="module1.html" class="nav-link" data-module="1"><span class="nav-emoji">🚀</span>1. Les Bases</a></li>
+            <li class="nav-item"><a href="module2.html" class="nav-link" data-module="2"><span class="nav-emoji">📦</span>2. JavaScript</a></li>
+            <li class="nav-item"><a href="module3.html" class="nav-link active" data-module="3"><span class="nav-emoji">⚛️</span>3. React</a></li>
+            <li class="nav-item"><a href="module4.html" class="nav-link" data-module="4"><span class="nav-emoji">📱</span>4. React Native</a></li>
+            <li class="nav-item"><a href="module5.html" class="nav-link" data-module="5"><span class="nav-emoji">🏋️</span>5. App Muscu</a></li>
+            <li class="nav-item"><a href="module6.html" class="nav-link" data-module="6"><span class="nav-emoji">🥗</span>6. App Nutrition</a></li>
+            <li class="nav-item"><a href="module7.html" class="nav-link" data-module="7"><span class="nav-emoji">🎨</span>7. Design & UX</a></li>
+            <li class="nav-item"><a href="module8.html" class="nav-link" data-module="8"><span class="nav-emoji">☁️</span>8. Backend & Pub</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content-wrapper">
+        <span class="hero-badge">Module 3 sur 8</span>
+        <h1>⚛️ React & Composants</h1>
+        <p style="font-size: 1.1rem; color: var(--text-secondary);">
+          React c'est la magie qui transforme ton code en interface utilisateur. On va créer nos premiers composants pour l'app FitTracker ! 🎨
+        </p>
+
+        <!-- Objectifs -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">🎯</span>
+            <h3 class="card-title">Objectifs de ce module</h3>
+          </div>
+          <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>Comprendre ce qu'est React et pourquoi l'utiliser</li>
+            <li>Maîtriser JSX (le HTML de React)</li>
+            <li>Créer des composants réutilisables</li>
+            <li>Passer des données avec les props</li>
+            <li>Gérer l'état avec useState</li>
+            <li>Utiliser useEffect pour les effets</li>
+            <li>Créer ExerciseCard et MealCard</li>
+          </ul>
+        </div>
+
+        <!-- Section 1: C'est quoi React -->
+        <h2>🤔 C'est quoi React ?</h2>
+
+        <p>React c'est une bibliothèque JavaScript créée par Facebook pour construire des interfaces utilisateur. Pense à des <strong>LEGO</strong> : tu crées des petits blocs (composants) et tu les assembles pour construire ton app !</p>
+
+        <div class="card">
+          <h3>Pourquoi React est génial ?</h3>
+          <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li><strong>Composants réutilisables :</strong> Tu codes une carte d'exercice UNE fois, tu l'utilises 100 fois</li>
+            <li><strong>Mise à jour automatique :</strong> Quand les données changent, l'écran se met à jour tout seul</li>
+            <li><strong>Énorme communauté :</strong> Des millions de devs, plein de tutoriels et d'aide</li>
+            <li><strong>React Native :</strong> Le même code pour iOS et Android !</li>
+          </ul>
+        </div>
+
+        <!-- Section 2: JSX -->
+        <h2>📝 JSX - Le HTML de React</h2>
+
+        <p>JSX c'est du JavaScript qui ressemble à du HTML. C'est ce qui permet d'écrire ton interface directement dans ton code !</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">// Un composant simple
+function Welcome() {
+  return (
+    &lt;View&gt;
+      &lt;Text&gt;Bienvenue dans FitTracker ! 💪&lt;/Text&gt;
+    &lt;/View&gt;
+  );
+}
+
+// JSX avec des variables
+function Greeting() {
+  const nom = "Madyson";
+  const heure = new Date().getHours();
+  const salutation = heure < 12 ? "Bonjour" : "Bonsoir";
+
+  return (
+    &lt;View&gt;
+      &lt;Text&gt;{salutation} {nom} !&lt;/Text&gt;
+    &lt;/View&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <span class="info-box-icon">💡</span>
+          <div>
+            <strong>Les accolades { }</strong><br>
+            Dans JSX, tout ce qui est entre <code>{}</code> est du JavaScript. Tu peux y mettre des variables, des calculs, des conditions...
+          </div>
+        </div>
+
+        <h3>Règles importantes de JSX</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">// ❌ FAUX - Plusieurs éléments racine
+function Bad() {
+  return (
+    &lt;Text&gt;Ligne 1&lt;/Text&gt;
+    &lt;Text&gt;Ligne 2&lt;/Text&gt;
+  );
+}
+
+// ✅ CORRECT - Un seul élément racine (View qui contient tout)
+function Good() {
+  return (
+    &lt;View&gt;
+      &lt;Text&gt;Ligne 1&lt;/Text&gt;
+      &lt;Text&gt;Ligne 2&lt;/Text&gt;
+    &lt;/View&gt;
+  );
+}
+
+// ✅ CORRECT - Ou utilise un Fragment &lt;&gt;
+function AlsoGood() {
+  return (
+    &lt;&gt;
+      &lt;Text&gt;Ligne 1&lt;/Text&gt;
+      &lt;Text&gt;Ligne 2&lt;/Text&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+        </div>
+
+        <!-- Section 3: Composants -->
+        <h2>🧱 Les Composants</h2>
+
+        <p>Un composant c'est une fonction qui retourne du JSX. C'est ton bloc LEGO réutilisable !</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { View, Text, StyleSheet } from 'react-native';
+
+// Composant ExerciseCard
+function ExerciseCard() {
+  return (
+    &lt;View style={styles.card}&gt;
+      &lt;Text style={styles.emoji}&gt;🏋️&lt;/Text&gt;
+      &lt;Text style={styles.name}&gt;Squat&lt;/Text&gt;
+      &lt;Text style={styles.details}&gt;4 x 10 reps&lt;/Text&gt;
+    &lt;/View&gt;
+  );
+}
+
+// Utiliser le composant plusieurs fois
+function WorkoutScreen() {
+  return (
+    &lt;View&gt;
+      &lt;Text style={styles.title}&gt;Ma séance&lt;/Text&gt;
+      &lt;ExerciseCard /&gt;
+      &lt;ExerciseCard /&gt;
+      &lt;ExerciseCard /&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    backgroundColor: '#1a1a25',
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  emoji: {
+    fontSize: 32,
+  },
+  name: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  details: {
+    color: '#a0a0b0',
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#ffffff',
+    marginBottom: 20,
+  },
+});</code></pre>
+        </div>
+
+        <!-- Section 4: Props -->
+        <h2>📦 Les Props - Passer des données</h2>
+
+        <p>Les props (propriétés) permettent de passer des données d'un composant parent à un enfant. Comme des paramètres pour tes composants !</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">// Composant avec props
+function ExerciseCard({ name, sets, reps, muscle, emoji }) {
+  return (
+    &lt;View style={styles.card}&gt;
+      &lt;Text style={styles.emoji}&gt;{emoji}&lt;/Text&gt;
+      &lt;View&gt;
+        &lt;Text style={styles.name}&gt;{name}&lt;/Text&gt;
+        &lt;Text style={styles.muscle}&gt;{muscle}&lt;/Text&gt;
+        &lt;Text style={styles.details}&gt;{sets} x {reps} reps&lt;/Text&gt;
+      &lt;/View&gt;
+    &lt;/View&gt;
+  );
+}
+
+// Utilisation avec différentes valeurs
+function WorkoutScreen() {
+  return (
+    &lt;View style={styles.container}&gt;
+      &lt;Text style={styles.title}&gt;💪 Push Day&lt;/Text&gt;
+
+      &lt;ExerciseCard
+        name="Développé couché"
+        emoji="🏋️"
+        muscle="Pectoraux"
+        sets={4}
+        reps={10}
+      /&gt;
+
+      &lt;ExerciseCard
+        name="Développé épaules"
+        emoji="💪"
+        muscle="Épaules"
+        sets={4}
+        reps={12}
+      /&gt;
+
+      &lt;ExerciseCard
+        name="Dips"
+        emoji="🔥"
+        muscle="Triceps"
+        sets={3}
+        reps={15}
+      /&gt;
+    &lt;/View&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h3>Props avec valeur par défaut</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">// Valeurs par défaut si non fourni
+function ExerciseCard({
+  name,
+  sets = 3,        // 3 par défaut
+  reps = 10,       // 10 par défaut
+  emoji = "💪",    // emoji par défaut
+  muscle = "N/A"
+}) {
+  return (
+    &lt;View style={styles.card}&gt;
+      &lt;Text&gt;{emoji} {name}: {sets}x{reps}&lt;/Text&gt;
+    &lt;/View&gt;
+  );
+}
+
+// Maintenant ça marche même sans tout préciser
+&lt;ExerciseCard name="Pompes" /&gt;  // 3x10 par défaut !</code></pre>
+        </div>
+
+        <!-- Quiz Props -->
+        <div class="quiz" data-correct="b" data-success-msg="Exact ! Les props passent toujours du parent vers l'enfant, comme des arguments." data-error-msg="Non, les props vont du parent vers l'enfant, pas l'inverse.">
+          <div class="quiz-header">
+            <span>🧠</span>
+            <strong>Quiz</strong>
+          </div>
+          <p class="quiz-question">Les props permettent de passer des données :</p>
+          <div class="quiz-options">
+            <label class="quiz-option" data-value="a">
+              <span class="quiz-option-marker">A</span>
+              <span>D'un enfant vers son parent</span>
+            </label>
+            <label class="quiz-option" data-value="b">
+              <span class="quiz-option-marker">B</span>
+              <span>D'un parent vers son enfant</span>
+            </label>
+            <label class="quiz-option" data-value="c">
+              <span class="quiz-option-marker">C</span>
+              <span>Entre deux composants quelconques</span>
+            </label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Section 5: useState -->
+        <h2>🔄 useState - Gérer l'état</h2>
+
+        <p>L'état (state) c'est les données qui peuvent CHANGER dans ton composant. Quand l'état change, React met à jour l'écran automatiquement !</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+
+function Counter() {
+  // Déclarer un état
+  // count = la valeur actuelle
+  // setCount = fonction pour modifier la valeur
+  const [count, setCount] = useState(0);  // 0 = valeur initiale
+
+  return (
+    &lt;View style={styles.container}&gt;
+      &lt;Text style={styles.count}&gt;{count}&lt;/Text&gt;
+
+      &lt;TouchableOpacity
+        style={styles.button}
+        onPress={() => setCount(count + 1)}
+      &gt;
+        &lt;Text style={styles.buttonText}&gt;+1&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+    &lt;/View&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h3>Exemple: Compteur de séries</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+
+function SeriesCounter({ exerciseName, totalSets }) {
+  const [currentSet, setCurrentSet] = useState(1);
+  const [isComplete, setIsComplete] = useState(false);
+
+  const handleNextSet = () => {
+    if (currentSet < totalSets) {
+      setCurrentSet(currentSet + 1);
+    } else {
+      setIsComplete(true);
+    }
+  };
+
+  const handleReset = () => {
+    setCurrentSet(1);
+    setIsComplete(false);
+  };
+
+  return (
+    &lt;View style={styles.card}&gt;
+      &lt;Text style={styles.name}&gt;{exerciseName}&lt;/Text&gt;
+
+      {isComplete ? (
+        &lt;View&gt;
+          &lt;Text style={styles.complete}&gt;✅ Terminé !&lt;/Text&gt;
+          &lt;TouchableOpacity onPress={handleReset}&gt;
+            &lt;Text style={styles.reset}&gt;Recommencer&lt;/Text&gt;
+          &lt;/TouchableOpacity&gt;
+        &lt;/View&gt;
+      ) : (
+        &lt;View&gt;
+          &lt;Text style={styles.sets}&gt;
+            Série {currentSet} / {totalSets}
+          &lt;/Text&gt;
+          &lt;TouchableOpacity style={styles.button} onPress={handleNextSet}&gt;
+            &lt;Text style={styles.buttonText}&gt;
+              {currentSet === totalSets ? "Terminer" : "Série suivante →"}
+            &lt;/Text&gt;
+          &lt;/TouchableOpacity&gt;
+        &lt;/View&gt;
+      )}
+    &lt;/View&gt;
+  );
+}
+
+// Utilisation
+&lt;SeriesCounter exerciseName="Squat" totalSets={4} /&gt;</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <span class="info-box-icon">⚠️</span>
+          <div>
+            <strong>Ne modifie JAMAIS l'état directement !</strong><br>
+            <code>count = count + 1</code> ❌ Ne marche pas !<br>
+            <code>setCount(count + 1)</code> ✅ Utilise la fonction setter
+          </div>
+        </div>
+
+        <h3>État avec tableaux et objets</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">function ExerciseList() {
+  const [exercises, setExercises] = useState([
+    { id: 1, name: "Squat", done: false },
+    { id: 2, name: "Bench", done: false },
+  ]);
+
+  // Ajouter un exercice
+  const addExercise = (name) => {
+    const newExercise = {
+      id: Date.now(),  // ID unique
+      name: name,
+      done: false
+    };
+    setExercises([...exercises, newExercise]);  // Spread !
+  };
+
+  // Marquer comme fait
+  const toggleDone = (id) => {
+    setExercises(exercises.map(ex =>
+      ex.id === id ? { ...ex, done: !ex.done } : ex
+    ));
+  };
+
+  // Supprimer
+  const removeExercise = (id) => {
+    setExercises(exercises.filter(ex => ex.id !== id));
+  };
+
+  return (
+    &lt;View&gt;
+      {exercises.map(exercise => (
+        &lt;TouchableOpacity
+          key={exercise.id}
+          onPress={() => toggleDone(exercise.id)}
+        &gt;
+          &lt;Text style={exercise.done ? styles.done : styles.pending}&gt;
+            {exercise.done ? '✅' : '⬜'} {exercise.name}
+          &lt;/Text&gt;
+        &lt;/TouchableOpacity&gt;
+      ))}
+    &lt;/View&gt;
+  );
+}</code></pre>
+        </div>
+
+        <!-- Section 6: useEffect -->
+        <h2>⚡ useEffect - Les effets</h2>
+
+        <p>useEffect permet d'exécuter du code quand le composant s'affiche ou quand certaines valeurs changent. Parfait pour charger des données ou créer un timer !</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { useState, useEffect } from 'react';
+
+function RestTimer({ duration = 90 }) {
+  const [secondsLeft, setSecondsLeft] = useState(duration);
+  const [isRunning, setIsRunning] = useState(false);
+
+  // useEffect pour le timer
+  useEffect(() => {
+    let interval;
+
+    if (isRunning && secondsLeft > 0) {
+      interval = setInterval(() => {
+        setSecondsLeft(prev => prev - 1);
+      }, 1000);
+    }
+
+    // Fonction de nettoyage (quand le composant disparaît)
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [isRunning, secondsLeft]);  // Dépendances
+
+  // Formater le temps
+  const formatTime = (seconds) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  return (
+    &lt;View style={styles.timer}&gt;
+      &lt;Text style={styles.time}&gt;{formatTime(secondsLeft)}&lt;/Text&gt;
+
+      &lt;TouchableOpacity
+        style={styles.button}
+        onPress={() => setIsRunning(!isRunning)}
+      &gt;
+        &lt;Text&gt;{isRunning ? '⏸️ Pause' : '▶️ Start'}&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+
+      &lt;TouchableOpacity
+        onPress={() => {
+          setSecondsLeft(duration);
+          setIsRunning(false);
+        }}
+      &gt;
+        &lt;Text&gt;🔄 Reset&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+    &lt;/View&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h3>useEffect: Les 3 cas</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">// 1. Exécuter AU MONTAGE seulement (tableau vide)
+useEffect(() => {
+  console.log("Le composant vient d'apparaître !");
+  // Charger des données, etc.
+}, []);  // [] = une seule fois au démarrage
+
+// 2. Exécuter QUAND une valeur change
+useEffect(() => {
+  console.log(`Le score est maintenant: ${score}`);
+}, [score]);  // Se déclenche quand 'score' change
+
+// 3. Exécuter À CHAQUE RENDU (éviter si possible)
+useEffect(() => {
+  console.log("Le composant a été mis à jour");
+});  // Pas de tableau = à chaque mise à jour</code></pre>
+        </div>
+
+        <!-- Section 7: Composants pratiques -->
+        <h2>🎨 Créons nos composants FitTracker</h2>
+
+        <h3>ExerciseCard complet</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - components/ExerciseCard.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+
+export default function ExerciseCard({
+  name,
+  muscle,
+  sets,
+  reps,
+  weight,
+  emoji = "💪",
+  onPress,
+  isSelected = false
+}) {
+  return (
+    &lt;TouchableOpacity
+      style={[styles.card, isSelected && styles.cardSelected]}
+      onPress={onPress}
+      activeOpacity={0.8}
+    &gt;
+      &lt;Text style={styles.emoji}&gt;{emoji}&lt;/Text&gt;
+
+      &lt;View style={styles.info}&gt;
+        &lt;Text style={styles.name}&gt;{name}&lt;/Text&gt;
+        &lt;Text style={styles.muscle}&gt;{muscle}&lt;/Text&gt;
+      &lt;/View&gt;
+
+      &lt;View style={styles.stats}&gt;
+        &lt;Text style={styles.statValue}&gt;{sets}x{reps}&lt;/Text&gt;
+        {weight > 0 && (
+          &lt;Text style={styles.weight}&gt;{weight}kg&lt;/Text&gt;
+        )}
+      &lt;/View&gt;
+    &lt;/TouchableOpacity&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#1a1a25',
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 12,
+    borderWidth: 2,
+    borderColor: 'transparent',
+  },
+  cardSelected: {
+    borderColor: '#8b5cf6',
+    backgroundColor: '#1f1f2e',
+  },
+  emoji: {
+    fontSize: 32,
+    marginRight: 12,
+  },
+  info: {
+    flex: 1,
+  },
+  name: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  muscle: {
+    fontSize: 14,
+    color: '#8b5cf6',
+    marginTop: 2,
+  },
+  stats: {
+    alignItems: 'flex-end',
+  },
+  statValue: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  weight: {
+    fontSize: 14,
+    color: '#a0a0b0',
+    marginTop: 2,
+  },
+});</code></pre>
+        </div>
+
+        <h3>MealCard complet</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - components/MealCard.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+
+export default function MealCard({
+  name,
+  calories,
+  protein,
+  carbs,
+  fat,
+  emoji = "🍽️",
+  onPress
+}) {
+  return (
+    &lt;TouchableOpacity style={styles.card} onPress={onPress}&gt;
+      &lt;View style={styles.header}&gt;
+        &lt;Text style={styles.emoji}&gt;{emoji}&lt;/Text&gt;
+        &lt;View style={styles.titleContainer}&gt;
+          &lt;Text style={styles.name}&gt;{name}&lt;/Text&gt;
+          &lt;Text style={styles.calories}&gt;{calories} kcal&lt;/Text&gt;
+        &lt;/View&gt;
+      &lt;/View&gt;
+
+      &lt;View style={styles.macros}&gt;
+        &lt;View style={styles.macro}&gt;
+          &lt;Text style={styles.macroValue}&gt;{protein}g&lt;/Text&gt;
+          &lt;Text style={styles.macroLabel}&gt;Protéines&lt;/Text&gt;
+        &lt;/View&gt;
+
+        &lt;View style={styles.macro}&gt;
+          &lt;Text style={styles.macroValue}&gt;{carbs}g&lt;/Text&gt;
+          &lt;Text style={styles.macroLabel}&gt;Glucides&lt;/Text&gt;
+        &lt;/View&gt;
+
+        &lt;View style={styles.macro}&gt;
+          &lt;Text style={styles.macroValue}&gt;{fat}g&lt;/Text&gt;
+          &lt;Text style={styles.macroLabel}&gt;Lipides&lt;/Text&gt;
+        &lt;/View&gt;
+      &lt;/View&gt;
+    &lt;/TouchableOpacity&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    backgroundColor: '#1a1a25',
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 12,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  emoji: {
+    fontSize: 40,
+    marginRight: 12,
+  },
+  titleContainer: {
+    flex: 1,
+  },
+  name: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  calories: {
+    fontSize: 14,
+    color: '#22c55e',
+    fontWeight: '600',
+  },
+  macros: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    backgroundColor: '#12121a',
+    borderRadius: 8,
+    padding: 12,
+  },
+  macro: {
+    alignItems: 'center',
+  },
+  macroValue: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  macroLabel: {
+    fontSize: 12,
+    color: '#a0a0b0',
+    marginTop: 4,
+  },
+});</code></pre>
+        </div>
+
+        <!-- Exercice pratique -->
+        <div class="exercise-box">
+          <div class="exercise-header">
+            <span>🎯</span>
+            <h3>À toi de jouer !</h3>
+          </div>
+          <p>Crée un composant <code>WorkoutCard</code> qui affiche :</p>
+          <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>Le nom de la séance (ex: "Push Day")</li>
+            <li>Le nombre d'exercices</li>
+            <li>La durée estimée</li>
+            <li>Un indicateur "Terminé" ou "À faire"</li>
+          </ul>
+        </div>
+
+        <div class="collapsible">
+          <div class="collapsible-header">
+            <span class="collapsible-title">
+              <span>👀</span>
+              Voir la solution
+            </span>
+            <span class="collapsible-icon">▼</span>
+          </div>
+          <div class="collapsible-content">
+            <div class="collapsible-body">
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-lang">JSX</span>
+                  <button class="code-copy">📋 Copier</button>
+                </div>
+                <pre><code class="language-jsx">function WorkoutCard({
+  name,
+  exerciseCount,
+  duration,
+  isCompleted = false,
+  onPress
+}) {
+  return (
+    &lt;TouchableOpacity
+      style={[styles.card, isCompleted && styles.cardCompleted]}
+      onPress={onPress}
+    &gt;
+      &lt;View style={styles.left}&gt;
+        &lt;Text style={styles.name}&gt;{name}&lt;/Text&gt;
+        &lt;Text style={styles.info}&gt;
+          {exerciseCount} exercices • {duration} min
+        &lt;/Text&gt;
+      &lt;/View&gt;
+
+      &lt;View style={[
+        styles.badge,
+        isCompleted ? styles.badgeDone : styles.badgeTodo
+      ]}&gt;
+        &lt;Text style={styles.badgeText}&gt;
+          {isCompleted ? '✓ Terminé' : 'À faire'}
+        &lt;/Text&gt;
+      &lt;/View&gt;
+    &lt;/TouchableOpacity&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: '#1a1a25',
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 12,
+  },
+  cardCompleted: {
+    opacity: 0.7,
+  },
+  name: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  info: {
+    fontSize: 14,
+    color: '#a0a0b0',
+    marginTop: 4,
+  },
+  badge: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 20,
+  },
+  badgeDone: {
+    backgroundColor: 'rgba(34, 197, 94, 0.2)',
+  },
+  badgeTodo: {
+    backgroundColor: 'rgba(139, 92, 246, 0.2)',
+  },
+  badgeText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#ffffff',
+  },
+});</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini projet -->
+        <h2>🚀 Mini-projet de fin de module</h2>
+
+        <div class="exercise-box">
+          <div class="exercise-header">
+            <span>🏆</span>
+            <h3>Challenge : Liste d'exercices interactive</h3>
+          </div>
+          <p>Crée une page avec :</p>
+          <ol style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>Un titre "Ma séance du jour"</li>
+            <li>Une liste d'exercices avec ExerciseCard</li>
+            <li>La possibilité de marquer un exercice comme "fait" (en appuyant dessus)</li>
+            <li>Un compteur "X/Y exercices terminés"</li>
+            <li>Un bouton "Terminer la séance" qui apparaît quand tout est fait</li>
+          </ol>
+        </div>
+
+        <!-- Checklist -->
+        <div class="checklist">
+          <div class="checklist-header">
+            <span>✅</span>
+            <span>Compétences acquises - Module 3</span>
+          </div>
+          <div class="checklist-items">
+            <div class="checklist-item" data-id="m3-1">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je comprends ce qu'est React et les composants</span>
+            </div>
+            <div class="checklist-item" data-id="m3-2">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je sais écrire du JSX</span>
+            </div>
+            <div class="checklist-item" data-id="m3-3">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je maîtrise les props</span>
+            </div>
+            <div class="checklist-item" data-id="m3-4">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je sais utiliser useState</span>
+            </div>
+            <div class="checklist-item" data-id="m3-5">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je comprends useEffect</span>
+            </div>
+            <div class="checklist-item" data-id="m3-6">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">J'ai créé ExerciseCard et MealCard</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="module-nav">
+          <a href="module2.html" class="module-nav-btn prev">
+            ← <span>Module 2</span>
+          </a>
+          <button class="btn btn-primary btn-complete-module">
+            ✓ Marquer comme terminé
+          </button>
+          <a href="module4.html" class="module-nav-btn next">
+            <span>Module 4: React Native</span> →
+          </a>
+        </div>
+
+        <footer class="footer">
+          <p>Tu maîtrises React ! Place au mobile avec React Native 📱</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

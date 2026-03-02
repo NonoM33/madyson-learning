@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Madyson Learning - Apprends le Dev Mobile 🚀</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+  <button class="menu-toggle">☰</button>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-logo">💪</span>
+        <div>
+          <div class="sidebar-title">Madyson Learning</div>
+          <div class="sidebar-subtitle">Dev Mobile from Zero</div>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-label">
+          <span>Progression</span>
+          <span class="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav>
+        <div class="nav-section">
+          <div class="nav-section-title">Menu</div>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link active">
+                <span class="nav-emoji">🏠</span>
+                Accueil
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Modules</div>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="module1.html" class="nav-link" data-module="1">
+                <span class="nav-emoji">🚀</span>
+                1. Les Bases
+                <span class="nav-badge">Démarrer</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module2.html" class="nav-link" data-module="2">
+                <span class="nav-emoji">📦</span>
+                2. JavaScript
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module3.html" class="nav-link" data-module="3">
+                <span class="nav-emoji">⚛️</span>
+                3. React
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module4.html" class="nav-link" data-module="4">
+                <span class="nav-emoji">📱</span>
+                4. React Native
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module5.html" class="nav-link" data-module="5">
+                <span class="nav-emoji">🏋️</span>
+                5. App Muscu
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module6.html" class="nav-link" data-module="6">
+                <span class="nav-emoji">🥗</span>
+                6. App Nutrition
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module7.html" class="nav-link" data-module="7">
+                <span class="nav-emoji">🎨</span>
+                7. Design & UX
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module8.html" class="nav-link" data-module="8">
+                <span class="nav-emoji">☁️</span>
+                8. Backend & Pub
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <section class="hero">
+        <div class="hero-avatar">🧑‍💻</div>
+        <span class="hero-badge">✨ Formation complète & gratuite</span>
+        <h1>Salut Madyson ! 👋</h1>
+        <p class="hero-subtitle">
+          Prêt à devenir développeur mobile ? Tu vas construire ta propre app de muscu & nutrition en partant de zéro. Let's go! 💪
+        </p>
+        <a href="module1.html" class="btn btn-primary">
+          Commencer l'aventure 🚀
+        </a>
+      </section>
+
+      <div class="content-wrapper">
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">8</div>
+            <div class="stat-label">Modules</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">50+</div>
+            <div class="stat-label">Exercices</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">1</div>
+            <div class="stat-label">App complète</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">∞</div>
+            <div class="stat-label">Motivation</div>
+          </div>
+        </div>
+
+        <!-- What you'll build -->
+        <h2>🎯 Ce que tu vas construire</h2>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">📱</span>
+            <div>
+              <h3 class="card-title">FitTracker Pro</h3>
+              <p class="card-description">Une vraie app mobile avec :</p>
+            </div>
+          </div>
+          <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>📋 Liste d'exercices par groupe musculaire</li>
+            <li>💪 Création de séances personnalisées</li>
+            <li>⏱️ Timer de repos entre les séries</li>
+            <li>📊 Historique de tes entraînements</li>
+            <li>🥗 Tracker de calories et macros</li>
+            <li>🎯 Objectifs journaliers</li>
+            <li>🌙 Mode sombre stylé</li>
+            <li>☁️ Sauvegarde dans le cloud</li>
+          </ul>
+        </div>
+
+        <!-- Modules Grid -->
+        <h2>📚 Le parcours</h2>
+        <p>8 modules pour passer de débutant total à développeur mobile. Chaque module construit sur le précédent.</p>
+
+        <div class="modules-grid">
+          <!-- Module 1 -->
+          <a href="module1.html" class="module-card">
+            <div class="module-number">1</div>
+            <h3>🚀 Les Bases</h3>
+            <p>Comment fonctionne une app ? Installation des outils, ton premier "Hello World".</p>
+            <div class="module-tags">
+              <span class="tag">Node.js</span>
+              <span class="tag">Expo</span>
+              <span class="tag">Terminal</span>
+            </div>
+          </a>
+
+          <!-- Module 2 -->
+          <a href="module2.html" class="module-card">
+            <div class="module-number">2</div>
+            <h3>📦 Fondamentaux JavaScript</h3>
+            <p>Variables, fonctions, tableaux, objets... avec des exemples fitness !</p>
+            <div class="module-tags">
+              <span class="tag">Variables</span>
+              <span class="tag">Fonctions</span>
+              <span class="tag">Arrays</span>
+            </div>
+          </a>
+
+          <!-- Module 3 -->
+          <a href="module3.html" class="module-card">
+            <div class="module-number">3</div>
+            <h3>⚛️ React & Composants</h3>
+            <p>JSX, props, state, hooks... Tes premiers composants ExerciseCard et MealCard.</p>
+            <div class="module-tags">
+              <span class="tag">JSX</span>
+              <span class="tag">Props</span>
+              <span class="tag">Hooks</span>
+            </div>
+          </a>
+
+          <!-- Module 4 -->
+          <a href="module4.html" class="module-card">
+            <div class="module-number">4</div>
+            <h3>📱 React Native / Expo</h3>
+            <p>Créer l'app mobile, navigation entre écrans, structure du projet.</p>
+            <div class="module-tags">
+              <span class="tag">Expo</span>
+              <span class="tag">Navigation</span>
+              <span class="tag">Screens</span>
+            </div>
+          </a>
+
+          <!-- Module 5 -->
+          <a href="module5.html" class="module-card">
+            <div class="module-number">5</div>
+            <h3>🏋️ App Musculation</h3>
+            <p>Liste d'exercices, création de séances, timer de repos, historique.</p>
+            <div class="module-tags">
+              <span class="tag">Exercices</span>
+              <span class="tag">Timer</span>
+              <span class="tag">Historique</span>
+            </div>
+          </a>
+
+          <!-- Module 6 -->
+          <a href="module6.html" class="module-card">
+            <div class="module-number">6</div>
+            <h3>🥗 App Nutrition</h3>
+            <p>Tracker calories/macros, base d'aliments, objectifs journaliers.</p>
+            <div class="module-tags">
+              <span class="tag">Calories</span>
+              <span class="tag">Macros</span>
+              <span class="tag">Database</span>
+            </div>
+          </a>
+
+          <!-- Module 7 -->
+          <a href="module7.html" class="module-card">
+            <div class="module-number">7</div>
+            <h3>🎨 Design & UX</h3>
+            <p>StyleSheet avancé, animations, thème sombre, icônes, finitions pro.</p>
+            <div class="module-tags">
+              <span class="tag">Styles</span>
+              <span class="tag">Animations</span>
+              <span class="tag">Dark Mode</span>
+            </div>
+          </a>
+
+          <!-- Module 8 -->
+          <a href="module8.html" class="module-card">
+            <div class="module-number">8</div>
+            <h3>☁️ Backend & Publication</h3>
+            <p>AsyncStorage, Firebase/Supabase, authentification, déployer sur les stores.</p>
+            <div class="module-tags">
+              <span class="tag">Firebase</span>
+              <span class="tag">Auth</span>
+              <span class="tag">Deploy</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Why this course -->
+        <h2>💡 Pourquoi ce parcours ?</h2>
+        <div class="card">
+          <p><strong>Apprendre en construisant.</strong> Pas de théorie ennuyeuse. Chaque concept est directement appliqué à ton app.</p>
+          <p><strong>Un sujet qui te passionne.</strong> La muscu + nutrition, c'est concret. Tu comprendras mieux en codant quelque chose qui t'intéresse.</p>
+          <p><strong>Du zéro au store.</strong> À la fin, tu auras une vraie app publiée que tu pourras montrer.</p>
+        </div>
+
+        <!-- Prerequisites -->
+        <div class="info-box tip">
+          <span class="info-box-icon">💻</span>
+          <div>
+            <strong>Prérequis</strong><br>
+            Juste un ordinateur (Mac, Windows ou Linux), une connexion internet, et de la motivation. Aucune expérience en code nécessaire !
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div style="text-align: center; margin-top: 3rem;">
+          <a href="module1.html" class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 2.5rem;">
+            C'est parti ! Module 1 →
+          </a>
+        </div>
+
+        <footer class="footer">
+          <p>Fait avec 💜 pour Madyson</p>
+          <p style="font-size: 0.8rem;">No pain, no gain... en code aussi ! 🏋️</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

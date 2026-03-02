@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 6 - App Nutrition | Madyson Learning</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+  <button class="menu-toggle">☰</button>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-logo">💪</span>
+        <div>
+          <div class="sidebar-title">Madyson Learning</div>
+          <div class="sidebar-subtitle">Dev Mobile from Zero</div>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-label">
+          <span>Progression</span>
+          <span class="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav>
+        <div class="nav-section">
+          <div class="nav-section-title">Menu</div>
+          <ul class="nav-list">
+            <li class="nav-item"><a href="index.html" class="nav-link"><span class="nav-emoji">🏠</span>Accueil</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Modules</div>
+          <ul class="nav-list">
+            <li class="nav-item"><a href="module1.html" class="nav-link" data-module="1"><span class="nav-emoji">🚀</span>1. Les Bases</a></li>
+            <li class="nav-item"><a href="module2.html" class="nav-link" data-module="2"><span class="nav-emoji">📦</span>2. JavaScript</a></li>
+            <li class="nav-item"><a href="module3.html" class="nav-link" data-module="3"><span class="nav-emoji">⚛️</span>3. React</a></li>
+            <li class="nav-item"><a href="module4.html" class="nav-link" data-module="4"><span class="nav-emoji">📱</span>4. React Native</a></li>
+            <li class="nav-item"><a href="module5.html" class="nav-link" data-module="5"><span class="nav-emoji">🏋️</span>5. App Muscu</a></li>
+            <li class="nav-item"><a href="module6.html" class="nav-link active" data-module="6"><span class="nav-emoji">🥗</span>6. App Nutrition</a></li>
+            <li class="nav-item"><a href="module7.html" class="nav-link" data-module="7"><span class="nav-emoji">🎨</span>7. Design & UX</a></li>
+            <li class="nav-item"><a href="module8.html" class="nav-link" data-module="8"><span class="nav-emoji">☁️</span>8. Backend & Pub</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content-wrapper">
+        <span class="hero-badge">Module 6 sur 8</span>
+        <h1>🥗 App Nutrition</h1>
+        <p style="font-size: 1.1rem; color: var(--text-secondary);">
+          La nutrition c'est 70% du résultat ! Tu vas créer un tracker de calories et macros complet : base d'aliments, ajout de repas, objectifs personnalisés et suivi journalier. 🍽️
+        </p>
+
+        <!-- Objectifs -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">🎯</span>
+            <h3 class="card-title">Objectifs de ce module</h3>
+          </div>
+          <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>Créer une base de données d'aliments avec macros</li>
+            <li>Calculer les objectifs caloriques (TDEE)</li>
+            <li>Tracker les repas du jour avec calories/macros</li>
+            <li>Afficher la progression vers les objectifs</li>
+            <li>Créer un écran de recherche d'aliments</li>
+            <li>Implémenter un scanner de code-barres (bonus)</li>
+          </ul>
+        </div>
+
+        <!-- Section 1: Base d'aliments -->
+        <h2>🍎 Base de données des aliments</h2>
+
+        <p>On commence par notre base d'aliments locaux. Plus tard on pourra connecter une API comme Open Food Facts.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript - data/foods.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">// Catégories d'aliments
+export const foodCategories = [
+  { id: 'protein', name: 'Protéines', emoji: '🥩' },
+  { id: 'carbs', name: 'Glucides', emoji: '🍞' },
+  { id: 'vegetables', name: 'Légumes', emoji: '🥬' },
+  { id: 'fruits', name: 'Fruits', emoji: '🍎' },
+  { id: 'dairy', name: 'Produits laitiers', emoji: '🥛' },
+  { id: 'fats', name: 'Lipides', emoji: '🥜' },
+  { id: 'drinks', name: 'Boissons', emoji: '🥤' },
+  { id: 'snacks', name: 'Snacks', emoji: '🍪' },
+];
+
+// Base d'aliments (pour 100g sauf indication)
+export const foods = [
+  // Protéines
+  {
+    id: '1',
+    name: 'Blanc de poulet',
+    category: 'protein',
+    serving: 100,
+    unit: 'g',
+    calories: 165,
+    protein: 31,
+    carbs: 0,
+    fat: 3.6,
+  },
+  {
+    id: '2',
+    name: 'Saumon',
+    category: 'protein',
+    serving: 100,
+    unit: 'g',
+    calories: 208,
+    protein: 20,
+    carbs: 0,
+    fat: 13,
+  },
+  {
+    id: '3',
+    name: 'Oeufs (2)',
+    category: 'protein',
+    serving: 100,
+    unit: 'g',
+    calories: 155,
+    protein: 13,
+    carbs: 1.1,
+    fat: 11,
+  },
+  {
+    id: '4',
+    name: 'Steak haché 5%',
+    category: 'protein',
+    serving: 100,
+    unit: 'g',
+    calories: 137,
+    protein: 21,
+    carbs: 0,
+    fat: 5,
+  },
+  {
+    id: '5',
+    name: 'Thon en boîte',
+    category: 'protein',
+    serving: 100,
+    unit: 'g',
+    calories: 116,
+    protein: 26,
+    carbs: 0,
+    fat: 1,
+  },
+  {
+    id: '6',
+    name: 'Whey Protéine',
+    category: 'protein',
+    serving: 30,
+    unit: 'g',
+    calories: 120,
+    protein: 24,
+    carbs: 3,
+    fat: 1.5,
+  },
+
+  // Glucides
+  {
+    id: '10',
+    name: 'Riz blanc cuit',
+    category: 'carbs',
+    serving: 100,
+    unit: 'g',
+    calories: 130,
+    protein: 2.7,
+    carbs: 28,
+    fat: 0.3,
+  },
+  {
+    id: '11',
+    name: 'Pâtes cuites',
+    category: 'carbs',
+    serving: 100,
+    unit: 'g',
+    calories: 131,
+    protein: 5,
+    carbs: 25,
+    fat: 1.1,
+  },
+  {
+    id: '12',
+    name: 'Patate douce',
+    category: 'carbs',
+    serving: 100,
+    unit: 'g',
+    calories: 86,
+    protein: 1.6,
+    carbs: 20,
+    fat: 0.1,
+  },
+  {
+    id: '13',
+    name: 'Flocons d\'avoine',
+    category: 'carbs',
+    serving: 40,
+    unit: 'g',
+    calories: 150,
+    protein: 5,
+    carbs: 27,
+    fat: 3,
+  },
+  {
+    id: '14',
+    name: 'Pain complet (2 tranches)',
+    category: 'carbs',
+    serving: 60,
+    unit: 'g',
+    calories: 138,
+    protein: 6,
+    carbs: 24,
+    fat: 2,
+  },
+
+  // Légumes
+  {
+    id: '20',
+    name: 'Brocoli',
+    category: 'vegetables',
+    serving: 100,
+    unit: 'g',
+    calories: 34,
+    protein: 2.8,
+    carbs: 7,
+    fat: 0.4,
+  },
+  {
+    id: '21',
+    name: 'Épinards',
+    category: 'vegetables',
+    serving: 100,
+    unit: 'g',
+    calories: 23,
+    protein: 2.9,
+    carbs: 3.6,
+    fat: 0.4,
+  },
+  {
+    id: '22',
+    name: 'Haricots verts',
+    category: 'vegetables',
+    serving: 100,
+    unit: 'g',
+    calories: 31,
+    protein: 1.8,
+    carbs: 7,
+    fat: 0.1,
+  },
+
+  // Fruits
+  {
+    id: '30',
+    name: 'Banane',
+    category: 'fruits',
+    serving: 120,
+    unit: 'g',
+    calories: 105,
+    protein: 1.3,
+    carbs: 27,
+    fat: 0.4,
+  },
+  {
+    id: '31',
+    name: 'Pomme',
+    category: 'fruits',
+    serving: 180,
+    unit: 'g',
+    calories: 95,
+    protein: 0.5,
+    carbs: 25,
+    fat: 0.3,
+  },
+  {
+    id: '32',
+    name: 'Fraises',
+    category: 'fruits',
+    serving: 100,
+    unit: 'g',
+    calories: 32,
+    protein: 0.7,
+    carbs: 8,
+    fat: 0.3,
+  },
+
+  // Lipides
+  {
+    id: '40',
+    name: 'Amandes',
+    category: 'fats',
+    serving: 30,
+    unit: 'g',
+    calories: 173,
+    protein: 6,
+    carbs: 6,
+    fat: 15,
+  },
+  {
+    id: '41',
+    name: 'Beurre de cacahuète',
+    category: 'fats',
+    serving: 32,
+    unit: 'g',
+    calories: 188,
+    protein: 8,
+    carbs: 6,
+    fat: 16,
+  },
+  {
+    id: '42',
+    name: 'Avocat',
+    category: 'fats',
+    serving: 100,
+    unit: 'g',
+    calories: 160,
+    protein: 2,
+    carbs: 9,
+    fat: 15,
+  },
+  {
+    id: '43',
+    name: 'Huile d\'olive (1 c.à.s)',
+    category: 'fats',
+    serving: 15,
+    unit: 'ml',
+    calories: 120,
+    protein: 0,
+    carbs: 0,
+    fat: 14,
+  },
+
+  // Produits laitiers
+  {
+    id: '50',
+    name: 'Fromage blanc 0%',
+    category: 'dairy',
+    serving: 100,
+    unit: 'g',
+    calories: 45,
+    protein: 8,
+    carbs: 4,
+    fat: 0,
+  },
+  {
+    id: '51',
+    name: 'Yaourt grec',
+    category: 'dairy',
+    serving: 170,
+    unit: 'g',
+    calories: 100,
+    protein: 17,
+    carbs: 6,
+    fat: 0.7,
+  },
+  {
+    id: '52',
+    name: 'Lait demi-écrémé',
+    category: 'dairy',
+    serving: 250,
+    unit: 'ml',
+    calories: 115,
+    protein: 8,
+    carbs: 12,
+    fat: 4,
+  },
+];
+
+// Fonctions utilitaires
+export const getFoodsByCategory = (categoryId) => {
+  return foods.filter(food => food.category === categoryId);
+};
+
+export const searchFoods = (query) => {
+  const lowerQuery = query.toLowerCase();
+  return foods.filter(food =>
+    food.name.toLowerCase().includes(lowerQuery)
+  );
+};
+
+export const getFoodById = (id) => {
+  return foods.find(food => food.id === id);
+};
+
+// Calculer les macros pour une quantité donnée
+export const calculateMacros = (food, quantity) => {
+  const multiplier = quantity / food.serving;
+  return {
+    calories: Math.round(food.calories * multiplier),
+    protein: Math.round(food.protein * multiplier * 10) / 10,
+    carbs: Math.round(food.carbs * multiplier * 10) / 10,
+    fat: Math.round(food.fat * multiplier * 10) / 10,
+  };
+};</code></pre>
+        </div>
+
+        <!-- Section 2: Calcul des objectifs -->
+        <h2>🎯 Calculer les objectifs (TDEE)</h2>
+
+        <p>Le TDEE (Total Daily Energy Expenditure) c'est le nombre de calories que tu brûles par jour. On utilise la formule Mifflin-St Jeor.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript - utils/nutrition.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">// Niveaux d'activité
+export const activityLevels = [
+  { id: 'sedentary', name: 'Sédentaire', multiplier: 1.2, desc: 'Travail de bureau, peu d\'exercice' },
+  { id: 'light', name: 'Légèrement actif', multiplier: 1.375, desc: '1-3 séances/semaine' },
+  { id: 'moderate', name: 'Modérément actif', multiplier: 1.55, desc: '3-5 séances/semaine' },
+  { id: 'active', name: 'Très actif', multiplier: 1.725, desc: '6-7 séances/semaine' },
+  { id: 'extreme', name: 'Extrêmement actif', multiplier: 1.9, desc: '2x/jour ou travail physique' },
+];
+
+// Objectifs
+export const goals = [
+  { id: 'cut', name: 'Perte de poids', modifier: -500, emoji: '📉' },
+  { id: 'maintain', name: 'Maintien', modifier: 0, emoji: '⚖️' },
+  { id: 'bulk', name: 'Prise de masse', modifier: 300, emoji: '📈' },
+  { id: 'lean_bulk', name: 'Prise de masse sèche', modifier: 200, emoji: '💪' },
+];
+
+// Calcul du métabolisme de base (BMR) - Formule Mifflin-St Jeor
+export const calculateBMR = (weight, height, age, gender) => {
+  // weight en kg, height en cm, age en années
+  if (gender === 'male') {
+    return 10 * weight + 6.25 * height - 5 * age + 5;
+  } else {
+    return 10 * weight + 6.25 * height - 5 * age - 161;
+  }
+};
+
+// Calcul du TDEE (calories de maintien)
+export const calculateTDEE = (bmr, activityLevel) => {
+  const activity = activityLevels.find(a => a.id === activityLevel);
+  return Math.round(bmr * (activity?.multiplier || 1.2));
+};
+
+// Calcul des calories cibles
+export const calculateTargetCalories = (tdee, goalId) => {
+  const goal = goals.find(g => g.id === goalId);
+  return tdee + (goal?.modifier || 0);
+};
+
+// Calcul des macros recommandées
+export const calculateMacroTargets = (targetCalories, weight, goalId) => {
+  // Protéines: 2g/kg de poids de corps (adapté selon objectif)
+  // Lipides: 25-30% des calories
+  // Glucides: le reste
+
+  let proteinPerKg = 2; // Par défaut
+
+  if (goalId === 'cut') {
+    proteinPerKg = 2.2; // Plus de protéines en sèche
+  } else if (goalId === 'bulk') {
+    proteinPerKg = 1.8;
+  }
+
+  const proteinGrams = Math.round(weight * proteinPerKg);
+  const proteinCalories = proteinGrams * 4;
+
+  const fatCalories = Math.round(targetCalories * 0.25);
+  const fatGrams = Math.round(fatCalories / 9);
+
+  const carbCalories = targetCalories - proteinCalories - fatCalories;
+  const carbGrams = Math.round(carbCalories / 4);
+
+  return {
+    calories: targetCalories,
+    protein: proteinGrams,
+    carbs: carbGrams,
+    fat: fatGrams,
+  };
+};
+
+// Fonction complète pour calculer tous les objectifs
+export const calculateAllGoals = (profile) => {
+  const { weight, height, age, gender, activityLevel, goal } = profile;
+
+  const bmr = calculateBMR(weight, height, age, gender);
+  const tdee = calculateTDEE(bmr, activityLevel);
+  const targetCalories = calculateTargetCalories(tdee, goal);
+  const macros = calculateMacroTargets(targetCalories, weight, goal);
+
+  return {
+    bmr: Math.round(bmr),
+    tdee,
+    ...macros,
+  };
+};</code></pre>
+        </div>
+
+        <!-- Quiz -->
+        <div class="quiz" data-correct="a" data-success-msg="Exact ! 1g de protéine = 4 calories. Donc 150g x 4 = 600 calories." data-error-msg="Non, les protéines c'est 4 cal/g. 150g x 4 = 600 calories.">
+          <div class="quiz-header">
+            <span>🧠</span>
+            <strong>Quiz</strong>
+          </div>
+          <p class="quiz-question">150g de protéines représentent combien de calories ?</p>
+          <div class="quiz-options">
+            <label class="quiz-option" data-value="a">
+              <span class="quiz-option-marker">A</span>
+              <span>600 calories</span>
+            </label>
+            <label class="quiz-option" data-value="b">
+              <span class="quiz-option-marker">B</span>
+              <span>1350 calories</span>
+            </label>
+            <label class="quiz-option" data-value="c">
+              <span class="quiz-option-marker">C</span>
+              <span>150 calories</span>
+            </label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Section 3: Écran Nutrition -->
+        <h2>📊 Écran principal nutrition</h2>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - app/(tabs)/nutrition.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { useRouter } from 'expo-router';
+
+export default function NutritionScreen() {
+  const router = useRouter();
+
+  // Objectifs (viendraient du profil utilisateur)
+  const goals = {
+    calories: 2200,
+    protein: 150,
+    carbs: 250,
+    fat: 70,
+  };
+
+  // Repas du jour (viendrait de l'état global ou d'une base de données)
+  const [todayMeals, setTodayMeals] = useState([
+    {
+      id: '1',
+      type: 'breakfast',
+      name: 'Petit-déjeuner',
+      emoji: '🌅',
+      foods: [
+        { name: 'Flocons d\'avoine', quantity: 60, calories: 225, protein: 7.5, carbs: 40, fat: 4.5 },
+        { name: 'Banane', quantity: 1, calories: 105, protein: 1.3, carbs: 27, fat: 0.4 },
+        { name: 'Whey Protéine', quantity: 30, calories: 120, protein: 24, carbs: 3, fat: 1.5 },
+      ],
+    },
+    {
+      id: '2',
+      type: 'lunch',
+      name: 'Déjeuner',
+      emoji: '☀️',
+      foods: [
+        { name: 'Blanc de poulet', quantity: 150, calories: 248, protein: 47, carbs: 0, fat: 5.4 },
+        { name: 'Riz blanc', quantity: 200, calories: 260, protein: 5.4, carbs: 56, fat: 0.6 },
+        { name: 'Brocoli', quantity: 100, calories: 34, protein: 2.8, carbs: 7, fat: 0.4 },
+      ],
+    },
+    {
+      id: '3',
+      type: 'snack',
+      name: 'Collation',
+      emoji: '🍎',
+      foods: [],
+    },
+    {
+      id: '4',
+      type: 'dinner',
+      name: 'Dîner',
+      emoji: '🌙',
+      foods: [],
+    },
+  ]);
+
+  // Calculer les totaux du jour
+  const totals = todayMeals.reduce(
+    (acc, meal) => {
+      meal.foods.forEach((food) => {
+        acc.calories += food.calories;
+        acc.protein += food.protein;
+        acc.carbs += food.carbs;
+        acc.fat += food.fat;
+      });
+      return acc;
+    },
+    { calories: 0, protein: 0, carbs: 0, fat: 0 }
+  );
+
+  // Composant barre de progression
+  const ProgressBar = ({ current, goal, color }) => {
+    const percentage = Math.min((current / goal) * 100, 100);
+    return (
+      &lt;View style={styles.progressBar}&gt;
+        &lt;View
+          style={[
+            styles.progressFill,
+            { width: `${percentage}%`, backgroundColor: color }
+          ]}
+        /&gt;
+      &lt;/View&gt;
+    );
+  };
+
+  return (
+    &lt;ScrollView style={styles.container}&gt;
+      {/* Header avec calories */}
+      &lt;View style={styles.header}&gt;
+        &lt;Text style={styles.title}&gt;🥗 Nutrition&lt;/Text&gt;
+        &lt;Text style={styles.date}&gt;
+          {new Date().toLocaleDateString('fr-FR', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+          })}
+        &lt;/Text&gt;
+      &lt;/View&gt;
+
+      {/* Résumé calories */}
+      &lt;View style={styles.calorieCard}&gt;
+        &lt;View style={styles.calorieMain}&gt;
+          &lt;Text style={styles.calorieValue}&gt;{totals.calories}&lt;/Text&gt;
+          &lt;Text style={styles.calorieLabel}&gt;/ {goals.calories} kcal&lt;/Text&gt;
+        &lt;/View&gt;
+
+        &lt;View style={styles.calorieRing}&gt;
+          &lt;Text style={styles.calorieRemaining}&gt;
+            {goals.calories - totals.calories > 0
+              ? `${goals.calories - totals.calories} restantes`
+              : 'Objectif atteint !'}
+          &lt;/Text&gt;
+        &lt;/View&gt;
+      &lt;/View&gt;
+
+      {/* Macros */}
+      &lt;View style={styles.macrosContainer}&gt;
+        &lt;View style={styles.macroCard}&gt;
+          &lt;View style={styles.macroHeader}&gt;
+            &lt;Text style={styles.macroEmoji}&gt;🥩&lt;/Text&gt;
+            &lt;Text style={styles.macroName}&gt;Protéines&lt;/Text&gt;
+          &lt;/View&gt;
+          &lt;Text style={styles.macroValue}&gt;
+            {Math.round(totals.protein)}g
+            &lt;Text style={styles.macroGoal}&gt; / {goals.protein}g&lt;/Text&gt;
+          &lt;/Text&gt;
+          &lt;ProgressBar
+            current={totals.protein}
+            goal={goals.protein}
+            color="#ef4444"
+          /&gt;
+        &lt;/View&gt;
+
+        &lt;View style={styles.macroCard}&gt;
+          &lt;View style={styles.macroHeader}&gt;
+            &lt;Text style={styles.macroEmoji}&gt;🍞&lt;/Text&gt;
+            &lt;Text style={styles.macroName}&gt;Glucides&lt;/Text&gt;
+          &lt;/View&gt;
+          &lt;Text style={styles.macroValue}&gt;
+            {Math.round(totals.carbs)}g
+            &lt;Text style={styles.macroGoal}&gt; / {goals.carbs}g&lt;/Text&gt;
+          &lt;/Text&gt;
+          &lt;ProgressBar
+            current={totals.carbs}
+            goal={goals.carbs}
+            color="#3b82f6"
+          /&gt;
+        &lt;/View&gt;
+
+        &lt;View style={styles.macroCard}&gt;
+          &lt;View style={styles.macroHeader}&gt;
+            &lt;Text style={styles.macroEmoji}&gt;🥑&lt;/Text&gt;
+            &lt;Text style={styles.macroName}&gt;Lipides&lt;/Text&gt;
+          &lt;/View&gt;
+          &lt;Text style={styles.macroValue}&gt;
+            {Math.round(totals.fat)}g
+            &lt;Text style={styles.macroGoal}&gt; / {goals.fat}g&lt;/Text&gt;
+          &lt;/Text&gt;
+          &lt;ProgressBar
+            current={totals.fat}
+            goal={goals.fat}
+            color="#f59e0b"
+          /&gt;
+        &lt;/View&gt;
+      &lt;/View&gt;
+
+      {/* Liste des repas */}
+      &lt;Text style={styles.sectionTitle}&gt;Repas du jour&lt;/Text&gt;
+
+      {todayMeals.map((meal) => {
+        const mealCalories = meal.foods.reduce((sum, f) => sum + f.calories, 0);
+
+        return (
+          &lt;TouchableOpacity
+            key={meal.id}
+            style={styles.mealCard}
+            onPress={() => router.push(`/nutrition/meal/${meal.type}`)}
+          &gt;
+            &lt;View style={styles.mealHeader}&gt;
+              &lt;Text style={styles.mealEmoji}&gt;{meal.emoji}&lt;/Text&gt;
+              &lt;View style={styles.mealInfo}&gt;
+                &lt;Text style={styles.mealName}&gt;{meal.name}&lt;/Text&gt;
+                &lt;Text style={styles.mealFoods}&gt;
+                  {meal.foods.length > 0
+                    ? meal.foods.map((f) => f.name).join(', ')
+                    : 'Aucun aliment ajouté'}
+                &lt;/Text&gt;
+              &lt;/View&gt;
+              &lt;View style={styles.mealCalories}&gt;
+                &lt;Text style={styles.mealCalorieValue}&gt;{mealCalories}&lt;/Text&gt;
+                &lt;Text style={styles.mealCalorieUnit}&gt;kcal&lt;/Text&gt;
+              &lt;/View&gt;
+            &lt;/View&gt;
+
+            &lt;TouchableOpacity
+              style={styles.addFoodBtn}
+              onPress={() => router.push(`/nutrition/add?meal=${meal.type}`)}
+            &gt;
+              &lt;Text style={styles.addFoodText}&gt;+ Ajouter un aliment&lt;/Text&gt;
+            &lt;/TouchableOpacity&gt;
+          &lt;/TouchableOpacity&gt;
+        );
+      })}
+
+      &lt;View style={{ height: 40 }} /&gt;
+    &lt;/ScrollView&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#0a0a0f',
+  },
+  header: {
+    padding: 20,
+    paddingTop: 60,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  date: {
+    fontSize: 14,
+    color: '#a0a0b0',
+    marginTop: 4,
+    textTransform: 'capitalize',
+  },
+  calorieCard: {
+    backgroundColor: '#1a1a25',
+    margin: 20,
+    marginTop: 0,
+    padding: 24,
+    borderRadius: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  calorieMain: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+  },
+  calorieValue: {
+    fontSize: 42,
+    fontWeight: 'bold',
+    color: '#8b5cf6',
+  },
+  calorieLabel: {
+    fontSize: 16,
+    color: '#a0a0b0',
+    marginLeft: 8,
+  },
+  calorieRemaining: {
+    fontSize: 14,
+    color: '#22c55e',
+    fontWeight: '500',
+  },
+  macrosContainer: {
+    flexDirection: 'row',
+    paddingHorizontal: 20,
+    gap: 10,
+    marginBottom: 20,
+  },
+  macroCard: {
+    flex: 1,
+    backgroundColor: '#1a1a25',
+    padding: 12,
+    borderRadius: 12,
+  },
+  macroHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginBottom: 8,
+  },
+  macroEmoji: {
+    fontSize: 14,
+  },
+  macroName: {
+    fontSize: 12,
+    color: '#a0a0b0',
+  },
+  macroValue: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#ffffff',
+    marginBottom: 8,
+  },
+  macroGoal: {
+    fontSize: 12,
+    fontWeight: 'normal',
+    color: '#6a6a7a',
+  },
+  progressBar: {
+    height: 6,
+    backgroundColor: '#12121a',
+    borderRadius: 3,
+    overflow: 'hidden',
+  },
+  progressFill: {
+    height: '100%',
+    borderRadius: 3,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#ffffff',
+    paddingHorizontal: 20,
+    marginBottom: 12,
+  },
+  mealCard: {
+    backgroundColor: '#1a1a25',
+    marginHorizontal: 20,
+    marginBottom: 12,
+    borderRadius: 16,
+    overflow: 'hidden',
+  },
+  mealHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 16,
+    gap: 12,
+  },
+  mealEmoji: {
+    fontSize: 32,
+  },
+  mealInfo: {
+    flex: 1,
+  },
+  mealName: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#ffffff',
+  },
+  mealFoods: {
+    fontSize: 13,
+    color: '#a0a0b0',
+    marginTop: 2,
+  },
+  mealCalories: {
+    alignItems: 'flex-end',
+  },
+  mealCalorieValue: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  mealCalorieUnit: {
+    fontSize: 12,
+    color: '#a0a0b0',
+  },
+  addFoodBtn: {
+    backgroundColor: '#12121a',
+    padding: 12,
+    alignItems: 'center',
+  },
+  addFoodText: {
+    color: '#8b5cf6',
+    fontWeight: '500',
+  },
+});</code></pre>
+        </div>
+
+        <!-- Section 4: Recherche d'aliments -->
+        <h2>🔍 Recherche d'aliments</h2>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - app/nutrition/add.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+import { View, Text, TextInput, FlatList, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+import { useRouter, useLocalSearchParams } from 'expo-router';
+import { foods, foodCategories, searchFoods, calculateMacros } from '../../data/foods';
+
+export default function AddFoodScreen() {
+  const router = useRouter();
+  const { meal } = useLocalSearchParams(); // Type de repas (breakfast, lunch, etc.)
+
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState(null);
+  const [selectedFood, setSelectedFood] = useState(null);
+  const [quantity, setQuantity] = useState('');
+
+  // Filtrer les aliments
+  const filteredFoods = searchQuery
+    ? searchFoods(searchQuery)
+    : selectedCategory
+      ? foods.filter(f => f.category === selectedCategory)
+      : foods;
+
+  // Ajouter l'aliment
+  const addFood = () => {
+    if (!selectedFood) {
+      Alert.alert('Erreur', 'Sélectionne un aliment');
+      return;
+    }
+
+    const qty = parseInt(quantity) || selectedFood.serving;
+    const macros = calculateMacros(selectedFood, qty);
+
+    // TODO: Ajouter à l'état global ou à la base de données
+    console.log('Ajout:', {
+      meal,
+      food: selectedFood.name,
+      quantity: qty,
+      ...macros,
+    });
+
+    Alert.alert(
+      'Ajouté !',
+      `${selectedFood.name} (${macros.calories} kcal) ajouté au ${meal}`,
+      [{ text: 'OK', onPress: () => router.back() }]
+    );
+  };
+
+  return (
+    &lt;View style={styles.container}&gt;
+      {/* Barre de recherche */}
+      &lt;View style={styles.searchContainer}&gt;
+        &lt;TextInput
+          style={styles.searchInput}
+          placeholder="Rechercher un aliment..."
+          placeholderTextColor="#6a6a7a"
+          value={searchQuery}
+          onChangeText={(text) => {
+            setSearchQuery(text);
+            setSelectedCategory(null);
+          }}
+        /&gt;
+      &lt;/View&gt;
+
+      {/* Catégories */}
+      {!searchQuery && (
+        &lt;FlatList
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          data={foodCategories}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={styles.categoryList}
+          renderItem={({ item }) => (
+            &lt;TouchableOpacity
+              style={[
+                styles.categoryChip,
+                selectedCategory === item.id && styles.categoryChipActive,
+              ]}
+              onPress={() => setSelectedCategory(
+                selectedCategory === item.id ? null : item.id
+              )}
+            &gt;
+              &lt;Text style={styles.categoryEmoji}&gt;{item.emoji}&lt;/Text&gt;
+              &lt;Text style={[
+                styles.categoryName,
+                selectedCategory === item.id && styles.categoryNameActive,
+              ]}&gt;
+                {item.name}
+              &lt;/Text&gt;
+            &lt;/TouchableOpacity&gt;
+          )}
+        /&gt;
+      )}
+
+      {/* Aliment sélectionné */}
+      {selectedFood && (
+        &lt;View style={styles.selectedFood}&gt;
+          &lt;View style={styles.selectedHeader}&gt;
+            &lt;Text style={styles.selectedName}&gt;{selectedFood.name}&lt;/Text&gt;
+            &lt;TouchableOpacity onPress={() => setSelectedFood(null)}&gt;
+              &lt;Text style={styles.removeBtn}&gt;✕&lt;/Text&gt;
+            &lt;/TouchableOpacity&gt;
+          &lt;/View&gt;
+
+          &lt;View style={styles.quantityRow}&gt;
+            &lt;Text style={styles.quantityLabel}&gt;Quantité:&lt;/Text&gt;
+            &lt;TextInput
+              style={styles.quantityInput}
+              keyboardType="numeric"
+              placeholder={selectedFood.serving.toString()}
+              placeholderTextColor="#6a6a7a"
+              value={quantity}
+              onChangeText={setQuantity}
+            /&gt;
+            &lt;Text style={styles.unitText}&gt;{selectedFood.unit}&lt;/Text&gt;
+          &lt;/View&gt;
+
+          &lt;View style={styles.macrosPreview}&gt;
+            {(() => {
+              const qty = parseInt(quantity) || selectedFood.serving;
+              const macros = calculateMacros(selectedFood, qty);
+              return (
+                &lt;&gt;
+                  &lt;View style={styles.macroPreview}&gt;
+                    &lt;Text style={styles.macroPreviewValue}&gt;{macros.calories}&lt;/Text&gt;
+                    &lt;Text style={styles.macroPreviewLabel}&gt;kcal&lt;/Text&gt;
+                  &lt;/View&gt;
+                  &lt;View style={styles.macroPreview}&gt;
+                    &lt;Text style={styles.macroPreviewValue}&gt;{macros.protein}g&lt;/Text&gt;
+                    &lt;Text style={styles.macroPreviewLabel}&gt;Prot&lt;/Text&gt;
+                  &lt;/View&gt;
+                  &lt;View style={styles.macroPreview}&gt;
+                    &lt;Text style={styles.macroPreviewValue}&gt;{macros.carbs}g&lt;/Text&gt;
+                    &lt;Text style={styles.macroPreviewLabel}&gt;Gluc&lt;/Text&gt;
+                  &lt;/View&gt;
+                  &lt;View style={styles.macroPreview}&gt;
+                    &lt;Text style={styles.macroPreviewValue}&gt;{macros.fat}g&lt;/Text&gt;
+                    &lt;Text style={styles.macroPreviewLabel}&gt;Lip&lt;/Text&gt;
+                  &lt;/View&gt;
+                &lt;/&gt;
+              );
+            })()}
+          &lt;/View&gt;
+
+          &lt;TouchableOpacity style={styles.addBtn} onPress={addFood}&gt;
+            &lt;Text style={styles.addBtnText}&gt;+ Ajouter au repas&lt;/Text&gt;
+          &lt;/TouchableOpacity&gt;
+        &lt;/View&gt;
+      )}
+
+      {/* Liste des aliments */}
+      &lt;FlatList
+        data={filteredFoods}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={styles.foodList}
+        renderItem={({ item }) => (
+          &lt;TouchableOpacity
+            style={[
+              styles.foodItem,
+              selectedFood?.id === item.id && styles.foodItemSelected,
+            ]}
+            onPress={() => {
+              setSelectedFood(item);
+              setQuantity('');
+            }}
+          &gt;
+            &lt;View style={styles.foodInfo}&gt;
+              &lt;Text style={styles.foodName}&gt;{item.name}&lt;/Text&gt;
+              &lt;Text style={styles.foodServing}&gt;
+                {item.serving}{item.unit} • {item.calories} kcal
+              &lt;/Text&gt;
+            &lt;/View&gt;
+            &lt;View style={styles.foodMacros}&gt;
+              &lt;Text style={styles.foodMacro}&gt;P: {item.protein}g&lt;/Text&gt;
+              &lt;Text style={styles.foodMacro}&gt;G: {item.carbs}g&lt;/Text&gt;
+              &lt;Text style={styles.foodMacro}&gt;L: {item.fat}g&lt;/Text&gt;
+            &lt;/View&gt;
+          &lt;/TouchableOpacity&gt;
+        )}
+      /&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#0a0a0f',
+  },
+  searchContainer: {
+    padding: 20,
+    paddingTop: 60,
+  },
+  searchInput: {
+    backgroundColor: '#1a1a25',
+    padding: 16,
+    borderRadius: 12,
+    color: '#ffffff',
+    fontSize: 16,
+    borderWidth: 1,
+    borderColor: '#2a2a3a',
+  },
+  categoryList: {
+    paddingHorizontal: 16,
+    paddingBottom: 16,
+  },
+  categoryChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#1a1a25',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 20,
+    marginHorizontal: 4,
+    gap: 6,
+  },
+  categoryChipActive: {
+    backgroundColor: '#8b5cf6',
+  },
+  categoryEmoji: {
+    fontSize: 16,
+  },
+  categoryName: {
+    color: '#a0a0b0',
+    fontSize: 13,
+  },
+  categoryNameActive: {
+    color: '#ffffff',
+  },
+  selectedFood: {
+    backgroundColor: '#1a1a25',
+    marginHorizontal: 20,
+    marginBottom: 16,
+    padding: 16,
+    borderRadius: 16,
+    borderWidth: 2,
+    borderColor: '#8b5cf6',
+  },
+  selectedHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  selectedName: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  removeBtn: {
+    color: '#ef4444',
+    fontSize: 18,
+    padding: 4,
+  },
+  quantityRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 16,
+    gap: 12,
+  },
+  quantityLabel: {
+    color: '#a0a0b0',
+  },
+  quantityInput: {
+    backgroundColor: '#12121a',
+    padding: 10,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+    color: '#ffffff',
+    fontSize: 18,
+    width: 80,
+    textAlign: 'center',
+  },
+  unitText: {
+    color: '#a0a0b0',
+    fontSize: 16,
+  },
+  macrosPreview: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    backgroundColor: '#12121a',
+    padding: 12,
+    borderRadius: 12,
+    marginBottom: 16,
+  },
+  macroPreview: {
+    alignItems: 'center',
+  },
+  macroPreviewValue: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  macroPreviewLabel: {
+    fontSize: 11,
+    color: '#6a6a7a',
+    marginTop: 2,
+  },
+  addBtn: {
+    backgroundColor: '#8b5cf6',
+    padding: 14,
+    borderRadius: 12,
+    alignItems: 'center',
+  },
+  addBtnText: {
+    color: '#ffffff',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  foodList: {
+    padding: 20,
+    paddingTop: 0,
+  },
+  foodItem: {
+    backgroundColor: '#1a1a25',
+    padding: 14,
+    borderRadius: 12,
+    marginBottom: 8,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  foodItemSelected: {
+    borderWidth: 1,
+    borderColor: '#8b5cf6',
+  },
+  foodInfo: {
+    flex: 1,
+  },
+  foodName: {
+    fontSize: 15,
+    fontWeight: '500',
+    color: '#ffffff',
+  },
+  foodServing: {
+    fontSize: 13,
+    color: '#6a6a7a',
+    marginTop: 2,
+  },
+  foodMacros: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  foodMacro: {
+    fontSize: 12,
+    color: '#a0a0b0',
+  },
+});</code></pre>
+        </div>
+
+        <!-- Exercice pratique -->
+        <div class="exercise-box">
+          <div class="exercise-header">
+            <span>🎯</span>
+            <h3>À toi de jouer !</h3>
+          </div>
+          <p>Ajoute ces fonctionnalités au tracker nutrition :</p>
+          <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>Un composant <code>CalorieRing</code> avec un cercle de progression animé</li>
+            <li>La possibilité de supprimer un aliment d'un repas</li>
+            <li>Un écran "Historique" pour voir les jours précédents</li>
+            <li>La sauvegarde des aliments favoris</li>
+          </ul>
+        </div>
+
+        <div class="collapsible">
+          <div class="collapsible-header">
+            <span class="collapsible-title">
+              <span>👀</span>
+              Voir la solution (CalorieRing)
+            </span>
+            <span class="collapsible-icon">▼</span>
+          </div>
+          <div class="collapsible-content">
+            <div class="collapsible-body">
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-lang">JSX - components/CalorieRing.js</span>
+                  <button class="code-copy">📋 Copier</button>
+                </div>
+                <pre><code class="language-jsx">import { View, Text, StyleSheet } from 'react-native';
+import Svg, { Circle } from 'react-native-svg';
+
+export default function CalorieRing({
+  current,
+  goal,
+  size = 200,
+  strokeWidth = 15
+}) {
+  const radius = (size - strokeWidth) / 2;
+  const circumference = 2 * Math.PI * radius;
+  const percentage = Math.min(current / goal, 1);
+  const strokeDashoffset = circumference * (1 - percentage);
+
+  const remaining = goal - current;
+  const isOver = remaining < 0;
+
+  return (
+    &lt;View style={[styles.container, { width: size, height: size }]}&gt;
+      &lt;Svg width={size} height={size}&gt;
+        {/* Background circle */}
+        &lt;Circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          stroke="#1a1a25"
+          strokeWidth={strokeWidth}
+          fill="transparent"
+        /&gt;
+
+        {/* Progress circle */}
+        &lt;Circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          stroke={isOver ? '#ef4444' : '#8b5cf6'}
+          strokeWidth={strokeWidth}
+          fill="transparent"
+          strokeDasharray={circumference}
+          strokeDashoffset={strokeDashoffset}
+          strokeLinecap="round"
+          transform={`rotate(-90 ${size / 2} ${size / 2})`}
+        /&gt;
+      &lt;/Svg&gt;
+
+      &lt;View style={styles.centerContent}&gt;
+        &lt;Text style={styles.currentValue}&gt;{current}&lt;/Text&gt;
+        &lt;Text style={styles.goalValue}&gt;/ {goal} kcal&lt;/Text&gt;
+        &lt;Text style={[
+          styles.remainingText,
+          { color: isOver ? '#ef4444' : '#22c55e' }
+        ]}&gt;
+          {isOver
+            ? `${Math.abs(remaining)} de trop`
+            : `${remaining} restantes`}
+        &lt;/Text&gt;
+      &lt;/View&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  centerContent: {
+    position: 'absolute',
+    alignItems: 'center',
+  },
+  currentValue: {
+    fontSize: 36,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  goalValue: {
+    fontSize: 14,
+    color: '#a0a0b0',
+  },
+  remainingText: {
+    fontSize: 13,
+    marginTop: 8,
+    fontWeight: '500',
+  },
+});
+
+// Note: Nécessite react-native-svg
+// npx expo install react-native-svg</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini projet -->
+        <h2>🚀 Mini-projet de fin de module</h2>
+
+        <div class="exercise-box">
+          <div class="exercise-header">
+            <span>🏆</span>
+            <h3>Challenge : Écran de configuration des objectifs</h3>
+          </div>
+          <p>Crée l'écran <code>/nutrition/setup.js</code> pour configurer les objectifs :</p>
+          <ol style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>Formulaire avec : poids, taille, âge, sexe</li>
+            <li>Sélection du niveau d'activité (liste scrollable)</li>
+            <li>Sélection de l'objectif (perte, maintien, prise)</li>
+            <li>Calcul automatique du TDEE et des macros</li>
+            <li>Affichage du résultat avec possibilité d'ajuster</li>
+            <li>Sauvegarde dans AsyncStorage</li>
+          </ol>
+        </div>
+
+        <!-- Checklist -->
+        <div class="checklist">
+          <div class="checklist-header">
+            <span>✅</span>
+            <span>Compétences acquises - Module 6</span>
+          </div>
+          <div class="checklist-items">
+            <div class="checklist-item" data-id="m6-1">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">J'ai créé la base de données d'aliments</span>
+            </div>
+            <div class="checklist-item" data-id="m6-2">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je sais calculer le TDEE et les macros</span>
+            </div>
+            <div class="checklist-item" data-id="m6-3">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">J'ai créé l'écran principal nutrition</span>
+            </div>
+            <div class="checklist-item" data-id="m6-4">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">J'ai implémenté la recherche d'aliments</span>
+            </div>
+            <div class="checklist-item" data-id="m6-5">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je sais afficher les barres de progression</span>
+            </div>
+            <div class="checklist-item" data-id="m6-6">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je sais ajouter des aliments aux repas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="module-nav">
+          <a href="module5.html" class="module-nav-btn prev">
+            ← <span>Module 5</span>
+          </a>
+          <button class="btn btn-primary btn-complete-module">
+            ✓ Marquer comme terminé
+          </button>
+          <a href="module7.html" class="module-nav-btn next">
+            <span>Module 7: Design & UX</span> →
+          </a>
+        </div>
+
+        <footer class="footer">
+          <p>Tracker nutrition terminé ! Place au design 🎨</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

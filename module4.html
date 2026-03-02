@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 4 - React Native & Expo | Madyson Learning</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+  <button class="menu-toggle">☰</button>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-logo">💪</span>
+        <div>
+          <div class="sidebar-title">Madyson Learning</div>
+          <div class="sidebar-subtitle">Dev Mobile from Zero</div>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-label">
+          <span>Progression</span>
+          <span class="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav>
+        <div class="nav-section">
+          <div class="nav-section-title">Menu</div>
+          <ul class="nav-list">
+            <li class="nav-item"><a href="index.html" class="nav-link"><span class="nav-emoji">🏠</span>Accueil</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Modules</div>
+          <ul class="nav-list">
+            <li class="nav-item"><a href="module1.html" class="nav-link" data-module="1"><span class="nav-emoji">🚀</span>1. Les Bases</a></li>
+            <li class="nav-item"><a href="module2.html" class="nav-link" data-module="2"><span class="nav-emoji">📦</span>2. JavaScript</a></li>
+            <li class="nav-item"><a href="module3.html" class="nav-link" data-module="3"><span class="nav-emoji">⚛️</span>3. React</a></li>
+            <li class="nav-item"><a href="module4.html" class="nav-link active" data-module="4"><span class="nav-emoji">📱</span>4. React Native</a></li>
+            <li class="nav-item"><a href="module5.html" class="nav-link" data-module="5"><span class="nav-emoji">🏋️</span>5. App Muscu</a></li>
+            <li class="nav-item"><a href="module6.html" class="nav-link" data-module="6"><span class="nav-emoji">🥗</span>6. App Nutrition</a></li>
+            <li class="nav-item"><a href="module7.html" class="nav-link" data-module="7"><span class="nav-emoji">🎨</span>7. Design & UX</a></li>
+            <li class="nav-item"><a href="module8.html" class="nav-link" data-module="8"><span class="nav-emoji">☁️</span>8. Backend & Pub</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content-wrapper">
+        <span class="hero-badge">Module 4 sur 8</span>
+        <h1>📱 React Native & Expo</h1>
+        <p style="font-size: 1.1rem; color: var(--text-secondary);">
+          On passe au mobile ! Tu vas apprendre à créer une vraie app avec React Native et Expo, mettre en place la navigation et créer les écrans de FitTracker. 🚀
+        </p>
+
+        <!-- Objectifs -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">🎯</span>
+            <h3 class="card-title">Objectifs de ce module</h3>
+          </div>
+          <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>Comprendre les différences entre React et React Native</li>
+            <li>Maîtriser les composants natifs (View, Text, ScrollView, etc.)</li>
+            <li>Installer et configurer Expo Router pour la navigation</li>
+            <li>Créer une navigation par onglets (Tab Navigator)</li>
+            <li>Structurer les écrans de l'app FitTracker</li>
+            <li>Gérer les entrées utilisateur (TextInput, boutons)</li>
+          </ul>
+        </div>
+
+        <!-- Section 1: React Native vs React -->
+        <h2>🤔 React Native vs React Web</h2>
+
+        <p>React Native c'est React, mais pour créer des apps <strong>natives</strong> sur iOS et Android. Le code est similaire, mais les composants sont différents !</p>
+
+        <div class="card">
+          <h3>Les principales différences</h3>
+          <table style="width: 100%; color: var(--text-secondary); margin-top: 1rem;">
+            <tr style="border-bottom: 1px solid var(--border-color);">
+              <th style="text-align: left; padding: 0.5rem;">React Web</th>
+              <th style="text-align: left; padding: 0.5rem;">React Native</th>
+            </tr>
+            <tr>
+              <td style="padding: 0.5rem;"><code>&lt;div&gt;</code></td>
+              <td style="padding: 0.5rem;"><code>&lt;View&gt;</code></td>
+            </tr>
+            <tr>
+              <td style="padding: 0.5rem;"><code>&lt;p&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;h1&gt;</code></td>
+              <td style="padding: 0.5rem;"><code>&lt;Text&gt;</code> (tout texte !)</td>
+            </tr>
+            <tr>
+              <td style="padding: 0.5rem;"><code>&lt;img&gt;</code></td>
+              <td style="padding: 0.5rem;"><code>&lt;Image&gt;</code></td>
+            </tr>
+            <tr>
+              <td style="padding: 0.5rem;"><code>&lt;button&gt;</code>, <code>&lt;a&gt;</code></td>
+              <td style="padding: 0.5rem;"><code>&lt;TouchableOpacity&gt;</code>, <code>&lt;Pressable&gt;</code></td>
+            </tr>
+            <tr>
+              <td style="padding: 0.5rem;"><code>&lt;input&gt;</code></td>
+              <td style="padding: 0.5rem;"><code>&lt;TextInput&gt;</code></td>
+            </tr>
+            <tr>
+              <td style="padding: 0.5rem;"><code>&lt;ul&gt;</code> avec overflow</td>
+              <td style="padding: 0.5rem;"><code>&lt;ScrollView&gt;</code>, <code>&lt;FlatList&gt;</code></td>
+            </tr>
+            <tr>
+              <td style="padding: 0.5rem;">CSS classique</td>
+              <td style="padding: 0.5rem;"><code>StyleSheet</code> (comme du CSS-in-JS)</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="info-box tip">
+          <span class="info-box-icon">💡</span>
+          <div>
+            <strong>Règle d'or</strong><br>
+            En React Native, TOUT texte doit être dans un <code>&lt;Text&gt;</code>. Si tu oublies, l'app crashe !
+          </div>
+        </div>
+
+        <!-- Section 2: Composants de base -->
+        <h2>🧱 Les Composants de Base</h2>
+
+        <h3>View - Le conteneur universel</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { View, Text, StyleSheet } from 'react-native';
+
+function MyComponent() {
+  return (
+    &lt;View style={styles.container}&gt;
+      &lt;View style={styles.header}&gt;
+        &lt;Text style={styles.title}&gt;FitTracker&lt;/Text&gt;
+      &lt;/View&gt;
+
+      &lt;View style={styles.content}&gt;
+        &lt;Text&gt;Bienvenue !&lt;/Text&gt;
+      &lt;/View&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#0a0a0f',
+  },
+  header: {
+    padding: 20,
+    backgroundColor: '#1a1a25',
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  content: {
+    flex: 1,
+    padding: 20,
+  },
+});</code></pre>
+        </div>
+
+        <h3>ScrollView vs FlatList</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { ScrollView, FlatList, Text, View } from 'react-native';
+
+// ScrollView - Pour peu d'éléments (charge tout en mémoire)
+function ScrollExample() {
+  return (
+    &lt;ScrollView style={styles.container}&gt;
+      &lt;Text&gt;Item 1&lt;/Text&gt;
+      &lt;Text&gt;Item 2&lt;/Text&gt;
+      &lt;Text&gt;Item 3&lt;/Text&gt;
+      {/* Parfait pour les formulaires, pages de détails... */}
+    &lt;/ScrollView&gt;
+  );
+}
+
+// FlatList - Pour BEAUCOUP d'éléments (optimisé, charge à la demande)
+function FlatListExample() {
+  const exercices = [
+    { id: '1', name: 'Squat' },
+    { id: '2', name: 'Bench Press' },
+    { id: '3', name: 'Deadlift' },
+    // ... des centaines d'exercices
+  ];
+
+  return (
+    &lt;FlatList
+      data={exercices}
+      keyExtractor={(item) => item.id}
+      renderItem={({ item }) => (
+        &lt;View style={styles.item}&gt;
+          &lt;Text style={styles.itemText}&gt;{item.name}&lt;/Text&gt;
+        &lt;/View&gt;
+      )}
+      // Options utiles
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={styles.listContent}
+    /&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <span class="info-box-icon">⚠️</span>
+          <div>
+            <strong>Règle importante</strong><br>
+            Utilise <code>FlatList</code> dès que tu as plus de 10-15 éléments. ScrollView charge TOUT en mémoire, FlatList charge uniquement ce qui est visible = performance !
+          </div>
+        </div>
+
+        <h3>TextInput - Champs de saisie</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+import { View, TextInput, Text, StyleSheet } from 'react-native';
+
+function SearchBar() {
+  const [searchText, setSearchText] = useState('');
+
+  return (
+    &lt;View style={styles.searchContainer}&gt;
+      &lt;TextInput
+        style={styles.input}
+        placeholder="Rechercher un exercice..."
+        placeholderTextColor="#6a6a7a"
+        value={searchText}
+        onChangeText={setSearchText}  // Appelé à chaque frappe
+        autoCapitalize="none"         // Pas de majuscule auto
+        autoCorrect={false}           // Pas de correction auto
+      /&gt;
+      {searchText.length > 0 && (
+        &lt;Text style={styles.hint}&gt;
+          Recherche: "{searchText}"
+        &lt;/Text&gt;
+      )}
+    &lt;/View&gt;
+  );
+}
+
+// TextInput pour les nombres
+function WeightInput() {
+  const [weight, setWeight] = useState('');
+
+  return (
+    &lt;TextInput
+      style={styles.numberInput}
+      placeholder="Poids (kg)"
+      placeholderTextColor="#6a6a7a"
+      value={weight}
+      onChangeText={setWeight}
+      keyboardType="numeric"  // Clavier numérique !
+    /&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  searchContainer: {
+    padding: 16,
+  },
+  input: {
+    backgroundColor: '#1a1a25',
+    borderRadius: 12,
+    padding: 16,
+    color: '#ffffff',
+    fontSize: 16,
+    borderWidth: 1,
+    borderColor: '#2a2a3a',
+  },
+  numberInput: {
+    backgroundColor: '#1a1a25',
+    borderRadius: 8,
+    padding: 12,
+    color: '#ffffff',
+    fontSize: 18,
+    textAlign: 'center',
+    width: 100,
+  },
+  hint: {
+    color: '#a0a0b0',
+    marginTop: 8,
+  },
+});</code></pre>
+        </div>
+
+        <h3>TouchableOpacity & Pressable</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { TouchableOpacity, Pressable, Text, View, StyleSheet } from 'react-native';
+
+// TouchableOpacity - Le plus simple, effet d'opacité au toucher
+function SimpleButton({ title, onPress }) {
+  return (
+    &lt;TouchableOpacity
+      style={styles.button}
+      onPress={onPress}
+      activeOpacity={0.7}  // Opacité pendant le toucher
+    &gt;
+      &lt;Text style={styles.buttonText}&gt;{title}&lt;/Text&gt;
+    &lt;/TouchableOpacity&gt;
+  );
+}
+
+// Pressable - Plus de contrôle sur les états
+function AdvancedButton({ title, onPress }) {
+  return (
+    &lt;Pressable
+      style={({ pressed }) => [
+        styles.button,
+        pressed && styles.buttonPressed  // Style quand pressé
+      ]}
+      onPress={onPress}
+      onLongPress={() => console.log('Appui long !')}
+    &gt;
+      {({ pressed }) => (
+        &lt;Text style={[
+          styles.buttonText,
+          pressed && styles.textPressed
+        ]}&gt;
+          {pressed ? '...' : title}
+        &lt;/Text&gt;
+      )}
+    &lt;/Pressable&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  button: {
+    backgroundColor: '#8b5cf6',
+    padding: 16,
+    borderRadius: 12,
+    alignItems: 'center',
+  },
+  buttonPressed: {
+    backgroundColor: '#7c4ddb',
+    transform: [{ scale: 0.98 }],
+  },
+  buttonText: {
+    color: '#ffffff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  textPressed: {
+    opacity: 0.8,
+  },
+});</code></pre>
+        </div>
+
+        <!-- Quiz 1 -->
+        <div class="quiz" data-correct="c" data-success-msg="Exact ! FlatList est optimisé pour les longues listes car il ne charge que les éléments visibles." data-error-msg="Non, pour les longues listes il faut utiliser FlatList qui est optimisé.">
+          <div class="quiz-header">
+            <span>🧠</span>
+            <strong>Quiz</strong>
+          </div>
+          <p class="quiz-question">Pour afficher une liste de 500 exercices, tu utilises :</p>
+          <div class="quiz-options">
+            <label class="quiz-option" data-value="a">
+              <span class="quiz-option-marker">A</span>
+              <span>ScrollView avec map()</span>
+            </label>
+            <label class="quiz-option" data-value="b">
+              <span class="quiz-option-marker">B</span>
+              <span>View avec forEach()</span>
+            </label>
+            <label class="quiz-option" data-value="c">
+              <span class="quiz-option-marker">C</span>
+              <span>FlatList</span>
+            </label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Section 3: Expo Router -->
+        <h2>🧭 Navigation avec Expo Router</h2>
+
+        <p>Expo Router utilise un système de navigation basé sur les fichiers (comme Next.js). Chaque fichier dans le dossier <code>app/</code> devient une route !</p>
+
+        <h3>Installation</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Terminal</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-bash"># Dans ton projet FitTracker
+npx expo install expo-router expo-linking expo-constants expo-status-bar</code></pre>
+        </div>
+
+        <h3>Structure des fichiers</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Structure</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-bash">FitTracker/
+├── app/
+│   ├── _layout.js        # Layout principal (navigation)
+│   ├── index.js          # Page d'accueil (/)
+│   ├── (tabs)/           # Groupe pour les onglets
+│   │   ├── _layout.js    # Configuration des tabs
+│   │   ├── index.js      # Tab Accueil
+│   │   ├── workout.js    # Tab Musculation
+│   │   ├── nutrition.js  # Tab Nutrition
+│   │   └── profile.js    # Tab Profil
+│   ├── exercise/
+│   │   └── [id].js       # Page dynamique /exercise/123
+│   └── settings.js       # Page Paramètres
+├── components/
+│   ├── ExerciseCard.js
+│   └── MealCard.js
+└── package.json</code></pre>
+        </div>
+
+        <h3>Layout principal avec Tabs</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - app/(tabs)/_layout.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { Tabs } from 'expo-router';
+import { View, Text } from 'react-native';
+
+export default function TabsLayout() {
+  return (
+    &lt;Tabs
+      screenOptions={{
+        // Style global des tabs
+        tabBarStyle: {
+          backgroundColor: '#12121a',
+          borderTopColor: '#2a2a3a',
+          height: 60,
+          paddingBottom: 8,
+        },
+        tabBarActiveTintColor: '#8b5cf6',
+        tabBarInactiveTintColor: '#6a6a7a',
+        headerStyle: {
+          backgroundColor: '#0a0a0f',
+        },
+        headerTintColor: '#ffffff',
+      }}
+    &gt;
+      &lt;Tabs.Screen
+        name="index"
+        options={{
+          title: 'Accueil',
+          tabBarIcon: ({ color }) => (
+            &lt;Text style={{ fontSize: 24 }}&gt;🏠&lt;/Text&gt;
+          ),
+        }}
+      /&gt;
+
+      &lt;Tabs.Screen
+        name="workout"
+        options={{
+          title: 'Muscu',
+          tabBarIcon: ({ color }) => (
+            &lt;Text style={{ fontSize: 24 }}&gt;🏋️&lt;/Text&gt;
+          ),
+        }}
+      /&gt;
+
+      &lt;Tabs.Screen
+        name="nutrition"
+        options={{
+          title: 'Nutrition',
+          tabBarIcon: ({ color }) => (
+            &lt;Text style={{ fontSize: 24 }}&gt;🥗&lt;/Text&gt;
+          ),
+        }}
+      /&gt;
+
+      &lt;Tabs.Screen
+        name="profile"
+        options={{
+          title: 'Profil',
+          tabBarIcon: ({ color }) => (
+            &lt;Text style={{ fontSize: 24 }}&gt;👤&lt;/Text&gt;
+          ),
+        }}
+      /&gt;
+    &lt;/Tabs&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h3>Naviguer entre les pages</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { Link, useRouter } from 'expo-router';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+
+function HomeScreen() {
+  const router = useRouter();
+
+  return (
+    &lt;View style={styles.container}&gt;
+      {/* Méthode 1: Link (comme un &lt;a&gt; en HTML) */}
+      &lt;Link href="/workout" asChild&gt;
+        &lt;TouchableOpacity style={styles.card}&gt;
+          &lt;Text style={styles.cardText}&gt;🏋️ Aller aux séances&lt;/Text&gt;
+        &lt;/TouchableOpacity&gt;
+      &lt;/Link&gt;
+
+      {/* Méthode 2: router.push (navigation programmatique) */}
+      &lt;TouchableOpacity
+        style={styles.card}
+        onPress={() => router.push('/exercise/123')}
+      &gt;
+        &lt;Text style={styles.cardText}&gt;Voir exercice #123&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+
+      {/* router.replace - Remplace la page (pas de retour) */}
+      &lt;TouchableOpacity
+        onPress={() => router.replace('/login')}
+      &gt;
+        &lt;Text&gt;Se déconnecter&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+
+      {/* router.back - Retour à la page précédente */}
+      &lt;TouchableOpacity onPress={() => router.back()}&gt;
+        &lt;Text&gt;← Retour&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+    &lt;/View&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h3>Pages dynamiques avec paramètres</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - app/exercise/[id].js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { useLocalSearchParams, Stack } from 'expo-router';
+import { View, Text, StyleSheet } from 'react-native';
+
+// Cette page s'affiche pour /exercise/123, /exercise/456, etc.
+export default function ExerciseDetail() {
+  // Récupérer le paramètre de l'URL
+  const { id } = useLocalSearchParams();
+
+  // Simuler la récupération des données
+  const exercise = {
+    id: id,
+    name: 'Squat',
+    muscle: 'Jambes',
+    description: 'Le roi des exercices pour les jambes !',
+  };
+
+  return (
+    &lt;View style={styles.container}&gt;
+      {/* Personnaliser le header */}
+      &lt;Stack.Screen
+        options={{
+          title: exercise.name,
+          headerStyle: { backgroundColor: '#0a0a0f' },
+          headerTintColor: '#ffffff',
+        }}
+      /&gt;
+
+      &lt;Text style={styles.title}&gt;{exercise.name}&lt;/Text&gt;
+      &lt;Text style={styles.muscle}&gt;Muscle: {exercise.muscle}&lt;/Text&gt;
+      &lt;Text style={styles.description}&gt;{exercise.description}&lt;/Text&gt;
+      &lt;Text style={styles.debug}&gt;ID de l'URL: {id}&lt;/Text&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#0a0a0f',
+    padding: 20,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#ffffff',
+    marginBottom: 8,
+  },
+  muscle: {
+    fontSize: 16,
+    color: '#8b5cf6',
+    marginBottom: 16,
+  },
+  description: {
+    fontSize: 16,
+    color: '#a0a0b0',
+    lineHeight: 24,
+  },
+  debug: {
+    marginTop: 20,
+    color: '#6a6a7a',
+    fontSize: 12,
+  },
+});</code></pre>
+        </div>
+
+        <!-- Section 4: Écrans FitTracker -->
+        <h2>📱 Les Écrans de FitTracker</h2>
+
+        <h3>Écran d'accueil</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - app/(tabs)/index.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import { Link } from 'expo-router';
+
+export default function HomeScreen() {
+  const todayStats = {
+    calories: 1850,
+    caloriesGoal: 2200,
+    protein: 120,
+    workoutDone: true,
+  };
+
+  return (
+    &lt;ScrollView style={styles.container}&gt;
+      {/* Header avec salutation */}
+      &lt;View style={styles.header}&gt;
+        &lt;Text style={styles.greeting}&gt;Salut Madyson ! 💪&lt;/Text&gt;
+        &lt;Text style={styles.date}&gt;
+          {new Date().toLocaleDateString('fr-FR', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long'
+          })}
+        &lt;/Text&gt;
+      &lt;/View&gt;
+
+      {/* Stats du jour */}
+      &lt;View style={styles.statsContainer}&gt;
+        &lt;View style={styles.statCard}&gt;
+          &lt;Text style={styles.statEmoji}&gt;🔥&lt;/Text&gt;
+          &lt;Text style={styles.statValue}&gt;{todayStats.calories}&lt;/Text&gt;
+          &lt;Text style={styles.statLabel}&gt;/ {todayStats.caloriesGoal} kcal&lt;/Text&gt;
+        &lt;/View&gt;
+
+        &lt;View style={styles.statCard}&gt;
+          &lt;Text style={styles.statEmoji}&gt;🥩&lt;/Text&gt;
+          &lt;Text style={styles.statValue}&gt;{todayStats.protein}g&lt;/Text&gt;
+          &lt;Text style={styles.statLabel}&gt;Protéines&lt;/Text&gt;
+        &lt;/View&gt;
+
+        &lt;View style={styles.statCard}&gt;
+          &lt;Text style={styles.statEmoji}&gt;
+            {todayStats.workoutDone ? '✅' : '⬜'}
+          &lt;/Text&gt;
+          &lt;Text style={styles.statValue}&gt;
+            {todayStats.workoutDone ? 'Fait' : 'À faire'}
+          &lt;/Text&gt;
+          &lt;Text style={styles.statLabel}&gt;Entraînement&lt;/Text&gt;
+        &lt;/View&gt;
+      &lt;/View&gt;
+
+      {/* Actions rapides */}
+      &lt;Text style={styles.sectionTitle}&gt;Actions rapides&lt;/Text&gt;
+
+      &lt;Link href="/workout" asChild&gt;
+        &lt;View style={styles.actionCard}&gt;
+          &lt;Text style={styles.actionEmoji}&gt;🏋️&lt;/Text&gt;
+          &lt;View&gt;
+            &lt;Text style={styles.actionTitle}&gt;Commencer une séance&lt;/Text&gt;
+            &lt;Text style={styles.actionSubtitle}&gt;Push Day prévu aujourd'hui&lt;/Text&gt;
+          &lt;/View&gt;
+        &lt;/View&gt;
+      &lt;/Link&gt;
+
+      &lt;Link href="/nutrition" asChild&gt;
+        &lt;View style={styles.actionCard}&gt;
+          &lt;Text style={styles.actionEmoji}&gt;🍽️&lt;/Text&gt;
+          &lt;View&gt;
+            &lt;Text style={styles.actionTitle}&gt;Ajouter un repas&lt;/Text&gt;
+            &lt;Text style={styles.actionSubtitle}&gt;350 kcal restantes&lt;/Text&gt;
+          &lt;/View&gt;
+        &lt;/View&gt;
+      &lt;/Link&gt;
+    &lt;/ScrollView&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#0a0a0f',
+  },
+  header: {
+    padding: 20,
+    paddingTop: 40,
+  },
+  greeting: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  date: {
+    fontSize: 16,
+    color: '#a0a0b0',
+    marginTop: 4,
+    textTransform: 'capitalize',
+  },
+  statsContainer: {
+    flexDirection: 'row',
+    padding: 20,
+    gap: 12,
+  },
+  statCard: {
+    flex: 1,
+    backgroundColor: '#1a1a25',
+    padding: 16,
+    borderRadius: 16,
+    alignItems: 'center',
+  },
+  statEmoji: {
+    fontSize: 24,
+    marginBottom: 8,
+  },
+  statValue: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  statLabel: {
+    fontSize: 12,
+    color: '#a0a0b0',
+    marginTop: 4,
+  },
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#ffffff',
+    paddingHorizontal: 20,
+    marginTop: 20,
+    marginBottom: 12,
+  },
+  actionCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#1a1a25',
+    marginHorizontal: 20,
+    marginBottom: 12,
+    padding: 20,
+    borderRadius: 16,
+    gap: 16,
+  },
+  actionEmoji: {
+    fontSize: 36,
+  },
+  actionTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#ffffff',
+  },
+  actionSubtitle: {
+    fontSize: 14,
+    color: '#a0a0b0',
+    marginTop: 2,
+  },
+});</code></pre>
+        </div>
+
+        <!-- Exercice pratique -->
+        <div class="exercise-box">
+          <div class="exercise-header">
+            <span>🎯</span>
+            <h3>À toi de jouer !</h3>
+          </div>
+          <p>Crée l'écran <code>app/(tabs)/profile.js</code> avec :</p>
+          <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>Une photo de profil (emoji pour l'instant)</li>
+            <li>Le nom de l'utilisateur</li>
+            <li>Des stats : poids, taille, âge</li>
+            <li>Un bouton "Modifier le profil"</li>
+            <li>Un bouton "Paramètres" qui navigue vers <code>/settings</code></li>
+          </ul>
+        </div>
+
+        <div class="collapsible">
+          <div class="collapsible-header">
+            <span class="collapsible-title">
+              <span>👀</span>
+              Voir la solution
+            </span>
+            <span class="collapsible-icon">▼</span>
+          </div>
+          <div class="collapsible-content">
+            <div class="collapsible-body">
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-lang">JSX - app/(tabs)/profile.js</span>
+                  <button class="code-copy">📋 Copier</button>
+                </div>
+                <pre><code class="language-jsx">import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { useRouter } from 'expo-router';
+
+export default function ProfileScreen() {
+  const router = useRouter();
+
+  const user = {
+    name: 'Madyson',
+    age: 22,
+    weight: 75,
+    height: 180,
+    goal: 'Prise de masse',
+  };
+
+  return (
+    &lt;View style={styles.container}&gt;
+      {/* Avatar */}
+      &lt;View style={styles.avatarContainer}&gt;
+        &lt;Text style={styles.avatar}&gt;👤&lt;/Text&gt;
+        &lt;Text style={styles.name}&gt;{user.name}&lt;/Text&gt;
+        &lt;Text style={styles.goal}&gt;🎯 {user.goal}&lt;/Text&gt;
+      &lt;/View&gt;
+
+      {/* Stats */}
+      &lt;View style={styles.statsRow}&gt;
+        &lt;View style={styles.stat}&gt;
+          &lt;Text style={styles.statValue}&gt;{user.weight}&lt;/Text&gt;
+          &lt;Text style={styles.statLabel}&gt;kg&lt;/Text&gt;
+        &lt;/View&gt;
+        &lt;View style={styles.stat}&gt;
+          &lt;Text style={styles.statValue}&gt;{user.height}&lt;/Text&gt;
+          &lt;Text style={styles.statLabel}&gt;cm&lt;/Text&gt;
+        &lt;/View&gt;
+        &lt;View style={styles.stat}&gt;
+          &lt;Text style={styles.statValue}&gt;{user.age}&lt;/Text&gt;
+          &lt;Text style={styles.statLabel}&gt;ans&lt;/Text&gt;
+        &lt;/View&gt;
+      &lt;/View&gt;
+
+      {/* Boutons */}
+      &lt;TouchableOpacity style={styles.button}&gt;
+        &lt;Text style={styles.buttonText}&gt;✏️ Modifier le profil&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+
+      &lt;TouchableOpacity
+        style={[styles.button, styles.buttonSecondary]}
+        onPress={() => router.push('/settings')}
+      &gt;
+        &lt;Text style={styles.buttonTextSecondary}&gt;⚙️ Paramètres&lt;/Text&gt;
+      &lt;/TouchableOpacity&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#0a0a0f',
+    padding: 20,
+  },
+  avatarContainer: {
+    alignItems: 'center',
+    marginTop: 40,
+    marginBottom: 30,
+  },
+  avatar: {
+    fontSize: 80,
+    marginBottom: 16,
+  },
+  name: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  goal: {
+    fontSize: 16,
+    color: '#8b5cf6',
+    marginTop: 8,
+  },
+  statsRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    backgroundColor: '#1a1a25',
+    borderRadius: 16,
+    padding: 20,
+    marginBottom: 30,
+  },
+  stat: {
+    alignItems: 'center',
+  },
+  statValue: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  statLabel: {
+    fontSize: 14,
+    color: '#a0a0b0',
+    marginTop: 4,
+  },
+  button: {
+    backgroundColor: '#8b5cf6',
+    padding: 16,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  buttonText: {
+    color: '#ffffff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  buttonSecondary: {
+    backgroundColor: '#1a1a25',
+    borderWidth: 1,
+    borderColor: '#2a2a3a',
+  },
+  buttonTextSecondary: {
+    color: '#a0a0b0',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+});</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz 2 -->
+        <div class="quiz" data-correct="b" data-success-msg="Exact ! useLocalSearchParams() permet de récupérer les paramètres de l'URL." data-error-msg="Non, c'est useLocalSearchParams() qui récupère les paramètres de l'URL.">
+          <div class="quiz-header">
+            <span>🧠</span>
+            <strong>Quiz</strong>
+          </div>
+          <p class="quiz-question">Pour récupérer l'id dans /exercise/[id].js, tu utilises :</p>
+          <div class="quiz-options">
+            <label class="quiz-option" data-value="a">
+              <span class="quiz-option-marker">A</span>
+              <span>useParams()</span>
+            </label>
+            <label class="quiz-option" data-value="b">
+              <span class="quiz-option-marker">B</span>
+              <span>useLocalSearchParams()</span>
+            </label>
+            <label class="quiz-option" data-value="c">
+              <span class="quiz-option-marker">C</span>
+              <span>useRoute().params</span>
+            </label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Mini projet -->
+        <h2>🚀 Mini-projet de fin de module</h2>
+
+        <div class="exercise-box">
+          <div class="exercise-header">
+            <span>🏆</span>
+            <h3>Challenge : Structure complète de FitTracker</h3>
+          </div>
+          <p>Configure l'architecture complète de l'app avec :</p>
+          <ol style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>4 onglets : Accueil, Muscu, Nutrition, Profil</li>
+            <li>L'écran d'accueil avec les stats du jour</li>
+            <li>Une page de détails d'exercice (/exercise/[id])</li>
+            <li>Une page de paramètres (/settings)</li>
+            <li>La navigation fonctionnelle entre toutes les pages</li>
+          </ol>
+          <p style="margin-top: 1rem;"><strong>Bonus :</strong> Ajoute des icônes avec <code>@expo/vector-icons</code> !</p>
+        </div>
+
+        <!-- Checklist -->
+        <div class="checklist">
+          <div class="checklist-header">
+            <span>✅</span>
+            <span>Compétences acquises - Module 4</span>
+          </div>
+          <div class="checklist-items">
+            <div class="checklist-item" data-id="m4-1">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je connais les composants natifs (View, Text, etc.)</span>
+            </div>
+            <div class="checklist-item" data-id="m4-2">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je sais quand utiliser FlatList vs ScrollView</span>
+            </div>
+            <div class="checklist-item" data-id="m4-3">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">J'ai configuré Expo Router</span>
+            </div>
+            <div class="checklist-item" data-id="m4-4">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je sais créer une navigation par onglets</span>
+            </div>
+            <div class="checklist-item" data-id="m4-5">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je maîtrise les pages dynamiques ([id].js)</span>
+            </div>
+            <div class="checklist-item" data-id="m4-6">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je sais naviguer avec Link et useRouter</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="module-nav">
+          <a href="module3.html" class="module-nav-btn prev">
+            ← <span>Module 3</span>
+          </a>
+          <button class="btn btn-primary btn-complete-module">
+            ✓ Marquer comme terminé
+          </button>
+          <a href="module5.html" class="module-nav-btn next">
+            <span>Module 5: App Muscu</span> →
+          </a>
+        </div>
+
+        <footer class="footer">
+          <p>React Native maîtrisé ! Place à l'app musculation 🏋️</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

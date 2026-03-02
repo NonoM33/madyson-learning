@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 2 - JavaScript | Madyson Learning</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+  <button class="menu-toggle">☰</button>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-logo">💪</span>
+        <div>
+          <div class="sidebar-title">Madyson Learning</div>
+          <div class="sidebar-subtitle">Dev Mobile from Zero</div>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-label">
+          <span>Progression</span>
+          <span class="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav>
+        <div class="nav-section">
+          <div class="nav-section-title">Menu</div>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link">
+                <span class="nav-emoji">🏠</span>
+                Accueil
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Modules</div>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="module1.html" class="nav-link" data-module="1">
+                <span class="nav-emoji">🚀</span>
+                1. Les Bases
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module2.html" class="nav-link active" data-module="2">
+                <span class="nav-emoji">📦</span>
+                2. JavaScript
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module3.html" class="nav-link" data-module="3">
+                <span class="nav-emoji">⚛️</span>
+                3. React
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module4.html" class="nav-link" data-module="4">
+                <span class="nav-emoji">📱</span>
+                4. React Native
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module5.html" class="nav-link" data-module="5">
+                <span class="nav-emoji">🏋️</span>
+                5. App Muscu
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module6.html" class="nav-link" data-module="6">
+                <span class="nav-emoji">🥗</span>
+                6. App Nutrition
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module7.html" class="nav-link" data-module="7">
+                <span class="nav-emoji">🎨</span>
+                7. Design & UX
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="module8.html" class="nav-link" data-module="8">
+                <span class="nav-emoji">☁️</span>
+                8. Backend & Pub
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content-wrapper">
+        <span class="hero-badge">Module 2 sur 8</span>
+        <h1>📦 Fondamentaux JavaScript</h1>
+        <p style="font-size: 1.1rem; color: var(--text-secondary);">
+          JavaScript c'est LE langage de la programmation web et mobile. C'est lui qui donne vie à ton app ! On va apprendre les bases avec des exemples fitness. 💪
+        </p>
+
+        <!-- Objectifs -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">🎯</span>
+            <h3 class="card-title">Objectifs de ce module</h3>
+          </div>
+          <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>Comprendre et utiliser les variables</li>
+            <li>Maîtriser les types de données (nombres, textes, booléens)</li>
+            <li>Créer et appeler des fonctions</li>
+            <li>Manipuler des tableaux (listes)</li>
+            <li>Travailler avec des objets</li>
+            <li>Utiliser les conditions (if/else)</li>
+            <li>Faire des boucles (for, map)</li>
+          </ul>
+        </div>
+
+        <div class="info-box tip">
+          <span class="info-box-icon">💡</span>
+          <div>
+            <strong>Comment pratiquer ?</strong><br>
+            Ouvre ton projet FitTracker, et teste le code directement dans App.js. Tu peux utiliser <code>console.log()</code> pour afficher des résultats dans le terminal Expo.
+          </div>
+        </div>
+
+        <!-- Section 1: Variables -->
+        <h2>📝 Les Variables</h2>
+
+        <p>Une variable c'est comme une boîte avec une étiquette. Tu mets une valeur dedans et tu peux la réutiliser plus tard.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">// Déclarer des variables
+let poids = 75;           // Mon poids en kg (peut changer)
+const taille = 180;       // Ma taille en cm (ne changera pas)
+var age = 22;             // Ancienne façon (évite var)
+
+// Afficher dans la console
+console.log("Je pèse", poids, "kg");
+
+// Modifier une variable
+poids = 74;  // J'ai perdu 1 kg !
+console.log("Maintenant je pèse", poids, "kg");</code></pre>
+        </div>
+
+        <div class="card">
+          <h3>let vs const vs var</h3>
+          <table style="width: 100%; color: var(--text-secondary); margin-top: 1rem;">
+            <tr>
+              <td><code>let</code></td>
+              <td>Variable qui peut changer. Utilise ça pour la plupart des cas.</td>
+            </tr>
+            <tr>
+              <td><code>const</code></td>
+              <td>Constante qui ne peut PAS changer. Utilise pour les valeurs fixes.</td>
+            </tr>
+            <tr>
+              <td><code>var</code></td>
+              <td>Ancienne façon, évite de l'utiliser. Tu verras encore dans des vieux tutos.</td>
+            </tr>
+          </table>
+        </div>
+
+        <h3>Types de données</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">// Nombres (number)
+let series = 4;
+let repetitions = 12;
+let poidsHaltere = 20.5;
+
+// Texte (string) - entre guillemets
+let exercice = "Développé couché";
+let muscle = 'Pectoraux';  // Simple ou double guillemets, les deux marchent
+
+// Booléen (boolean) - vrai ou faux
+let estFatigue = false;
+let aFiniSeance = true;
+
+// Undefined - pas encore défini
+let prochainExercice;
+console.log(prochainExercice); // undefined
+
+// Null - volontairement vide
+let pauseEnCours = null;</code></pre>
+        </div>
+
+        <h3>Concaténation de texte</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">let exercice = "Squat";
+let series = 4;
+let reps = 10;
+
+// Ancienne méthode (avec +)
+let message1 = "Tu dois faire " + series + " séries de " + reps + " " + exercice;
+
+// Nouvelle méthode - Template literals (avec `) - RECOMMANDÉ !
+let message2 = `Tu dois faire ${series} séries de ${reps} ${exercice}`;
+
+console.log(message2);
+// Affiche: "Tu dois faire 4 séries de 10 Squat"</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <span class="info-box-icon">💡</span>
+          <div>
+            <strong>Template literals</strong><br>
+            Utilise les backticks <code>`</code> (touche Alt Gr + 7) au lieu des guillemets. Ensuite <code>${variable}</code> permet d'insérer des variables dans le texte. Super pratique !
+          </div>
+        </div>
+
+        <!-- Quiz Variables -->
+        <div class="quiz" data-correct="b" data-success-msg="Exact ! const c'est pour les constantes qui ne changent jamais." data-error-msg="Non, const c'est pour les valeurs qui ne changeront pas.">
+          <div class="quiz-header">
+            <span>🧠</span>
+            <strong>Quiz</strong>
+          </div>
+          <p class="quiz-question">Pour stocker le nombre de jours dans une semaine (7), tu utilises :</p>
+          <div class="quiz-options">
+            <label class="quiz-option" data-value="a">
+              <span class="quiz-option-marker">A</span>
+              <span>let jours = 7;</span>
+            </label>
+            <label class="quiz-option" data-value="b">
+              <span class="quiz-option-marker">B</span>
+              <span>const jours = 7;</span>
+            </label>
+            <label class="quiz-option" data-value="c">
+              <span class="quiz-option-marker">C</span>
+              <span>var jours = 7;</span>
+            </label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Section 2: Fonctions -->
+        <h2>⚡ Les Fonctions</h2>
+
+        <p>Une fonction c'est un bloc de code réutilisable. Comme une recette que tu peux refaire à volonté !</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">// Définir une fonction
+function saluer() {
+  console.log("Salut champion ! 💪");
+}
+
+// Appeler la fonction
+saluer();  // Affiche: "Salut champion ! 💪"
+saluer();  // Tu peux l'appeler autant de fois que tu veux !</code></pre>
+        </div>
+
+        <h3>Fonctions avec paramètres</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">// Fonction avec un paramètre
+function saluerAthlete(nom) {
+  console.log(`Salut ${nom} ! Prêt pour ta séance ?`);
+}
+
+saluerAthlete("Madyson");  // "Salut Madyson ! Prêt pour ta séance ?"
+saluerAthlete("Kevin");     // "Salut Kevin ! Prêt pour ta séance ?"
+
+// Fonction avec plusieurs paramètres
+function afficherExercice(nom, series, reps) {
+  console.log(`${nom}: ${series} x ${reps}`);
+}
+
+afficherExercice("Squat", 4, 12);      // "Squat: 4 x 12"
+afficherExercice("Curl biceps", 3, 15); // "Curl biceps: 3 x 15"</code></pre>
+        </div>
+
+        <h3>Fonctions qui retournent une valeur</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">// Calculer le volume d'entraînement
+function calculerVolume(series, reps, poids) {
+  return series * reps * poids;
+}
+
+let volumeSquat = calculerVolume(4, 10, 80);
+console.log(`Volume total: ${volumeSquat} kg`);  // "Volume total: 3200 kg"
+
+// Calculer les calories brûlées (approximatif)
+function caloriesBrulees(minutes, intensite) {
+  // intensite: 1 = léger, 2 = modéré, 3 = intense
+  const caloriesParMinute = 5 * intensite;
+  return minutes * caloriesParMinute;
+}
+
+let calories = caloriesBrulees(45, 2);
+console.log(`Tu as brûlé environ ${calories} calories !`);  // 450 calories</code></pre>
+        </div>
+
+        <h3>Arrow Functions (fonctions fléchées)</h3>
+
+        <p>Une syntaxe plus courte pour écrire des fonctions. Tu verras ça PARTOUT en React !</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">// Fonction classique
+function doubler(x) {
+  return x * 2;
+}
+
+// Arrow function - même chose mais plus court
+const doubler = (x) => {
+  return x * 2;
+};
+
+// Encore plus court si une seule ligne
+const doubler = (x) => x * 2;
+
+// Exemples fitness
+const calculerIMC = (poids, taille) => poids / ((taille / 100) ** 2);
+
+let imc = calculerIMC(75, 180);
+console.log(`Ton IMC: ${imc.toFixed(1)}`);  // "Ton IMC: 23.1"
+
+// Fonction sans paramètre
+const motivationDuJour = () => "No pain, no gain ! 💪";
+console.log(motivationDuJour());</code></pre>
+        </div>
+
+        <!-- Exercice -->
+        <div class="exercise-box">
+          <div class="exercise-header">
+            <span>🎯</span>
+            <h3>À toi de jouer !</h3>
+          </div>
+          <p>Crée une fonction <code>calculerCaloriesRepas</code> qui prend 3 paramètres (proteines, glucides, lipides en grammes) et retourne le total de calories.</p>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Rappel: 1g protéine = 4 cal, 1g glucide = 4 cal, 1g lipide = 9 cal</p>
+        </div>
+
+        <div class="collapsible">
+          <div class="collapsible-header">
+            <span class="collapsible-title">
+              <span>👀</span>
+              Voir la solution
+            </span>
+            <span class="collapsible-icon">▼</span>
+          </div>
+          <div class="collapsible-content">
+            <div class="collapsible-body">
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-lang">JavaScript</span>
+                  <button class="code-copy">📋 Copier</button>
+                </div>
+                <pre><code class="language-javascript">const calculerCaloriesRepas = (proteines, glucides, lipides) => {
+  const calProteines = proteines * 4;
+  const calGlucides = glucides * 4;
+  const calLipides = lipides * 9;
+  return calProteines + calGlucides + calLipides;
+};
+
+// Test
+let petitDej = calculerCaloriesRepas(30, 60, 15);
+console.log(`Petit-déjeuner: ${petitDej} calories`);  // 495 calories</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Tableaux -->
+        <h2>📋 Les Tableaux (Arrays)</h2>
+
+        <p>Un tableau c'est une liste ordonnée d'éléments. Parfait pour stocker tes exercices !</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">// Créer un tableau
+const exercices = ["Squat", "Développé couché", "Soulevé de terre", "Curl"];
+
+// Accéder à un élément (index commence à 0 !)
+console.log(exercices[0]);  // "Squat"
+console.log(exercices[2]);  // "Soulevé de terre"
+
+// Nombre d'éléments
+console.log(exercices.length);  // 4
+
+// Ajouter un élément à la fin
+exercices.push("Rowing");
+console.log(exercices);  // [..., "Rowing"]
+
+// Retirer le dernier élément
+const dernier = exercices.pop();
+console.log(dernier);  // "Rowing"
+
+// Ajouter au début
+exercices.unshift("Échauffement");
+
+// Retirer le premier
+exercices.shift();</code></pre>
+        </div>
+
+        <h3>Parcourir un tableau</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">const muscles = ["Pectoraux", "Dos", "Épaules", "Biceps", "Triceps", "Jambes"];
+
+// Méthode 1: for classique
+for (let i = 0; i < muscles.length; i++) {
+  console.log(`${i + 1}. ${muscles[i]}`);
+}
+
+// Méthode 2: for...of (plus simple)
+for (const muscle of muscles) {
+  console.log(`Muscle: ${muscle}`);
+}
+
+// Méthode 3: forEach
+muscles.forEach((muscle, index) => {
+  console.log(`${index + 1}. ${muscle}`);
+});</code></pre>
+        </div>
+
+        <h3>Map, Filter, Find - Les méthodes magiques !</h3>
+
+        <p>Ces méthodes sont ESSENTIELLES en React. Tu les utiliseras tout le temps !</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">const poids = [60, 65, 70, 75, 80, 85, 90];
+
+// MAP - Transformer chaque élément
+const poidsEnLivres = poids.map(p => p * 2.205);
+console.log(poidsEnLivres);  // [132.3, 143.3, ...]
+
+// FILTER - Garder seulement certains éléments
+const poidsLourds = poids.filter(p => p >= 80);
+console.log(poidsLourds);  // [80, 85, 90]
+
+// FIND - Trouver UN élément
+const premierLourd = poids.find(p => p > 75);
+console.log(premierLourd);  // 80
+
+// Exemple concret avec exercices
+const exercices = [
+  { nom: "Squat", muscle: "Jambes", difficulte: 3 },
+  { nom: "Curl", muscle: "Biceps", difficulte: 1 },
+  { nom: "Soulevé de terre", muscle: "Dos", difficulte: 3 },
+  { nom: "Crunch", muscle: "Abdos", difficulte: 1 },
+];
+
+// Filtrer les exercices pour les jambes
+const exosJambes = exercices.filter(ex => ex.muscle === "Jambes");
+
+// Trouver les exercices difficiles
+const exosDifficiles = exercices.filter(ex => ex.difficulte === 3);
+
+// Obtenir juste les noms
+const nomsExercices = exercices.map(ex => ex.nom);
+console.log(nomsExercices);  // ["Squat", "Curl", "Soulevé de terre", "Crunch"]</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <span class="info-box-icon">💡</span>
+          <div>
+            <strong>Retiens bien map, filter, find !</strong><br>
+            En React, tu les utiliseras pour afficher des listes d'éléments (map), filtrer des résultats (filter), ou chercher un élément précis (find).
+          </div>
+        </div>
+
+        <!-- Section 4: Objets -->
+        <h2>🎁 Les Objets</h2>
+
+        <p>Un objet c'est comme une fiche avec plusieurs informations. Parfait pour décrire un exercice ou un aliment !</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">// Créer un objet
+const exercice = {
+  nom: "Développé couché",
+  muscle: "Pectoraux",
+  series: 4,
+  repetitions: 10,
+  poids: 60,
+  estFavori: true
+};
+
+// Accéder aux propriétés
+console.log(exercice.nom);        // "Développé couché"
+console.log(exercice.poids);      // 60
+console.log(exercice["muscle"]);  // "Pectoraux" (autre syntaxe)
+
+// Modifier une propriété
+exercice.poids = 65;
+exercice.series = 5;
+
+// Ajouter une propriété
+exercice.tempsRepos = 90;  // 90 secondes
+
+// Objet dans un objet
+const athlete = {
+  nom: "Madyson",
+  age: 22,
+  stats: {
+    poids: 75,
+    taille: 180,
+    niveauExperience: "débutant"
+  },
+  exercicesFavoris: ["Squat", "Développé couché"]
+};
+
+console.log(athlete.stats.poids);           // 75
+console.log(athlete.exercicesFavoris[0]);   // "Squat"</code></pre>
+        </div>
+
+        <h3>Destructuring - Extraire des valeurs</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">const aliment = {
+  nom: "Poulet grillé",
+  calories: 165,
+  proteines: 31,
+  glucides: 0,
+  lipides: 3.6
+};
+
+// Sans destructuring
+const nom = aliment.nom;
+const calories = aliment.calories;
+
+// Avec destructuring - plus court !
+const { nom, calories, proteines } = aliment;
+console.log(`${nom}: ${calories} cal, ${proteines}g protéines`);
+
+// Renommer en destructurant
+const { nom: nomAliment, calories: cal } = aliment;
+
+// Destructuring d'un tableau
+const macros = [150, 200, 60];  // protéines, glucides, lipides
+const [proteines, glucides, lipides] = macros;
+console.log(`P: ${proteines}g, G: ${glucides}g, L: ${lipides}g`);</code></pre>
+        </div>
+
+        <h3>Spread Operator (...)</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">// Copier un tableau
+const exercicesBase = ["Squat", "Bench", "Deadlift"];
+const tousExercices = [...exercicesBase, "Curl", "Dips"];
+console.log(tousExercices);  // ["Squat", "Bench", "Deadlift", "Curl", "Dips"]
+
+// Copier et modifier un objet
+const seance = {
+  nom: "Push Day",
+  exercices: 5,
+  duree: 60
+};
+
+const seanceModifiee = {
+  ...seance,          // Copie toutes les propriétés
+  duree: 75,          // Écrase la durée
+  calories: 400       // Ajoute une nouvelle propriété
+};
+
+console.log(seanceModifiee);
+// { nom: "Push Day", exercices: 5, duree: 75, calories: 400 }</code></pre>
+        </div>
+
+        <!-- Section 5: Conditions -->
+        <h2>🔀 Les Conditions</h2>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">const calories = 2500;
+const objectif = 2200;
+
+// If / else
+if (calories > objectif) {
+  console.log("Tu as dépassé ton objectif ! 😅");
+} else if (calories === objectif) {
+  console.log("Pile dans l'objectif ! 🎯");
+} else {
+  console.log("Tu es en dessous, tu peux manger ! 🍽️");
+}
+
+// Opérateurs de comparaison
+// === égal (utilise toujours ça !)
+// !== différent
+// > supérieur
+// < inférieur
+// >= supérieur ou égal
+// <= inférieur ou égal
+
+// Opérateurs logiques
+const aFaitCardio = true;
+const aFaitMuscu = true;
+
+if (aFaitCardio && aFaitMuscu) {
+  console.log("Séance complète ! 💪");
+}
+
+if (aFaitCardio || aFaitMuscu) {
+  console.log("Au moins un type d'exercice fait !");
+}
+
+if (!aFaitCardio) {
+  console.log("Tu n'as pas fait de cardio");
+}</code></pre>
+        </div>
+
+        <h3>Ternaire - Condition en une ligne</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">const series = 4;
+const estFini = series >= 4 ? "Exercice terminé !" : "Continue !";
+console.log(estFini);
+
+// Syntaxe: condition ? valeurSiVrai : valeurSiFaux
+
+const imc = 23.5;
+const categorie = imc < 18.5 ? "Maigre"
+                : imc < 25 ? "Normal"
+                : imc < 30 ? "Surpoids"
+                : "Obèse";
+
+// Super utile en React pour l'affichage conditionnel !</code></pre>
+        </div>
+
+        <!-- Quiz Conditions -->
+        <div class="quiz" data-correct="a" data-success-msg="Correct ! && (ET) vérifie que les DEUX conditions sont vraies." data-error-msg="Non, && signifie ET - les deux conditions doivent être vraies.">
+          <div class="quiz-header">
+            <span>🧠</span>
+            <strong>Quiz</strong>
+          </div>
+          <p class="quiz-question">Que signifie <code>if (a && b)</code> ?</p>
+          <div class="quiz-options">
+            <label class="quiz-option" data-value="a">
+              <span class="quiz-option-marker">A</span>
+              <span>Si a ET b sont vrais</span>
+            </label>
+            <label class="quiz-option" data-value="b">
+              <span class="quiz-option-marker">B</span>
+              <span>Si a OU b est vrai</span>
+            </label>
+            <label class="quiz-option" data-value="c">
+              <span class="quiz-option-marker">C</span>
+              <span>Si a est différent de b</span>
+            </label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Section 6: Async -->
+        <h2>⏳ Asynchrone (Bonus)</h2>
+
+        <p>Parfois on doit attendre quelque chose (charger des données, attendre un timer...). C'est l'asynchrone !</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">// setTimeout - Exécuter après un délai
+console.log("Début du repos...");
+
+setTimeout(() => {
+  console.log("Repos terminé ! Prochaine série ! 💪");
+}, 90000);  // 90000 ms = 90 secondes
+
+// Promesses et async/await (tu verras ça plus tard)
+const chargerExercices = async () => {
+  try {
+    // Simule un chargement depuis internet
+    const response = await fetch('https://api.exemple.com/exercices');
+    const exercices = await response.json();
+    console.log(exercices);
+  } catch (erreur) {
+    console.log("Erreur de chargement:", erreur);
+  }
+};
+
+// On verra ça en détail avec Firebase/Supabase !</code></pre>
+        </div>
+
+        <!-- Mini Projet -->
+        <h2>🚀 Mini-projet de fin de module</h2>
+
+        <div class="exercise-box">
+          <div class="exercise-header">
+            <span>🏆</span>
+            <h3>Challenge : Gestionnaire de séance</h3>
+          </div>
+          <p>Crée les fonctions suivantes pour gérer une séance d'entraînement :</p>
+          <ol style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li><code>creerExercice(nom, muscle, series, reps)</code> - retourne un objet exercice</li>
+            <li><code>calculerVolumeTotal(exercices)</code> - calcule le volume total de la séance</li>
+            <li><code>filtrerParMuscle(exercices, muscle)</code> - filtre les exercices par muscle</li>
+            <li><code>afficherResume(exercices)</code> - affiche un résumé de la séance</li>
+          </ol>
+        </div>
+
+        <div class="collapsible">
+          <div class="collapsible-header">
+            <span class="collapsible-title">
+              <span>👀</span>
+              Voir la solution complète
+            </span>
+            <span class="collapsible-icon">▼</span>
+          </div>
+          <div class="collapsible-content">
+            <div class="collapsible-body">
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-lang">JavaScript</span>
+                  <button class="code-copy">📋 Copier</button>
+                </div>
+                <pre><code class="language-javascript">// 1. Créer un exercice
+const creerExercice = (nom, muscle, series, reps, poids = 0) => ({
+  nom,
+  muscle,
+  series,
+  reps,
+  poids,
+  volume: series * reps * poids
+});
+
+// 2. Calculer le volume total
+const calculerVolumeTotal = (exercices) => {
+  return exercices.reduce((total, ex) => total + ex.volume, 0);
+};
+
+// 3. Filtrer par muscle
+const filtrerParMuscle = (exercices, muscle) => {
+  return exercices.filter(ex => ex.muscle === muscle);
+};
+
+// 4. Afficher le résumé
+const afficherResume = (exercices) => {
+  console.log("=== RÉSUMÉ DE LA SÉANCE ===\n");
+
+  exercices.forEach((ex, index) => {
+    console.log(`${index + 1}. ${ex.nom}`);
+    console.log(`   Muscle: ${ex.muscle}`);
+    console.log(`   ${ex.series} x ${ex.reps} @ ${ex.poids}kg`);
+    console.log(`   Volume: ${ex.volume}kg\n`);
+  });
+
+  const volumeTotal = calculerVolumeTotal(exercices);
+  console.log(`VOLUME TOTAL: ${volumeTotal} kg`);
+  console.log(`EXERCICES: ${exercices.length}`);
+};
+
+// Test
+const maSeance = [
+  creerExercice("Squat", "Jambes", 4, 10, 80),
+  creerExercice("Leg Press", "Jambes", 4, 12, 150),
+  creerExercice("Curl", "Biceps", 3, 12, 15),
+  creerExercice("Crunch", "Abdos", 3, 20, 0),
+];
+
+afficherResume(maSeance);
+
+// Filtrer juste les exos jambes
+const exosJambes = filtrerParMuscle(maSeance, "Jambes");
+console.log("\nExercices jambes:", exosJambes.map(ex => ex.nom));</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checklist -->
+        <div class="checklist">
+          <div class="checklist-header">
+            <span>✅</span>
+            <span>Compétences acquises - Module 2</span>
+          </div>
+          <div class="checklist-items">
+            <div class="checklist-item" data-id="m2-1">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je sais déclarer des variables (let, const)</span>
+            </div>
+            <div class="checklist-item" data-id="m2-2">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je connais les types (string, number, boolean)</span>
+            </div>
+            <div class="checklist-item" data-id="m2-3">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je sais créer des fonctions (et arrow functions)</span>
+            </div>
+            <div class="checklist-item" data-id="m2-4">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je maîtrise les tableaux et map/filter/find</span>
+            </div>
+            <div class="checklist-item" data-id="m2-5">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je sais créer et manipuler des objets</span>
+            </div>
+            <div class="checklist-item" data-id="m2-6">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je comprends le destructuring et spread (...)</span>
+            </div>
+            <div class="checklist-item" data-id="m2-7">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je sais utiliser if/else et le ternaire</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="module-nav">
+          <a href="module1.html" class="module-nav-btn prev">
+            ← <span>Module 1</span>
+          </a>
+          <button class="btn btn-primary btn-complete-module">
+            ✓ Marquer comme terminé
+          </button>
+          <a href="module3.html" class="module-nav-btn next">
+            <span>Module 3: React</span> →
+          </a>
+        </div>
+
+        <footer class="footer">
+          <p>JavaScript maîtrisé ? Tu es prêt pour React ! ⚛️</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

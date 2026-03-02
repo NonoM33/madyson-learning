@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 7 - Design & UX | Madyson Learning</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+  <button class="menu-toggle">☰</button>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-logo">💪</span>
+        <div>
+          <div class="sidebar-title">Madyson Learning</div>
+          <div class="sidebar-subtitle">Dev Mobile from Zero</div>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-label">
+          <span>Progression</span>
+          <span class="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav>
+        <div class="nav-section">
+          <div class="nav-section-title">Menu</div>
+          <ul class="nav-list">
+            <li class="nav-item"><a href="index.html" class="nav-link"><span class="nav-emoji">🏠</span>Accueil</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Modules</div>
+          <ul class="nav-list">
+            <li class="nav-item"><a href="module1.html" class="nav-link" data-module="1"><span class="nav-emoji">🚀</span>1. Les Bases</a></li>
+            <li class="nav-item"><a href="module2.html" class="nav-link" data-module="2"><span class="nav-emoji">📦</span>2. JavaScript</a></li>
+            <li class="nav-item"><a href="module3.html" class="nav-link" data-module="3"><span class="nav-emoji">⚛️</span>3. React</a></li>
+            <li class="nav-item"><a href="module4.html" class="nav-link" data-module="4"><span class="nav-emoji">📱</span>4. React Native</a></li>
+            <li class="nav-item"><a href="module5.html" class="nav-link" data-module="5"><span class="nav-emoji">🏋️</span>5. App Muscu</a></li>
+            <li class="nav-item"><a href="module6.html" class="nav-link" data-module="6"><span class="nav-emoji">🥗</span>6. App Nutrition</a></li>
+            <li class="nav-item"><a href="module7.html" class="nav-link active" data-module="7"><span class="nav-emoji">🎨</span>7. Design & UX</a></li>
+            <li class="nav-item"><a href="module8.html" class="nav-link" data-module="8"><span class="nav-emoji">☁️</span>8. Backend & Pub</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content-wrapper">
+        <span class="hero-badge">Module 7 sur 8</span>
+        <h1>🎨 Design & UX</h1>
+        <p style="font-size: 1.1rem; color: var(--text-secondary);">
+          Une belle app, c'est une app qu'on utilise ! On va peaufiner le design, ajouter des animations fluides, un mode sombre, des icônes et des transitions pro. 🌟
+        </p>
+
+        <!-- Objectifs -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">🎯</span>
+            <h3 class="card-title">Objectifs de ce module</h3>
+          </div>
+          <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>Comprendre les principes de design UI/UX mobile</li>
+            <li>Maîtriser le système de couleurs et la typographie</li>
+            <li>Créer un thème sombre élégant</li>
+            <li>Ajouter des animations et transitions fluides</li>
+            <li>Utiliser des icônes avec Expo Icons</li>
+            <li>Implémenter le Material Design / iOS design</li>
+          </ul>
+        </div>
+
+        <!-- Section 1: Principes UI/UX -->
+        <h2>📐 Principes UI/UX Mobile</h2>
+
+        <p>Le design mobile a des contraintes spécifiques : petit écran, tactile, utilisation en mouvement. Voici les règles d'or :</p>
+
+        <div class="card">
+          <h3>Les 8 règles d'or du design mobile</h3>
+          <ol style="color: var(--text-secondary); padding-left: 1.5rem; line-height: 1.8;">
+            <li><strong>Zone de pouce</strong> : Les actions importantes en bas et au centre (facile à atteindre avec le pouce)</li>
+            <li><strong>Taille des zones tactiles</strong> : Minimum 44×44px pour un bouton (recommandation Apple/Google)</li>
+            <li><strong>Contraste</strong> : Minimum 4.5:1 pour le texte, 7:1 pour le texte important (WCAG)</li>
+            <li><strong>Hiérarchie visuelle</strong> : Tailles de police claires (32px titre, 16px corps, 12px caption)</li>
+            <li><strong>Espacement cohérent</strong> : Utiliser un système de grille (8pt, 16pt, 24pt, 32pt...)</li>
+            <li><strong>Feedback immédiat</strong> : Toujours indiquer quand on touche un bouton (animation, opacité)</li>
+            <li><strong>Simplicité</strong> : 1 action principale par écran, pas de surcharge cognitive</li>
+            <li><strong>Performance perçue</strong> : Animations pour masquer le chargement, skeletons</li>
+          </ol>
+        </div>
+
+        <!-- Quiz -->
+        <div class="quiz" data-correct="a" data-success-msg="Exact ! 44×44px est la taille minimale recommandée par Apple et Google pour une zone tactile confortable." data-error-msg="Non, 44×44px est le minimum. En dessous, c'est trop difficile de toucher avec précision.">
+          <div class="quiz-header">
+            <span>🧠</span>
+            <strong>Quiz</strong>
+          </div>
+          <p class="quiz-question">Quelle est la taille minimale recommandée pour un bouton tactile ?</p>
+          <div class="quiz-options">
+            <label class="quiz-option" data-value="a">
+              <span class="quiz-option-marker">A</span>
+              <span>44×44 pixels</span>
+            </label>
+            <label class="quiz-option" data-value="b">
+              <span class="quiz-option-marker">B</span>
+              <span>20×20 pixels</span>
+            </label>
+            <label class="quiz-option" data-value="c">
+              <span class="quiz-option-marker">C</span>
+              <span>100×100 pixels</span>
+            </label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Section 2: Système de couleurs -->
+        <h2>🎨 Système de couleurs</h2>
+
+        <p>Un bon système de couleurs rend l'app cohérente et professionnelle. On définit nos couleurs une seule fois et on les réutilise partout.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript - constants/Colors.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">// Palette de couleurs principale
+const tintColorLight = '#8b5cf6'; // Violet
+const tintColorDark = '#a78bfa';  // Violet clair
+
+export const Colors = {
+  light: {
+    // Couleurs de base
+    text: '#0a0a0f',
+    background: '#ffffff',
+    backgroundSecondary: '#f5f5f7',
+    border: '#e5e5ea',
+
+    // Couleur principale (brand)
+    tint: tintColorLight,
+    tintLight: '#c4b5fd',
+    tintDark: '#7c3aed',
+
+    // États
+    success: '#22c55e',
+    warning: '#f59e0b',
+    error: '#ef4444',
+    info: '#3b82f6',
+
+    // UI Elements
+    cardBackground: '#ffffff',
+    cardBorder: '#e5e5ea',
+    inputBackground: '#f5f5f7',
+    inputBorder: '#d1d1d6',
+
+    // Texte
+    textPrimary: '#0a0a0f',
+    textSecondary: '#6a6a7a',
+    textTertiary: '#a0a0b0',
+    textInverted: '#ffffff',
+
+    // Overlay
+    overlay: 'rgba(0, 0, 0, 0.5)',
+  },
+
+  dark: {
+    // Couleurs de base
+    text: '#ffffff',
+    background: '#0a0a0f',
+    backgroundSecondary: '#12121a',
+    border: '#2a2a3a',
+
+    // Couleur principale
+    tint: tintColorDark,
+    tintLight: '#c4b5fd',
+    tintDark: '#7c3aed',
+
+    // États
+    success: '#22c55e',
+    warning: '#f59e0b',
+    error: '#ef4444',
+    info: '#3b82f6',
+
+    // UI Elements
+    cardBackground: '#1a1a25',
+    cardBorder: '#2a2a3a',
+    inputBackground: '#12121a',
+    inputBorder: '#2a2a3a',
+
+    // Texte
+    textPrimary: '#ffffff',
+    textSecondary: '#a0a0b0',
+    textTertiary: '#6a6a7a',
+    textInverted: '#0a0a0f',
+
+    // Overlay
+    overlay: 'rgba(0, 0, 0, 0.7)',
+  },
+};
+
+// Couleurs spécifiques aux macros (identiques light/dark)
+export const MacroColors = {
+  protein: '#ef4444',    // Rouge
+  carbs: '#3b82f6',      // Bleu
+  fat: '#f59e0b',        // Orange
+  calories: '#8b5cf6',   // Violet
+};</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <span class="info-box-icon">💡</span>
+          <div>
+            <strong>Astuce design</strong><br>
+            Utilise un outil comme <strong>Coolors.co</strong> ou <strong>ColorHunt.co</strong> pour générer des palettes harmonieuses. Évite d'avoir plus de 3-4 couleurs principales dans ton app !
+          </div>
+        </div>
+
+        <!-- Section 3: Typographie -->
+        <h2>✍️ Typographie</h2>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript - constants/Typography.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">import { Platform } from 'react-native';
+
+export const Typography = {
+  // Familles de polices
+  fonts: {
+    regular: Platform.select({
+      ios: 'System',
+      android: 'Roboto',
+      default: 'System',
+    }),
+    medium: Platform.select({
+      ios: 'System',
+      android: 'Roboto-Medium',
+      default: 'System',
+    }),
+    bold: Platform.select({
+      ios: 'System',
+      android: 'Roboto-Bold',
+      default: 'System',
+    }),
+  },
+
+  // Tailles (échelle modulaire 1.250)
+  sizes: {
+    xs: 11,
+    sm: 13,
+    base: 16,
+    lg: 20,
+    xl: 24,
+    '2xl': 30,
+    '3xl': 38,
+    '4xl': 48,
+  },
+
+  // Line heights
+  lineHeights: {
+    tight: 1.2,
+    normal: 1.5,
+    relaxed: 1.8,
+  },
+
+  // Styles prédéfinis
+  styles: {
+    h1: {
+      fontSize: 38,
+      fontWeight: 'bold',
+      lineHeight: 38 * 1.2,
+    },
+    h2: {
+      fontSize: 30,
+      fontWeight: 'bold',
+      lineHeight: 30 * 1.2,
+    },
+    h3: {
+      fontSize: 24,
+      fontWeight: '600',
+      lineHeight: 24 * 1.3,
+    },
+    body: {
+      fontSize: 16,
+      lineHeight: 16 * 1.5,
+    },
+    bodyLarge: {
+      fontSize: 18,
+      lineHeight: 18 * 1.5,
+    },
+    caption: {
+      fontSize: 13,
+      lineHeight: 13 * 1.5,
+    },
+    label: {
+      fontSize: 14,
+      fontWeight: '500',
+      lineHeight: 14 * 1.5,
+    },
+  },
+};</code></pre>
+        </div>
+
+        <p>Utilisation dans tes composants :</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { Typography } from '../constants/Typography';
+import { Colors } from '../constants/Colors';
+
+const styles = StyleSheet.create({
+  title: {
+    ...Typography.styles.h1,
+    color: Colors.dark.textPrimary,
+  },
+  subtitle: {
+    ...Typography.styles.body,
+    color: Colors.dark.textSecondary,
+  },
+});</code></pre>
+        </div>
+
+        <!-- Section 4: Mode sombre -->
+        <h2>🌙 Implémenter le mode sombre</h2>
+
+        <p>React Native détecte automatiquement le thème système. On crée un hook pour basculer entre light et dark.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript - hooks/useColorScheme.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">import { useColorScheme as useRNColorScheme } from 'react-native';
+
+export function useColorScheme() {
+  return useRNColorScheme() ?? 'dark'; // Par défaut dark
+}</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - Utilisation dans un composant</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { View, Text, StyleSheet } from 'react-native';
+import { useColorScheme } from '../hooks/useColorScheme';
+import { Colors } from '../constants/Colors';
+
+export default function HomeScreen() {
+  const colorScheme = useColorScheme();
+  const colors = Colors[colorScheme];
+
+  return (
+    &lt;View style={[styles.container, { backgroundColor: colors.background }]}&gt;
+      &lt;Text style={[styles.title, { color: colors.textPrimary }]}&gt;
+        Hello Dark Mode!
+      &lt;/Text&gt;
+      &lt;Text style={[styles.subtitle, { color: colors.textSecondary }]}&gt;
+        Le thème change automatiquement
+      &lt;/Text&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: 'bold',
+  },
+  subtitle: {
+    fontSize: 16,
+    marginTop: 8,
+  },
+});</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <span class="info-box-icon">⚠️</span>
+          <div>
+            <strong>Important</strong><br>
+            Ne jamais mettre de couleurs en dur dans les styles ! Toujours utiliser le système Colors pour que le mode sombre fonctionne partout.
+          </div>
+        </div>
+
+        <!-- Section 5: Icônes -->
+        <h2>🔣 Icônes avec Expo Icons</h2>
+
+        <p>Expo inclut plusieurs bibliothèques d'icônes : Ionicons, MaterialIcons, FontAwesome, etc.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - Exemples d'icônes</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { View } from 'react-native';
+
+export default function IconsDemo() {
+  return (
+    &lt;View style={{ flexDirection: 'row', gap: 20, padding: 20 }}&gt;
+      {/* Ionicons - Style iOS */}
+      &lt;Ionicons name="barbell" size={32} color="#8b5cf6" /&gt;
+      &lt;Ionicons name="restaurant" size={32} color="#22c55e" /&gt;
+      &lt;Ionicons name="timer" size={32} color="#f59e0b" /&gt;
+      &lt;Ionicons name="stats-chart" size={32} color="#3b82f6" /&gt;
+
+      {/* Material Community Icons - Plus de variété */}
+      &lt;MaterialCommunityIcons name="dumbbell" size={32} color="#ef4444" /&gt;
+      &lt;MaterialCommunityIcons name="food-apple" size={32} color="#22c55e" /&gt;
+      &lt;MaterialCommunityIcons name="fire" size={32} color="#f59e0b" /&gt;
+    &lt;/View&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>Créer un composant Icon réutilisable :</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - components/Icon.js</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { Ionicons } from '@expo/vector-icons';
+import { useColorScheme } from '../hooks/useColorScheme';
+import { Colors } from '../constants/Colors';
+
+export default function Icon({ name, size = 24, color, style }) {
+  const colorScheme = useColorScheme();
+  const defaultColor = color || Colors[colorScheme].textPrimary;
+
+  return (
+    &lt;Ionicons
+      name={name}
+      size={size}
+      color={defaultColor}
+      style={style}
+    /&gt;
+  );
+}
+
+// Utilisation:
+// &lt;Icon name="barbell" size={28} color="#8b5cf6" /&gt;</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <span class="info-box-icon">🔍</span>
+          <div>
+            <strong>Recherche d'icônes</strong><br>
+            Visite <strong>icons.expo.fyi</strong> pour rechercher parmi +10 000 icônes disponibles dans Expo !
+          </div>
+        </div>
+
+        <!-- Section 6: Animations -->
+        <h2>✨ Animations fluides</h2>
+
+        <p>Les animations rendent l'app vivante et professionnelle. React Native propose <code>Animated</code> pour animer les composants.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - Animation fade in</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { useEffect, useRef } from 'react';
+import { Animated, View, Text } from 'react-native';
+
+export default function FadeInView({ children, duration = 500, delay = 0 }) {
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.timing(fadeAnim, {
+      toValue: 1,
+      duration,
+      delay,
+      useNativeDriver: true,
+    }).start();
+  }, []);
+
+  return (
+    &lt;Animated.View style={{ opacity: fadeAnim }}&gt;
+      {children}
+    &lt;/Animated.View&gt;
+  );
+}
+
+// Utilisation:
+&lt;FadeInView duration={600} delay={200}&gt;
+  &lt;Text&gt;Ce texte apparaît en fondu&lt;/Text&gt;
+&lt;/FadeInView&gt;</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - Animation bouton pressé</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { useRef } from 'react';
+import { Animated, TouchableOpacity, Text } from 'react-native';
+
+export default function AnimatedButton({ onPress, children }) {
+  const scaleAnim = useRef(new Animated.Value(1)).current;
+
+  const handlePressIn = () => {
+    Animated.spring(scaleAnim, {
+      toValue: 0.95,
+      useNativeDriver: true,
+    }).start();
+  };
+
+  const handlePressOut = () => {
+    Animated.spring(scaleAnim, {
+      toValue: 1,
+      friction: 3,
+      tension: 40,
+      useNativeDriver: true,
+    }).start();
+  };
+
+  return (
+    &lt;TouchableOpacity
+      onPressIn={handlePressIn}
+      onPressOut={handlePressOut}
+      onPress={onPress}
+      activeOpacity={0.9}
+    &gt;
+      &lt;Animated.View style={{ transform: [{ scale: scaleAnim }] }}&gt;
+        {children}
+      &lt;/Animated.View&gt;
+    &lt;/TouchableOpacity&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - Animation de slide</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { useEffect, useRef } from 'react';
+import { Animated } from 'react-native';
+
+export default function SlideInView({
+  children,
+  direction = 'left', // left, right, top, bottom
+  duration = 400,
+  delay = 0,
+}) {
+  const slideAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.timing(slideAnim, {
+      toValue: 1,
+      duration,
+      delay,
+      useNativeDriver: true,
+    }).start();
+  }, []);
+
+  const getTransform = () => {
+    const translations = {
+      left: { translateX: slideAnim.interpolate({
+        inputRange: [0, 1],
+        outputRange: [-50, 0],
+      })},
+      right: { translateX: slideAnim.interpolate({
+        inputRange: [0, 1],
+        outputRange: [50, 0],
+      })},
+      top: { translateY: slideAnim.interpolate({
+        inputRange: [0, 1],
+        outputRange: [-50, 0],
+      })},
+      bottom: { translateY: slideAnim.interpolate({
+        inputRange: [0, 1],
+        outputRange: [50, 0],
+      })},
+    };
+    return translations[direction];
+  };
+
+  return (
+    &lt;Animated.View style={{ opacity: slideAnim, transform: [getTransform()] }}&gt;
+      {children}
+    &lt;/Animated.View&gt;
+  );
+}
+
+// Utilisation:
+&lt;SlideInView direction="bottom" delay={100}&gt;
+  &lt;Text&gt;Slide from bottom!&lt;/Text&gt;
+&lt;/SlideInView&gt;</code></pre>
+        </div>
+
+        <!-- Section 7: Material Design / iOS Style -->
+        <h2>📱 Material Design vs iOS Design</h2>
+
+        <p>Android utilise Material Design, iOS a son propre style. Tu peux détecter la plateforme et adapter le design.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript - Styles adaptatifs</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-javascript">import { Platform, StyleSheet } from 'react-native';
+
+const styles = StyleSheet.create({
+  card: {
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 16,
+
+    // Shadow pour iOS
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 8,
+      },
+      android: {
+        // Elevation pour Android (Material Design)
+        elevation: 4,
+      },
+    }),
+  },
+
+  button: {
+    borderRadius: Platform.select({
+      ios: 10,      // iOS : coins plus arrondis
+      android: 8,   // Android : Material Design
+    }),
+    paddingVertical: Platform.select({
+      ios: 12,
+      android: 14,
+    }),
+  },
+});</code></pre>
+        </div>
+
+        <!-- Quiz -->
+        <div class="quiz" data-correct="b" data-success-msg="Exact ! useNativeDriver: true permet d'exécuter les animations sur le thread natif pour 60fps fluides." data-error-msg="Non, c'est useNativeDriver: true. Ça déporte l'animation sur le thread natif pour de meilleures performances.">
+          <div class="quiz-header">
+            <span>🧠</span>
+            <strong>Quiz</strong>
+          </div>
+          <p class="quiz-question">Pour des animations fluides à 60fps, quelle option doit-on activer ?</p>
+          <div class="quiz-options">
+            <label class="quiz-option" data-value="a">
+              <span class="quiz-option-marker">A</span>
+              <span>smoothAnimation: true</span>
+            </label>
+            <label class="quiz-option" data-value="b">
+              <span class="quiz-option-marker">B</span>
+              <span>useNativeDriver: true</span>
+            </label>
+            <label class="quiz-option" data-value="c">
+              <span class="quiz-option-marker">C</span>
+              <span>fps60: true</span>
+            </label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Section 8: Composants avancés -->
+        <h2>🎯 Composants UI avancés</h2>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - Card component réutilisable</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { View, Text, StyleSheet, Platform } from 'react-native';
+import { useColorScheme } from '../hooks/useColorScheme';
+import { Colors } from '../constants/Colors';
+
+export default function Card({ title, subtitle, children, style }) {
+  const colorScheme = useColorScheme();
+  const colors = Colors[colorScheme];
+
+  return (
+    &lt;View style={[styles.card, { backgroundColor: colors.cardBackground }, style]}&gt;
+      {title && (
+        &lt;View style={styles.header}&gt;
+          &lt;Text style={[styles.title, { color: colors.textPrimary }]}&gt;
+            {title}
+          &lt;/Text&gt;
+          {subtitle && (
+            &lt;Text style={[styles.subtitle, { color: colors.textSecondary }]}&gt;
+              {subtitle}
+            &lt;/Text&gt;
+          )}
+        &lt;/View&gt;
+      )}
+      {children}
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    borderRadius: 16,
+    padding: 16,
+    marginVertical: 8,
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 8,
+      },
+      android: {
+        elevation: 2,
+      },
+    }),
+  },
+  header: {
+    marginBottom: 12,
+  },
+  title: {
+    fontSize: 18,
+    fontWeight: '600',
+  },
+  subtitle: {
+    fontSize: 14,
+    marginTop: 4,
+  },
+});</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JSX - Badge component</span>
+            <button class="code-copy">📋 Copier</button>
+          </div>
+          <pre><code class="language-jsx">import { View, Text, StyleSheet } from 'react-native';
+
+export default function Badge({
+  text,
+  variant = 'primary', // primary, success, warning, error
+  size = 'medium',     // small, medium, large
+}) {
+  const variants = {
+    primary: { bg: '#8b5cf6', text: '#ffffff' },
+    success: { bg: '#22c55e', text: '#ffffff' },
+    warning: { bg: '#f59e0b', text: '#ffffff' },
+    error: { bg: '#ef4444', text: '#ffffff' },
+  };
+
+  const sizes = {
+    small: { padding: 4, fontSize: 11 },
+    medium: { padding: 6, fontSize: 12 },
+    large: { padding: 8, fontSize: 14 },
+  };
+
+  const colors = variants[variant];
+  const sizing = sizes[size];
+
+  return (
+    &lt;View
+      style={[
+        styles.badge,
+        { backgroundColor: colors.bg, padding: sizing.padding }
+      ]}
+    &gt;
+      &lt;Text
+        style={[
+          styles.text,
+          { color: colors.text, fontSize: sizing.fontSize }
+        ]}
+      &gt;
+        {text}
+      &lt;/Text&gt;
+    &lt;/View&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  badge: {
+    borderRadius: 12,
+    paddingHorizontal: 10,
+    alignSelf: 'flex-start',
+  },
+  text: {
+    fontWeight: '600',
+  },
+});</code></pre>
+        </div>
+
+        <!-- Exercice pratique -->
+        <div class="exercise-box">
+          <div class="exercise-header">
+            <span>🎯</span>
+            <h3>À toi de jouer !</h3>
+          </div>
+          <p>Améliore le design de ton app :</p>
+          <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>Crée un fichier <code>constants/Colors.js</code> et <code>constants/Typography.js</code></li>
+            <li>Implémente le mode sombre sur tous tes écrans</li>
+            <li>Ajoute des icônes Ionicons partout (boutons, tabs, headers)</li>
+            <li>Crée un composant <code>AnimatedButton</code> avec effet de pression</li>
+            <li>Ajoute des animations <code>FadeIn</code> sur les listes</li>
+          </ul>
+        </div>
+
+        <div class="collapsible">
+          <div class="collapsible-header">
+            <span class="collapsible-title">
+              <span>👀</span>
+              Voir la solution (Button animé)
+            </span>
+            <span class="collapsible-icon">▼</span>
+          </div>
+          <div class="collapsible-content">
+            <div class="collapsible-body">
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-lang">JSX - components/AnimatedButton.js</span>
+                  <button class="code-copy">📋 Copier</button>
+                </div>
+                <pre><code class="language-jsx">import { useRef } from 'react';
+import { Animated, TouchableOpacity, Text, StyleSheet } from 'react-native';
+import { useColorScheme } from '../hooks/useColorScheme';
+import { Colors } from '../constants/Colors';
+
+export default function AnimatedButton({
+  onPress,
+  title,
+  variant = 'primary', // primary, secondary, outline
+  disabled = false,
+  style,
+}) {
+  const colorScheme = useColorScheme();
+  const colors = Colors[colorScheme];
+  const scaleAnim = useRef(new Animated.Value(1)).current;
+
+  const handlePressIn = () => {
+    Animated.spring(scaleAnim, {
+      toValue: 0.96,
+      useNativeDriver: true,
+    }).start();
+  };
+
+  const handlePressOut = () => {
+    Animated.spring(scaleAnim, {
+      toValue: 1,
+      friction: 3,
+      tension: 40,
+      useNativeDriver: true,
+    }).start();
+  };
+
+  const buttonStyles = {
+    primary: {
+      backgroundColor: colors.tint,
+      borderColor: colors.tint,
+    },
+    secondary: {
+      backgroundColor: colors.backgroundSecondary,
+      borderColor: colors.border,
+    },
+    outline: {
+      backgroundColor: 'transparent',
+      borderColor: colors.tint,
+    },
+  };
+
+  const textStyles = {
+    primary: { color: '#ffffff' },
+    secondary: { color: colors.textPrimary },
+    outline: { color: colors.tint },
+  };
+
+  return (
+    &lt;TouchableOpacity
+      onPressIn={handlePressIn}
+      onPressOut={handlePressOut}
+      onPress={onPress}
+      disabled={disabled}
+      activeOpacity={0.9}
+    &gt;
+      &lt;Animated.View
+        style={[
+          styles.button,
+          buttonStyles[variant],
+          { transform: [{ scale: scaleAnim }] },
+          disabled && styles.disabled,
+          style,
+        ]}
+      &gt;
+        &lt;Text style={[styles.text, textStyles[variant]]}&gt;{title}&lt;/Text&gt;
+      &lt;/Animated.View&gt;
+    &lt;/TouchableOpacity&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  button: {
+    paddingVertical: 14,
+    paddingHorizontal: 24,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  text: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  disabled: {
+    opacity: 0.5,
+  },
+});</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini projet -->
+        <h2>🚀 Mini-projet de fin de module</h2>
+
+        <div class="exercise-box">
+          <div class="exercise-header">
+            <span>🏆</span>
+            <h3>Challenge : Écran des paramètres avec thème</h3>
+          </div>
+          <p>Crée un écran <code>/settings.js</code> avec :</p>
+          <ol style="color: var(--text-secondary); padding-left: 1.5rem;">
+            <li>Section "Apparence" avec switch pour forcer le thème (Auto / Light / Dark)</li>
+            <li>Section "Notifications" avec plusieurs switches</li>
+            <li>Section "Compte" avec bouton de déconnexion</li>
+            <li>Section "À propos" avec version de l'app et liens</li>
+            <li>Design avec Cards, icônes et animations</li>
+            <li>Sauvegarde du thème choisi dans AsyncStorage</li>
+          </ol>
+        </div>
+
+        <!-- Checklist -->
+        <div class="checklist">
+          <div class="checklist-header">
+            <span>✅</span>
+            <span>Compétences acquises - Module 7</span>
+          </div>
+          <div class="checklist-items">
+            <div class="checklist-item" data-id="m7-1">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je connais les principes UI/UX mobile</span>
+            </div>
+            <div class="checklist-item" data-id="m7-2">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">J'ai créé un système de couleurs cohérent</span>
+            </div>
+            <div class="checklist-item" data-id="m7-3">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">J'ai implémenté le mode sombre</span>
+            </div>
+            <div class="checklist-item" data-id="m7-4">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je sais utiliser les icônes Expo</span>
+            </div>
+            <div class="checklist-item" data-id="m7-5">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">Je maîtrise les animations avec Animated</span>
+            </div>
+            <div class="checklist-item" data-id="m7-6">
+              <span class="checklist-checkbox"></span>
+              <span class="checklist-text">J'ai créé des composants UI réutilisables</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="module-nav">
+          <a href="module6.html" class="module-nav-btn prev">
+            ← <span>Module 6</span>
+          </a>
+          <button class="btn btn-primary btn-complete-module">
+            ✓ Marquer comme terminé
+          </button>
+          <a href="module8.html" class="module-nav-btn next">
+            <span>Module 8: Backend & Pub</span> →
+          </a>
+        </div>
+
+        <footer class="footer">
+          <p>Design terminé ! Maintenant, le backend et la publication 🚀</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
